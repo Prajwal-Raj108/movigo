@@ -54,8 +54,8 @@ valid for 1 h; send it as `Authorization: Bearer <token>`.
 ## Payments (stage 2)
 | Method | Path | Notes |
 |---|---|---|
-| POST 🔒🔁 | `/api/bookings/:id/payment-order` | creates (or reuses) Razorpay order; amount computed server-side |
-| POST 🔒🔁 | `/api/payments/verify` | browser path: `{ razorpay_order_id, razorpay_payment_id, razorpay_signature }` → verify → confirm |
+| POST 🔒🔁 | `/api/bookings/:id/payment-order` | ✅ creates (or reuses — one order per booking) the Razorpay order. Amount from the booking, never the client. **201** `{ order: { bookingId, orderId, amountPaise, currency, keyId, expiresAt } }` · 404 · 409 INVALID_STATE / HOLD_EXPIRED · 503 PAYMENTS_NOT_CONFIGURED |
+| POST 🔒 | `/api/payments/verify` | ✅ browser path. Body: the 3 fields the checkout success handler returns `{ razorpay_order_id, razorpay_payment_id, razorpay_signature }`. Verifies HMAC → checks the order is mine → fetches the payment from Razorpay → `confirmBooking()`. **200** `{ outcome, booking }` where outcome is CONFIRMED, ALREADY_PROCESSED or REFUND_* (booking REFUNDED). 400 INVALID_SIGNATURE · 404 not my order. No Idempotency-Key: idempotent by state (D-044) |
 | POST | `/api/webhooks/razorpay` | called by Razorpay; raw body + `X-Razorpay-Signature`; no JWT |
 
 ## Booking rules (confirmed, configurable in `.env`)

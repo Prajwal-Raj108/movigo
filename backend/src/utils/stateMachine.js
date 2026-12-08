@@ -14,7 +14,9 @@ const seatTransitions = {
 const bookingTransitions = {
   PAYMENT_PENDING: ["CONFIRMED", "EXPIRED", "FAILED", "REFUNDED", "CANCELLED"],
   CONFIRMED: ["CANCELLED"],
-  EXPIRED: [],
+  // A payment can arrive after the hold expired (D-039): seats still free → CONFIRMED,
+  // otherwise refund → REFUNDED. Only confirmBooking() (a verified payment) does this.
+  EXPIRED: ["CONFIRMED", "REFUNDED"],
   FAILED: [],
   REFUNDED: [],
   CANCELLED: [],

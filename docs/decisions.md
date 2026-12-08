@@ -372,3 +372,35 @@ Tests use fixed fake secrets and a fake gateway, so they never touch your accoun
 Without keys the server still runs; payment endpoints answer 503 PAYMENTS_NOT_CONFIGURED.
 Trade-off: none.
 Files: backend/src/config/index.js
+
+## D-044: /payments/verify needs no Idempotency-Key — confirmBooking() is idempotent by state
+Alternatives: idempotency middleware on verify too (as first planned in CLAUDE.md §5.6)
+Why: confirmation is naturally idempotent: the payment row records which payment was
+processed (locked with FOR UPDATE), so a repeat finds "already processed" and returns the
+same booking. The webhook path can't send our header anyway, and both paths must agree, so
+the guarantee has to live in confirmBooking() itself. A header would add nothing.
+`payment-order` keeps the middleware (it is also safe by UNIQUE(booking_id)).
+Trade-off: deviation from the original plan, documented here.
+Files: backend/src/routes/payments.js, backend/src/services/paymentService.js
+
+## D-045: Never call Razorpay while holding database locks
+Alternatives: create the order / fetch the payment inside the transaction
+Why: a network call can take hundreds of ms or time out. Holding a row lock during it would
+make every other request for those rows wait (seats, bookings) — a slow Razorpay would slow
+our whole system. Pattern: call the API first (create order, fetch/capture payment), THEN open
+a short transaction for the DB decision; refunds are recorded as REFUND_PENDING inside the
+transaction and performed after COMMIT.
+Trade-off: a Razorpay order can be created that we never save (e.g. two tabs racing); it's
+simply never paid and expires on Razorpay's side.
+Files: backend/src/services/paymentService.js
+
+## D-046: Browser path re-fetches the payment from Razorpay; webhook path trusts its signed payload
+Alternatives: trust the browser's fields; re-fetch in both paths
+Why: the checkout signature only proves "Razorpay produced this order|payment pair" — not the
+amount or that money was captured. So the browser path asks Razorpay (server → Razorpay) for
+the payment. The webhook signature covers the WHOLE payload (amount, status, order), so its
+payment entity can be used directly — no extra API call, faster 2xx reply.
+confirmBooking() then checks amount + currency against our record and only proceeds for
+`captured` (captures `authorized` payments if the account doesn't auto-capture).
+Trade-off: one extra API call on the browser path.
+Files: backend/src/services/paymentService.js
