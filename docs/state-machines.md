@@ -5,7 +5,9 @@ A state machine: something is in **exactly one state at a time** and can only mo
 [concepts.md §1](concepts.md#1-state-machines).)
 
 Two rules for this project:
-1. Allowed transitions are listed in **one lookup table** (`backend/src/utils/stateMachine.js`, planned).
+1. Allowed transitions are listed in **one lookup table** (`backend/src/utils/stateMachine.js`).
+   Services read the current status under a row lock (`SELECT ... FOR UPDATE`) and call
+   `assertBookingTransition(from, to)`; an invalid move → 409 INVALID_STATE.
 2. Every transition in the database is a **conditional atomic UPDATE** whose `WHERE`
    includes the expected current state. The table documents the rules; the `WHERE`
    enforces them under concurrency.
@@ -27,17 +29,17 @@ AVAILABLE ───────────────▶ HELD ─────�
 | From | To | Trigger | Guard in the `WHERE` |
 |---|---|---|---|
 | AVAILABLE | HELD | user holds seats | `status = 'AVAILABLE' OR (status = 'HELD' AND hold_expires_at < NOW())` |
-| HELD | AVAILABLE | user releases | `held_by_user_id = me` |
+| HELD | AVAILABLE | user releases | booking owned by me (`user_id` in query), seats `WHERE booking_id = this AND status = 'HELD'` |
 | HELD | AVAILABLE | expiry (cleanup job) | `status = 'HELD' AND hold_expires_at < NOW()` |
 | HELD | BOOKED | payment confirmed | `booking_id = this booking` (or expired-but-free → re-take atomically) |
-| BOOKED | AVAILABLE | booking cancelled | `booking_id = this booking` |
+| BOOKED | AVAILABLE | booking cancelled | `booking_id = this booking AND status = 'BOOKED'` |
 
 **Lazy expiry:** a row may still say HELD after its deadline. Every read and write
 treats `HELD AND hold_expires_at < NOW()` as AVAILABLE. This rule lives in one helper
 (`backend/src/utils/availability.js`, planned).
 
 ```js
-// planned
+// backend/src/utils/stateMachine.js
 const seatTransitions = {
   AVAILABLE: ["HELD"],
   HELD: ["BOOKED", "AVAILABLE"],
@@ -54,7 +56,8 @@ const seatTransitions = {
                   │
 PAYMENT_PENDING ──┼──▶ EXPIRED    (hold ran out, no payment)
                   ├──▶ FAILED     (payment definitively failed)
-                  └──▶ REFUNDED   (paid, but seats were taken → auto refund)
+                  ├──▶ REFUNDED   (paid, but seats were taken → auto refund)
+                  └──▶ CANCELLED  (user released the hold before paying)
 ```
 
 | From | To | Trigger |
@@ -63,14 +66,14 @@ PAYMENT_PENDING ──┼──▶ EXPIRED    (hold ran out, no payment)
 | PAYMENT_PENDING | EXPIRED | cleanup job — hold expired, no payment |
 | PAYMENT_PENDING | FAILED | payment failed and the hold was given up (see D-019) |
 | PAYMENT_PENDING | REFUNDED | paid late, a seat was taken by someone else → refund |
-| CONFIRMED | CANCELLED | user cancels (rule: e.g. before show start — to confirm) |
+| PAYMENT_PENDING | CANCELLED | user releases the hold (`DELETE /api/bookings/:id/hold`); if the hold had already expired it becomes EXPIRED instead |
+| CONFIRMED | CANCELLED | user cancels, allowed until 60 min before the show (D-021) |
 
 Terminal states: EXPIRED, FAILED, REFUNDED, CANCELLED.
 
 ```js
-// planned
 const bookingTransitions = {
-  PAYMENT_PENDING: ["CONFIRMED", "EXPIRED", "FAILED", "REFUNDED"],
+  PAYMENT_PENDING: ["CONFIRMED", "EXPIRED", "FAILED", "REFUNDED", "CANCELLED"],
   CONFIRMED: ["CANCELLED"],
   EXPIRED: [], FAILED: [], REFUNDED: [], CANCELLED: [],
 };

@@ -1,8 +1,11 @@
 // Bookings owned by a user. EVERY query here includes `user_id = $userId`, where userId
 // comes from the JWT (req.user.id), never from the request. A booking that exists but
 // belongs to someone else is indistinguishable from one that doesn't exist → 404 (D-009).
+const config = require("../config");
 const db = require("../db/pool");
-const { notFound } = require("../utils/errors");
+const { withTransaction } = require("../db/pool");
+const { notFound, conflict, unprocessable } = require("../utils/errors");
+const { assertBookingTransition } = require("../utils/stateMachine");
 const { isUuid } = require("../routes/schemas");
 
 const BOOKING_SELECT = `
@@ -61,4 +64,71 @@ async function listBookingsForUser(userId) {
   return rows.map(toBooking);
 }
 
-module.exports = { getBookingForUser, listBookingsForUser };
+// Frees all seats of a booking that are currently in `fromStatus`.
+// The inner SELECT ... ORDER BY id FOR UPDATE locks the seat rows in ascending id order —
+// the same order holds use — so this can never deadlock with a concurrent hold (D-034).
+// Seats whose expired hold was already re-taken by someone else have a different
+// booking_id and are not touched.
+async function freeSeatsOfBooking(client, bookingId, fromStatus) {
+  await client.query(
+    `UPDATE show_seats
+     SET status = 'AVAILABLE', held_by_user_id = NULL, booking_id = NULL, hold_expires_at = NULL
+     WHERE id IN (SELECT id FROM show_seats
+                  WHERE booking_id = $1 AND status = $2
+                  ORDER BY id FOR UPDATE)`,
+    [bookingId, fromStatus]
+  );
+}
+
+// Locks the user's booking row (FOR UPDATE) so its status can't change until we commit.
+// Returns undefined if it doesn't exist OR isn't this user's — the caller answers 404 for both.
+async function lockOwnBooking(client, userId, bookingId) {
+  if (!isUuid(bookingId)) return undefined;
+  const { rows } = await client.query(
+    `SELECT b.status, b.expires_at < NOW() AS hold_expired,
+            sh.starts_at - NOW() < make_interval(mins => $3) AS too_late_to_cancel
+     FROM bookings b JOIN shows sh ON sh.id = b.show_id
+     WHERE b.id = $1 AND b.user_id = $2
+     FOR UPDATE OF b`,
+    [bookingId, userId, config.booking.cancellationCutoffMinutes]
+  );
+  return rows[0];
+}
+
+// DELETE /api/bookings/:id/hold — user gives up seats before paying.
+async function releaseHold(userId, bookingId) {
+  await withTransaction(async (c) => {
+    const booking = await lockOwnBooking(c, userId, bookingId);
+    if (!booking) throw notFound("Booking not found");
+    // An already-expired hold is recorded as EXPIRED; otherwise CANCELLED (released by user).
+    const next = booking.hold_expired ? "EXPIRED" : "CANCELLED";
+    assertBookingTransition(booking.status, next);
+    await c.query("UPDATE bookings SET status = $2 WHERE id = $1", [bookingId, next]);
+    await freeSeatsOfBooking(c, bookingId, "HELD");
+  });
+  return getBookingForUser(userId, bookingId);
+}
+
+// POST /api/bookings/:id/cancel — cancel a CONFIRMED booking (refund comes in stage 2).
+async function cancelBooking(userId, bookingId) {
+  await withTransaction(async (c) => {
+    const booking = await lockOwnBooking(c, userId, bookingId);
+    if (!booking) throw notFound("Booking not found");
+    assertBookingTransition(booking.status, "CANCELLED");
+    if (booking.status !== "CONFIRMED") {
+      throw conflict("INVALID_STATE", "Only confirmed bookings can be cancelled; release a pending hold instead");
+    }
+    if (booking.too_late_to_cancel) {
+      throw unprocessable(
+        "CANCELLATION_CLOSED",
+        `Bookings can be cancelled until ${config.booking.cancellationCutoffMinutes} minutes before the show`
+      );
+    }
+    await c.query("UPDATE bookings SET status = 'CANCELLED' WHERE id = $1", [bookingId]);
+    await freeSeatsOfBooking(c, bookingId, "BOOKED");
+    // Stage 2: refund the payment via Razorpay here.
+  });
+  return getBookingForUser(userId, bookingId);
+}
+
+module.exports = { getBookingForUser, listBookingsForUser, releaseHold, cancelBooking, freeSeatsOfBooking };

@@ -291,3 +291,21 @@ blocking seats. A consistent lock order everywhere (booking → seats in ascendi
 keeps release, cancel, confirm and the cleanup job from deadlocking with holds.
 Trade-off: none significant.
 Files: backend/src/services/holdService.js
+
+## D-035: Releasing a hold sets the booking to CANCELLED (or EXPIRED if already expired)
+Alternatives: a separate RELEASED state; delete the booking row
+Why: keeps the state machine small — CANCELLED means "the user gave it up", before or
+after paying. If the hold had already run out, EXPIRED is the true reason. Rows are never
+deleted, so history stays complete.
+Trade-off: CANCELLED covers two situations; `updated_at` + payment rows tell them apart.
+Files: backend/src/services/bookingService.js, backend/src/utils/stateMachine.js
+
+## D-036: Release and cancel lock the booking row, then its seats in ascending id order
+Alternatives: one plain `UPDATE show_seats ... WHERE booking_id = $1`
+Why: a plain multi-row UPDATE locks rows in whatever order Postgres scans them, which could
+deadlock with a hold locking the same seats in ascending order. `WHERE id IN (SELECT ...
+ORDER BY id FOR UPDATE)` takes the locks in ascending order. The booking row is read with
+`FOR UPDATE` first, so its status can't change between the state check and the update
+(e.g. a payment confirmation arriving at the same moment — whichever locks first wins).
+Trade-off: slightly more complex SQL.
+Files: backend/src/services/bookingService.js (freeSeatsOfBooking, lockOwnBooking)

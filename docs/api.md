@@ -46,10 +46,10 @@ valid for 1 h; send it as `Authorization: Bearer <token>`.
 | Method | Path | Notes |
 |---|---|---|
 | POST 🔒🔁 | `/api/shows/:id/holds` | ✅ body `{ seatIds: [showSeatId, ...] }` → holds all or none, creates booking `PAYMENT_PENDING`. **201** `{ booking }`. Errors: 400 VALIDATION_ERROR / DUPLICATE_SEATS / INVALID_SEATS / IDEMPOTENCY_KEY_REQUIRED · 404 show · **409 SEATS_TAKEN** (`details.seatId`) / ACTIVE_HOLD_EXISTS / REQUEST_IN_PROGRESS · 422 TOO_MANY_SEATS / SHOW_STARTED / IDEMPOTENCY_KEY_REUSED |
-| DELETE 🔒 | `/api/bookings/:id/hold` | release my hold |
+| DELETE 🔒 | `/api/bookings/:id/hold` | ✅ release my pending hold → seats AVAILABLE, booking CANCELLED (EXPIRED if the hold had run out). **200** `{ booking }` · 404 · 409 INVALID_STATE |
 | GET 🔒 | `/api/bookings` | ✅ my bookings, newest first: `{ bookings: [booking] }` |
 | GET 🔒 | `/api/bookings/:id` | ✅ `{ booking }`; **404** if it doesn't exist, isn't mine, or the id is malformed |
-| POST 🔒 | `/api/bookings/:id/cancel` | cancel confirmed booking (404 if not mine) |
+| POST 🔒 | `/api/bookings/:id/cancel` | ✅ cancel a CONFIRMED booking → seats AVAILABLE. **200** `{ booking }` · 404 · 409 INVALID_STATE · 422 CANCELLATION_CLOSED (less than 60 min before the show). Refund added in stage 2 |
 
 ## Payments (stage 2)
 | Method | Path | Notes |

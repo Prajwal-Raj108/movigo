@@ -19,4 +19,12 @@ async function getOne(req, res) {
   res.json({ booking: await bookingService.getBookingForUser(req.user.id, req.valid.params.id) });
 }
 
-module.exports = { createHold, listMine, getOne };
+async function releaseHold(req, res) {
+  res.json({ booking: await bookingService.releaseHold(req.user.id, req.valid.params.id) });
+}
+
+async function cancel(req, res) {
+  res.json({ booking: await bookingService.cancelBooking(req.user.id, req.valid.params.id) });
+}
+
+module.exports = { createHold, listMine, getOne, releaseHold, cancel };

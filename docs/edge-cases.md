@@ -48,7 +48,7 @@ Full explanations: [concepts.md](concepts.md).
 ### 7. Unauthorized actions (IDOR) and enumeration
 - **Scenario:** A sends `POST /api/bookings/<B's id>/cancel` from Postman.
 - **Fix:** `AND user_id = $2` from JWT in every query; 404 for missing and not-yours; UUID ids. (D-009)
-- **File:** services/bookingService.js *(planned)*
+- **File:** backend/src/services/bookingService.js (every query has `user_id = $userId` from the JWT; `lockOwnBooking`)
 - **Test:** A cancels B's booking → 404, booking unchanged; response identical to a random UUID. *(planned)*
 
 ---
