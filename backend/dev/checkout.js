@@ -81,8 +81,12 @@ $("releaseBtn").onclick = async () => {
   refreshBookings();
 };
 
-$("payBtn").onclick = async () => {
-  const { order } = await api("POST", `/api/bookings/${state.booking.id}/payment-order`, null, { "Idempotency-Key": crypto.randomUUID() });
+$("payBtn").onclick = () => payBooking(state.booking.id);
+
+// Works for a fresh hold AND for a pending booking after the user closed everything and
+// came back: the server returns the SAME Razorpay order for the booking (one order per booking).
+async function payBooking(bookingId) {
+  const { order } = await api("POST", `/api/bookings/${bookingId}/payment-order`, null, { "Idempotency-Key": crypto.randomUUID() });
   log("Order created (amount computed by the server)", order);
   const rzp = new Razorpay({
     key: order.keyId, // public Key ID only — the secret never reaches the browser
@@ -92,6 +96,19 @@ $("payBtn").onclick = async () => {
     name: "Ticket Booking (test)",
     description: `Booking ${order.bookingId.slice(0, 8)}`,
     prefill: { email: $("email").value },
+    // ASK Razorpay to show a UPI-ID ("collect") block first, so test IDs like success@razorpay
+    // can be typed. Razorpay decides per account whether collect is enabled; on accounts
+    // where it isn't, this block is silently ignored and UPI shows only the QR (which real
+    // UPI apps can't pay in test mode). Other methods stay available below.
+    config: {
+      display: {
+        blocks: {
+          upiId: { name: "Pay with UPI ID", instruments: [{ method: "upi", flows: ["collect"] }] },
+        },
+        sequence: ["block.upiId"],
+        preferences: { show_default_blocks: true },
+      },
+    },
     // Browser path: Razorpay hands us order id + payment id + signature; the SERVER verifies.
     handler: async (response) => {
       log("Checkout success handler (unverified until the server checks it)", response);
@@ -104,7 +121,7 @@ $("payBtn").onclick = async () => {
   });
   rzp.on("payment.failed", (r) => log("Payment failed (hold is kept, you can retry)", r.error));
   rzp.open();
-};
+}
 
 async function refreshBookings() {
   if (!state.token) return;
@@ -113,13 +130,25 @@ async function refreshBookings() {
     .map(
       (b) => `<tr><td>${b.id.slice(0, 8)}…</td><td>${b.status}</td><td>${b.show.movieTitle}<br>${new Date(b.show.startsAt).toLocaleString("en-IN")}</td>
       <td>${b.seats.map((s) => s.row + s.number).join(", ")}</td><td>${rupees(b.amountPaise)}</td>
-      <td>${b.status === "CONFIRMED" ? `<button data-cancel="${b.id}">Cancel + refund</button>` : ""}</td></tr>`
+      <td>${b.status === "CONFIRMED" ? `<button data-cancel="${b.id}">Cancel + refund</button>` : ""}${
+        b.status === "PAYMENT_PENDING"
+          ? `<button data-pay="${b.id}">Pay</button> <button data-release="${b.id}">Release</button><br><small>hold until ${new Date(b.expiresAt).toLocaleTimeString()}</small>`
+          : ""
+      }</td></tr>`
     )
     .join("");
   document.querySelectorAll("[data-cancel]").forEach((btn) => {
     btn.onclick = async () => {
       const { booking } = await api("POST", `/api/bookings/${btn.dataset.cancel}/cancel`);
       log("Cancelled (refund requested)", booking);
+      refreshBookings();
+    };
+  });
+  document.querySelectorAll("[data-pay]").forEach((btn) => (btn.onclick = () => payBooking(btn.dataset.pay)));
+  document.querySelectorAll("[data-release]").forEach((btn) => {
+    btn.onclick = async () => {
+      const { booking } = await api("DELETE", `/api/bookings/${btn.dataset.release}/hold`);
+      log("Hold released", booking);
       refreshBookings();
     };
   });

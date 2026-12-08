@@ -22,8 +22,11 @@
 <body>
   <h1>Dev checkout page (Stage 2)</h1>
   <p class="note">Development-only page to exercise the real flow: login → hold seats → Razorpay
-    test checkout → verify → booking. Pay with test card <code>4111 1111 1111 1111</code> (any future
-    expiry, any CVV) or UPI <code>success@razorpay</code> / <code>failure@razorpay</code>.</p>
+    test checkout → verify → booking. Test payments: <b>Card</b> <code>4111 1111 1111 1111</code> (any future expiry, any CVV);
+    <b>Netbanking / Wallet / Pay Later</b>: pick any option → a Razorpay test page opens in a new window → click
+    <i>Success</i> or <i>Failure</i> (allow pop-ups). <b>UPI</b>: only if your account shows a UPI-ID field, type
+    <code>success@razorpay</code>; the UPI QR cannot be paid in test mode. A pending booking can be paid later from
+    "My bookings" (same order is reused).</p>
 
   <h2>1. Login</h2>
   <div class="row">
