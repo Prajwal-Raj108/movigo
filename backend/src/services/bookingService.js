@@ -111,7 +111,7 @@ async function releaseHold(userId, bookingId) {
 
 // POST /api/bookings/:id/cancel — cancel a CONFIRMED booking (refund comes in stage 2).
 async function cancelBooking(userId, bookingId) {
-  await withTransaction(async (c) => {
+  const refundRowId = await withTransaction(async (c) => {
     const booking = await lockOwnBooking(c, userId, bookingId);
     if (!booking) throw notFound("Booking not found");
     assertBookingTransition(booking.status, "CANCELLED");
@@ -126,8 +126,16 @@ async function cancelBooking(userId, bookingId) {
     }
     await c.query("UPDATE bookings SET status = 'CANCELLED' WHERE id = $1", [bookingId]);
     await freeSeatsOfBooking(c, bookingId, "BOOKED");
-    // Stage 2: refund the payment via Razorpay here.
+    // Full refund (D-021). The decision is stored in this same transaction (REFUND_PENDING),
+    // the Razorpay call happens after COMMIT (D-042, D-045).
+    const pay = await c.query(
+      `UPDATE payments SET status = 'REFUND_PENDING'
+       WHERE booking_id = $1 AND status = 'CAPTURED' RETURNING id`,
+      [bookingId]
+    );
+    return pay.rows[0]?.id;
   });
+  if (refundRowId) await require("./refundService").processRefund(refundRowId);
   return getBookingForUser(userId, bookingId);
 }
 

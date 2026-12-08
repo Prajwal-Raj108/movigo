@@ -49,7 +49,7 @@ valid for 1 h; send it as `Authorization: Bearer <token>`.
 | DELETE 🔒 | `/api/bookings/:id/hold` | ✅ release my pending hold → seats AVAILABLE, booking CANCELLED (EXPIRED if the hold had run out). **200** `{ booking }` · 404 · 409 INVALID_STATE |
 | GET 🔒 | `/api/bookings` | ✅ my bookings, newest first: `{ bookings: [booking] }` |
 | GET 🔒 | `/api/bookings/:id` | ✅ `{ booking }`; **404** if it doesn't exist, isn't mine, or the id is malformed |
-| POST 🔒 | `/api/bookings/:id/cancel` | ✅ cancel a CONFIRMED booking → seats AVAILABLE. **200** `{ booking }` · 404 · 409 INVALID_STATE · 422 CANCELLATION_CLOSED (less than 60 min before the show). Refund added in stage 2 |
+| POST 🔒 | `/api/bookings/:id/cancel` | ✅ cancel a CONFIRMED booking → seats AVAILABLE + **full refund** via Razorpay (payment REFUND_PENDING → REFUNDED). **200** `{ booking }` · 404 · 409 INVALID_STATE · 422 CANCELLATION_CLOSED (less than 60 min before the show) |
 
 ## Payments (stage 2)
 | Method | Path | Notes |

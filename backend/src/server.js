@@ -15,7 +15,12 @@ const jobs = [];
 if (config.enableJobs) {
   const { startExpireHoldsJob } = require("./jobs/expireHolds");
   jobs.push(startExpireHoldsJob());
-  logger.info("Background jobs started: expireHolds (every 30 s)");
+  // Payment reconciliation needs Razorpay keys; without them there is nothing to ask.
+  if (config.razorpay.keyId && config.razorpay.keySecret) {
+    const { startReconcilePaymentsJob } = require("./jobs/reconcilePayments");
+    jobs.push(startReconcilePaymentsJob());
+  }
+  logger.info(`Background jobs started: ${jobs.length} (expireHolds every 30 s, reconcilePayments every 2 min)`);
 }
 
 // Graceful shutdown: stop accepting requests, let in-flight ones finish, close DB pool.

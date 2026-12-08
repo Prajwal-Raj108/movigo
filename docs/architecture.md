@@ -74,8 +74,9 @@ free → take it atomically; taken by someone else → refund via Razorpay, book
 - **expireHolds** (every 30 s, `backend/src/jobs/expireHolds.js`): expired bookings → EXPIRED,
   expired seats → AVAILABLE, stale idempotency keys deleted; `ORDER BY id FOR UPDATE SKIP LOCKED`.
   Tidiness only; lazy expiry guarantees correctness.
-- **reconcilePayments** (stage 2): bookings stuck in PAYMENT_PENDING with an order →
-  ask Razorpay → confirm / refund / expire.
+- **reconcilePayments** (every 2 min, `backend/src/jobs/reconcilePayments.js`): (1) orders still
+  CREATED for 2+ min (last 24 h) → ask Razorpay for the order's payments → a captured one →
+  `confirmBooking()`; (2) payments REFUND_PENDING → retry the refund. Started only if Razorpay keys exist.
 
 ### 5. Release and cancel (`backend/src/services/bookingService.js`)
 One transaction: `SELECT ... FROM bookings WHERE id = $1 AND user_id = $2 FOR UPDATE` (not found
