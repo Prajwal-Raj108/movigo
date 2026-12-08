@@ -34,7 +34,7 @@ function createApp() {
     res.json({ status: "ok" });
   });
 
-  // Routes are mounted here in later steps.
+  app.use("/api/auth", require("./routes/auth"));
 
   app.use(notFoundRoute);
   app.use(errorHandler);

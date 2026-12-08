@@ -18,12 +18,15 @@
   422 business rule (e.g. too many seats) · 429 rate limited · 500 server error.
 - Money in **paise**, times in **UTC ISO-8601**.
 
-## Auth
-| Method | Path | Body | Returns |
-|---|---|---|---|
-| POST | `/api/auth/register` | `{ name, email, password }` | `{ user, token }` |
-| POST | `/api/auth/login` | `{ email, password }` | `{ user, token }` |
-| GET 🔒 | `/api/auth/me` | — | `{ user }` |
+## Auth ✅ implemented
+| Method | Path | Body | Success | Errors |
+|---|---|---|---|---|
+| POST | `/api/auth/register` | `{ name (1–100), email, password (8–72) }` | **201** `{ user, token }` | 400 VALIDATION_ERROR · 409 EMAIL_TAKEN |
+| POST | `/api/auth/login` | `{ email, password }` | **200** `{ user, token }` | 400 · 401 UNAUTHORIZED (same for unknown email and wrong password) |
+| GET 🔒 | `/api/auth/me` | — | **200** `{ user }` | 401 |
+
+`user` = `{ id, name, email, createdAt }`. Email is trimmed and lowercased. `token` is a JWT
+valid for 1 h; send it as `Authorization: Bearer <token>`.
 
 ## Catalog (public)
 | Method | Path | Returns |

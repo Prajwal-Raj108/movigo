@@ -235,3 +235,20 @@ Why: versioned, ordered, reversible (`down`), and the DB records which ran. Raw 
 keeps the schema readable. `migrate.js` reuses our config, so tests migrate the test DB.
 Trade-off: none significant.
 Files: backend/src/db/migrate.js, backend/src/db/migrations/
+
+## D-029: Login errors don't reveal which emails exist
+Alternatives: "no such user" vs "wrong password" messages
+Why: different messages (or different response times) let an attacker test which emails
+have accounts. Login returns the same 401 for both, and compares against a dummy bcrypt
+hash when the email doesn't exist, so the timing is the same too. (Register still says
+EMAIL_TAKEN — an accepted, common trade-off for usability; rate limiting limits probing.)
+Trade-off: slightly less helpful message for users who mistype their email.
+Files: backend/src/services/authService.js
+
+## D-030: JWT details — `sub` claim, HS256 pinned, 1 h expiry, user id only in payload
+Alternatives: put name/email/roles in the token; accept any algorithm
+Why: the payload is readable by anyone (not encrypted), so it holds only the user id.
+Verification pins `algorithms: ["HS256"]` so a token can't pick a weaker/none algorithm.
+Short expiry limits damage from a stolen token (refresh tokens: later).
+Trade-off: users log in again after 1 h for now.
+Files: backend/src/middleware/auth.js
