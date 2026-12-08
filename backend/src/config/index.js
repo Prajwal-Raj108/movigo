@@ -1,0 +1,52 @@
+// Loads environment variables once and exposes them as a typed, validated object.
+// Every other file imports config from here instead of reading process.env directly,
+// so a missing/invalid variable fails fast at startup, not in the middle of a request.
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, "../../.env"), quiet: true });
+const { z } = require("zod");
+
+const schema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  PORT: z.coerce.number().int().positive().default(3000),
+  CORS_ORIGIN: z.string().default("http://localhost:5173"),
+  DATABASE_URL: z.string().min(1),
+  TEST_DATABASE_URL: z.string().optional(),
+  JWT_SECRET: z.string().min(32, "JWT_SECRET must be a long random string"),
+  JWT_EXPIRES_IN: z.string().default("1h"),
+  HOLD_DURATION_MINUTES: z.coerce.number().int().positive().default(5),
+  MAX_SEATS_PER_BOOKING: z.coerce.number().int().positive().default(10),
+  CANCELLATION_CUTOFF_MINUTES: z.coerce.number().int().nonnegative().default(60),
+  ENABLE_JOBS: z.enum(["true", "false"]).default("true"),
+  LOG_LEVEL: z.string().default("info"),
+});
+
+const parsed = schema.safeParse(process.env);
+if (!parsed.success) {
+  // Startup error: print which variables are wrong and stop.
+  console.error("Invalid environment configuration:", z.prettifyError(parsed.error));
+  process.exit(1);
+}
+const env = parsed.data;
+const isTest = env.NODE_ENV === "test";
+
+if (isTest && !env.TEST_DATABASE_URL) {
+  console.error("TEST_DATABASE_URL is required when NODE_ENV=test");
+  process.exit(1);
+}
+
+module.exports = {
+  env: env.NODE_ENV,
+  isTest,
+  port: env.PORT,
+  corsOrigin: env.CORS_ORIGIN,
+  // Tests always use the separate test database so they never touch dev data.
+  databaseUrl: isTest ? env.TEST_DATABASE_URL : env.DATABASE_URL,
+  jwt: { secret: env.JWT_SECRET, expiresIn: env.JWT_EXPIRES_IN },
+  booking: {
+    holdMinutes: env.HOLD_DURATION_MINUTES,
+    maxSeats: env.MAX_SEATS_PER_BOOKING,
+    cancellationCutoffMinutes: env.CANCELLATION_CUTOFF_MINUTES,
+  },
+  enableJobs: env.ENABLE_JOBS === "true" && !isTest,
+  logLevel: isTest ? "silent" : env.LOG_LEVEL,
+};

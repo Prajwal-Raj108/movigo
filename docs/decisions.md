@@ -158,7 +158,7 @@ Why: the user knows JS; focus stays on backend design. zod validates inputs at r
 Trade-off: fewer compile-time checks.
 Files: —
 
-## D-019: Payment failure keeps the hold (until cancel or expiry) — TO CONFIRM WITH USER
+## D-019: Payment failure keeps the hold (until cancel or expiry) — confirmed by user (Stage 1)
 Alternatives: release seats immediately on failure
 Why: Razorpay checkout lets the user retry on the same order while the hold is valid;
 releasing at once would make them lose their seats over a declined card.
@@ -172,3 +172,29 @@ so they get their own database (`ticketing_test`) and never touch dev data.
 Trade-off: `postgresql@16` isn't on PATH by default (add
 `/opt/homebrew/opt/postgresql@16/bin` to PATH).
 Files: .env.example
+
+## D-021: Booking rule defaults (confirmed by user at Stage 1 start)
+Alternatives: other values
+Why: hold **5 min** (enough to pay, short enough not to block others); **max 10 seats**
+per booking; **one active hold per user per show** (anti-hoarding, enforced by a partial
+UNIQUE index — see D-026); cancellation allowed until **60 min before the show** with a
+full refund (refund itself in stage 2). All configurable in `.env`.
+Trade-off: values are product choices, not technical ones.
+Files: backend/src/config/index.js, .env.example
+
+## D-022: Express 5 + a central error handler with one error format
+Alternatives: Express 4 (needs try/catch or a wrapper in every async route)
+Why: Express 5 forwards errors thrown in async handlers to the error middleware
+automatically. Expected errors are `AppError(status, code, message)`; anything else is a
+bug → logged, generic 500 (no internal details leak). Every error has the shape
+`{ error: { code, message, details? } }` so the frontend handles them one way.
+Trade-off: none significant.
+Files: backend/src/utils/errors.js, backend/src/middleware/errorHandler.js
+
+## D-023: Config validated at startup (zod) and read from one module
+Alternatives: read `process.env` wherever needed
+Why: a missing or invalid variable (e.g. short JWT secret) stops the server immediately
+with a clear message, instead of failing on some later request. Tests automatically use
+`TEST_DATABASE_URL`.
+Trade-off: one more file.
+Files: backend/src/config/index.js
