@@ -5,6 +5,8 @@ All notable changes, newest first. One entry per stage / meaningful step.
 ## [Unreleased]
 
 ### Stage 2 — Payments (2026-12-08)
+- Verified live (Razorpay test mode + ngrok): card payment, webhooks accepted, browser/webhook race confirmed once, late payment confirmed.
+- Dev page: Pay / Release for pending bookings; Indian test card numbers.
 - Razorpay test mode: one gateway module, test keys only outside production, fake gateway in tests.
 - `POST /api/bookings/:id/payment-order`: one order per booking, amount from the DB, saved before paying.
 - `confirmBooking()`: single idempotent confirmation (locks booking → payment → seats); late payments
