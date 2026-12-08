@@ -4,6 +4,19 @@ All notable changes, newest first. One entry per stage / meaningful step.
 
 ## [Unreleased]
 
+### Stage 2 — Payments (2026-12-08)
+- Razorpay test mode: one gateway module, test keys only outside production, fake gateway in tests.
+- `POST /api/bookings/:id/payment-order`: one order per booking, amount from the DB, saved before paying.
+- `confirmBooking()`: single idempotent confirmation (locks booking → payment → seats); late payments
+  confirmed if seats are free, otherwise refunded; payments for released bookings / started shows refunded.
+- Browser path `POST /api/payments/verify` (HMAC, ownership, payment re-fetched).
+- Webhook `POST /api/webhooks/razorpay` (raw body, HMAC, event dedupe, retries).
+- Refunds via outbox (REFUND_PENDING) on cancel and late payments; reconciliation job every 2 min.
+- Migration 4: UNIQUE(booking_id) on payments, REFUND_PENDING, refunded_at.
+- Dev-only checkout page at `/dev/`. ngrok installed.
+- 50 tests (17 new for payments), verified against broken code.
+- Docs: payments.md rewritten, decisions D-040..D-051, concepts §32–35, interview notes.
+
 ### Stage 1 — Backend core (2026-12-08)
 - Backend skeleton: Express 5, zod-validated config, pg pool + transactions, helmet, CORS,
   pino logging, central error handler (`{ error: { code, message } }`), `/api/health`.

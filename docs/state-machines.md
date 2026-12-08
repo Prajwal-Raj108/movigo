@@ -67,16 +67,26 @@ PAYMENT_PENDING ──┼──▶ EXPIRED    (hold ran out, no payment)
 | PAYMENT_PENDING | EXPIRED | cleanup job — hold expired, no payment |
 | PAYMENT_PENDING | FAILED | payment failed and the hold was given up (see D-019) |
 | PAYMENT_PENDING | REFUNDED | paid late, a seat was taken by someone else → refund |
+| EXPIRED | CONFIRMED | a captured payment arrives late and every seat is still free (`confirmBooking()` only) |
+| EXPIRED | REFUNDED | a captured payment arrives late but a seat was taken → automatic refund |
 | PAYMENT_PENDING | CANCELLED | user releases the hold (`DELETE /api/bookings/:id/hold`); if the hold had already expired it becomes EXPIRED instead |
 | CONFIRMED | CANCELLED | user cancels, allowed until 60 min before the show (D-021) |
 
-Terminal states: EXPIRED, FAILED, REFUNDED, CANCELLED.
+Terminal states: FAILED, REFUNDED, CANCELLED. EXPIRED is terminal unless a verified payment arrives (D-039).
+
+### Payment state (table `payments`)
+```
+CREATED ──captured──▶ CAPTURED ──cancel──▶ REFUND_PENDING ──refund API ok──▶ REFUNDED
+   └──captured, but seats lost / booking closed / show started──▶ REFUND_PENDING
+```
+REFUND_PENDING is the outbox (D-042): the refund is owed; the reconciliation job retries until REFUNDED.
 
 ```js
 const bookingTransitions = {
   PAYMENT_PENDING: ["CONFIRMED", "EXPIRED", "FAILED", "REFUNDED", "CANCELLED"],
   CONFIRMED: ["CANCELLED"],
-  EXPIRED: [], FAILED: [], REFUNDED: [], CANCELLED: [],
+  EXPIRED: ["CONFIRMED", "REFUNDED"], // late payment only
+  FAILED: [], REFUNDED: [], CANCELLED: [],
 };
 ```
 
