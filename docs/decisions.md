@@ -309,3 +309,31 @@ ORDER BY id FOR UPDATE)` takes the locks in ascending order. The booking row is 
 (e.g. a payment confirmation arriving at the same moment — whichever locks first wins).
 Trade-off: slightly more complex SQL.
 Files: backend/src/services/bookingService.js (freeSeatsOfBooking, lockOwnBooking)
+
+## D-037: Cleanup job uses `ORDER BY id FOR UPDATE SKIP LOCKED`
+Alternatives: plain `UPDATE ... WHERE status='HELD' AND hold_expires_at < NOW()`
+Why: a plain multi-row UPDATE locks rows in scan order and waits on rows users are working
+on — it could deadlock with a hold, or stall user requests. Picking rows with
+`ORDER BY id` (same lock order as everyone) and `SKIP LOCKED` (ignore rows someone else has
+locked right now) means the job never waits on or blocks a user; skipped rows are handled
+next round. The job also deletes idempotency keys stuck IN_PROGRESS > 5 min and any key
+older than 24 h. Runs every 30 s via node-cron with a no-overlap flag; `ENABLE_JOBS=false`
+turns it off on extra instances.
+Trade-off: none — correctness never depended on it (lazy expiry).
+Files: backend/src/jobs/expireHolds.js, backend/src/server.js
+
+## D-038: Rate limits in memory for now (Redis store in stage 4)
+Alternatives: Redis-backed counters now
+Why: one server in stages 1–3, so in-memory counters are correct. Limits: 300 req / 15 min
+per IP (whole API), 20 / 15 min per IP on login + register (password guessing), 10 holds /
+min per **user** (the action that blocks seats). Answers 429 RATE_LIMITED. Disabled in tests.
+Trade-off: with 3 servers each counts separately (effectively 3× the limit) until a shared
+Redis store is added in stage 4. Behind Nginx, Express must `trust proxy` to see real IPs.
+Files: backend/src/middleware/rateLimit.js
+
+## D-039: Late payment vs cleanup job — to handle in stage 2
+Note: the cleanup job may mark a booking EXPIRED before a late Razorpay payment arrives.
+Stage 2's `confirmBooking()` must therefore also accept EXPIRED bookings that have a
+captured payment: re-take the seats if still free (→ CONFIRMED) or refund (→ REFUNDED).
+The state machine will gain `EXPIRED → CONFIRMED | REFUNDED` (only via a verified payment).
+Files: backend/src/utils/stateMachine.js (stage 2)

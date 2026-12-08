@@ -3,6 +3,7 @@ const { z } = require("zod");
 const { validate } = require("../middleware/validate");
 const { requireAuth } = require("../middleware/auth");
 const { idempotent } = require("../middleware/idempotency");
+const { holdLimiter } = require("../middleware/rateLimit");
 const { intIdParams } = require("./schemas");
 const catalog = require("../controllers/catalogController");
 const bookings = require("../controllers/bookingController");
@@ -16,10 +17,11 @@ const router = Router();
 router.get("/:id", validate({ params: intIdParams }), catalog.getShow);
 router.get("/:id/seats", validate({ params: intIdParams }), catalog.getSeatMap);
 
-// Order matters: who are you → is the input valid → have we seen this action → do it.
+// Order matters: who are you → not too many → is the input valid → seen this action? → do it.
 router.post(
   "/:id/holds",
   requireAuth,
+  holdLimiter,
   validate({ params: intIdParams, body: holdBody }),
   idempotent("create-hold"),
   bookings.createHold

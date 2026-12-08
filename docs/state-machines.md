@@ -36,7 +36,8 @@ AVAILABLE ───────────────▶ HELD ─────�
 
 **Lazy expiry:** a row may still say HELD after its deadline. Every read and write
 treats `HELD AND hold_expires_at < NOW()` as AVAILABLE. This rule lives in one helper
-(`backend/src/utils/availability.js`, planned).
+(`backend/src/utils/availability.js`). The cleanup job (`backend/src/jobs/expireHolds.js`)
+later stores the change: HELD → AVAILABLE and the booking PAYMENT_PENDING → EXPIRED.
 
 ```js
 // backend/src/utils/stateMachine.js

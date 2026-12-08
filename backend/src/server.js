@@ -10,7 +10,13 @@ const server = app.listen(config.port, () => {
 });
 
 const jobs = [];
-// Background jobs are registered here in a later step.
+// Background jobs. Set ENABLE_JOBS=false on extra instances (stage 4) — running them on
+// several servers is harmless (idempotent), just wasteful.
+if (config.enableJobs) {
+  const { startExpireHoldsJob } = require("./jobs/expireHolds");
+  jobs.push(startExpireHoldsJob());
+  logger.info("Background jobs started: expireHolds (every 30 s)");
+}
 
 // Graceful shutdown: stop accepting requests, let in-flight ones finish, close DB pool.
 function shutdown(signal) {

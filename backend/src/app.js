@@ -8,6 +8,7 @@ const config = require("./config");
 const logger = require("./utils/logger");
 const db = require("./db/pool");
 const { notFoundRoute, errorHandler } = require("./middleware/errorHandler");
+const { apiLimiter } = require("./middleware/rateLimit");
 
 function createApp() {
   const app = express();
@@ -27,6 +28,7 @@ function createApp() {
     })
   );
   app.use(express.json({ limit: "100kb" })); // parse JSON bodies; cap size
+  app.use("/api", apiLimiter); // per-IP request cap for the whole API
 
   // Health check: used by load balancers / Docker (stage 4) to see if this server is alive.
   app.get("/api/health", async (req, res) => {

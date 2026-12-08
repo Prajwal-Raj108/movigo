@@ -30,7 +30,7 @@ Full explanations: [concepts.md](concepts.md).
 ### 4. Abandoned holds
 - **Scenario:** user holds seats and closes the tab; seats would stay HELD forever.
 - **Fix:** `hold_expires_at` + lazy expiry in every query + cleanup job. (D-007)
-- **File:** utils/availability.js, jobs/expireHolds.js *(planned)*
+- **File:** backend/src/utils/availability.js (lazy rule), backend/src/jobs/expireHolds.js (cleanup every 30 s)
 - **Test:** set `hold_expires_at` in the past → seat map shows AVAILABLE and another user can hold it. *(planned)*
 
 ### 5. Payment after the hold expired
@@ -74,7 +74,7 @@ Full explanations: [concepts.md](concepts.md).
 - **Fix:** Socket.IO live updates (stage 4); the atomic hold stays the final authority.
 
 ### 14. Seat hoarding / bots
-- **Fix:** max seats per booking, one active hold per user per show, rate limiting.
+- **Fix:** max 10 seats per booking (holdService), one pending hold per user per show (partial UNIQUE index), rate limiting: 10 holds/min per user, 20 login attempts/15 min per IP, 300 requests/15 min per IP (backend/src/middleware/rateLimit.js).
 
 ### 15. Traffic spike
 - **Fix:** Redis cache for seat maps, horizontal scaling (stage 4).
