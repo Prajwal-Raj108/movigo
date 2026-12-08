@@ -109,7 +109,8 @@ Demo login (test data from the seed script): `demo@example.com` / `demo12345`.
 
 ## Tests and results
 
-`npm test` (from `backend/`) runs 33 tests against a separate `ticketing_test` database in about 4 s.
+`npm test` (from `backend/`) runs 50 tests against a separate `ticketing_test` database in about 5 s.
+Razorpay is replaced by an in-memory fake in tests (no network, no real keys).
 
 | Guarantee | Test | Result |
 |---|---|---|
@@ -118,8 +119,14 @@ Demo login (test data from the seed script): `demo@example.com` / `demo12345`.
 | All or none | one seat of four taken | other three stay AVAILABLE |
 | Idempotency | 10 identical requests at once | **1** booking |
 | No IDOR | access another user's booking | 404, identical to a non-existent id |
+| Payment confirmed once | browser path + 2 webhooks at the same moment | **1** confirmation, 0 refunds |
+| No fake payments | forged signatures (browser + webhook) | 400, nothing changes |
+| Late payment | hold expired, seat taken by someone else | booking REFUNDED, **1** refund |
+| Refunds never lost | refund API down | REFUND_PENDING → retried → refunded once |
 
 The tests were checked against broken code: without the `.sort()` the deadlock test fails
-with real Postgres deadlocks; without the availability condition all 50 racers "win" the seat.
+with real Postgres deadlocks; without the availability condition all 50 racers "win" the seat;
+without the "already processed" check payments are processed twice; accepting any webhook
+signature lets a forged webhook through — each time a test failed.
 
 Load-test numbers (stage 4) will be recorded here.

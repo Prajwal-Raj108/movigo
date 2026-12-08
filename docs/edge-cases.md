@@ -39,8 +39,8 @@ Full explanations: [concepts.md](concepts.md).
 ### 5. Payment after the hold expired
 - **Scenario:** user pays at minute 6; seat may have gone to someone else.
 - **Fix:** `confirmBooking()` checks per seat: still ours → BOOKED; expired but free → take it; taken → auto refund. (D-010)
-- **File:** services/paymentService.js *(planned, stage 2)*
-- **Test:** expire hold, let another user take a seat, then confirm → booking REFUNDED. *(planned)*
+- **File:** backend/src/services/paymentService.js (`confirmBooking`), backend/src/services/refundService.js
+- **Test:** `backend/tests/payments.test.js` — seats still free → CONFIRMED (EXPIRED → CONFIRMED); seat taken → REFUNDED + one refund; released before paying → refund; show started → refund.
 
 ### 6. Duplicate requests
 - **Scenario:** double-click, or retry after a lost response → second booking / second charge.
@@ -58,20 +58,32 @@ Full explanations: [concepts.md](concepts.md).
 
 ## Later — scale and robustness
 
-### 8. Paid, then server crashed before saving
-- **Fix:** webhook path + reconciliation job. *(stage 2)*
+### 8. Paid, then the tab closed / server crashed before saving
+- **Fix:** webhook path + reconciliation job (asks Razorpay about orders still CREATED).
+- **File:** backend/src/services/webhookService.js, backend/src/jobs/reconcilePayments.js
+- **Test:** `payments.test.js` — "paid but no webhook and tab closed → reconciliation confirms".
 
-### 9. Lost / duplicated webhooks
-- **Fix:** `webhook_events` PK on event id (skip repeats); reconciliation for lost ones. *(stage 2)*
+### 9. Lost / duplicated webhooks, both paths at once
+- **Fix:** `webhook_events` PK on event id (skip repeats); `confirmBooking()` idempotent by state (payment row locked, "already processed"); reconciliation for lost ones.
+- **Test:** `payments.test.js` — redelivered event → duplicate; browser + 2 webhooks at the same moment → confirmed exactly once, no refund.
+  *Proof the test works:* removing the "already processed" check makes 2 tests fail.
 
 ### 10. Fake "payment succeeded" request
-- **Fix:** HMAC signature verification on both paths. *(stage 2)*
+- **Fix:** HMAC signature verification on both paths (constant-time compare); browser path also checks the order is mine and re-fetches the payment from Razorpay.
+- **File:** backend/src/utils/signatures.js
+- **Test:** `payments.test.js` — forged signature (browser and webhook) → 400, nothing changes; someone else's valid response → 404.
+  *Proof the test works:* accepting any webhook signature makes the forged-webhook test fail.
 
 ### 11. Tampered amount
-- **Fix:** amount computed from held seats on the server; never read from the browser. *(stage 2)*
+- **Fix:** amount computed from held seats on the server, never read from the browser; `confirmBooking()` compares the paid amount + currency with our record.
+- **Test:** `payments.test.js` — order amount comes from the server; a ₹1 payment for a ₹400 order → AMOUNT_MISMATCH, not confirmed.
 
 ### 12. Cancel and confirm at the same moment
-- **Fix:** both are conditional updates on the booking row; first wins, second rejected cleanly.
+- **Fix:** both lock the booking row (`FOR UPDATE`); whichever is first wins. If the release wins, the payment that arrives after is refunded (REFUND_BOOKING_CLOSED).
+
+### 16. Refund API fails
+- **Fix:** REFUND_PENDING written in the decision transaction; reconciliation retries; before retrying it checks Razorpay's refunded amount so it never refunds twice.
+- **Test:** `payments.test.js` — refund call fails → REFUND_PENDING → reconciliation → REFUNDED, exactly one refund.
 
 ### 13. Stale seat map
 - **Fix:** Socket.IO live updates (stage 4); the atomic hold stays the final authority.
