@@ -65,10 +65,25 @@ brew install postgresql@16
 brew services start postgresql@16
 createdb ticketing_dev
 createdb ticketing_test
-cp .env.example backend/.env   # then edit values
+cp .env.example backend/.env   # then edit DATABASE_URL user and JWT_SECRET
+
+cd backend
+npm install
+npm run migrate          # create tables in ticketing_dev
+npm run migrate:test     # create tables in ticketing_test
+npm run seed             # sample movies, theatres, shows + demo user
+npm run dev              # API on http://localhost:3000 (restarts on file change)
 ```
 
-Install and run commands will be added in Stage 1.
+Demo login (test data from the seed script): `demo@example.com` / `demo12345`.
+
+| Command | Does |
+|---|---|
+| `npm run dev` | start API with auto-restart |
+| `npm start` | start API |
+| `npm run migrate` / `migrate:down` | apply / undo migrations |
+| `npm run seed` | wipe dev DB and load sample data |
+| `npm test` | run all tests (uses `ticketing_test`) |
 
 ---
 
