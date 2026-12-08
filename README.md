@@ -7,11 +7,12 @@ and get a confirmed booking.
 The focus is **how it is built**, not feature count: correct behaviour when many people
 book the same seat at once, safe payments, and security against common attacks.
 
-> Status: **Stage 0 (setup) complete.** Backend code starts in Stage 1.
+> Status: **Stage 1 (backend core) complete** — booking API with atomic holds, 33 passing tests.
+> Next: Stage 2 (Razorpay payments).
 
 ---
 
-## Key features (planned)
+## Key features
 
 | Problem | How it's solved |
 |---|---|
@@ -21,9 +22,9 @@ book the same seat at once, safe payments, and security against common attacks.
 | Abandoned holds | `hold_expires_at` timestamp + lazy expiry + cleanup job (no in-memory timers) |
 | Double-clicks / network retries | **Idempotency keys** |
 | Viewing / cancelling other people's bookings | Ownership in every query, **404** for not-yours, **UUID** ids |
-| Fake "payment succeeded" requests | **Signature verification** (HMAC) |
-| User closes tab after paying | **Webhooks** + reconciliation job |
-| Paid after the hold expired and seat was taken | **Automatic refund** |
+| Fake "payment succeeded" requests | **Signature verification** (HMAC) *(stage 2)* |
+| User closes tab after paying | **Webhooks** + reconciliation job *(stage 2)* |
+| Paid after the hold expired and seat was taken | **Automatic refund** *(stage 2)* |
 
 Full list with scenarios and tests: [`docs/edge-cases.md`](docs/edge-cases.md).
 

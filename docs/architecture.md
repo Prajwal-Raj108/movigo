@@ -43,12 +43,14 @@ in Postgres (or Redis in stage 4).
 ### 1. Hold seats
 1. User selects seats in the browser (no request), clicks **Proceed**.
 2. `POST /api/shows/:id/holds { seatIds }` with JWT + `Idempotency-Key`.
-3. Middleware: verify JWT → validate body → idempotency check.
-4. `holdService`: **sort seat ids**, `BEGIN`, create booking (`PAYMENT_PENDING`),
-   for each seat run the **conditional atomic UPDATE** (AVAILABLE or expired-HELD → HELD).
-5. Any rowCount 0 → `ROLLBACK` → **409** "some seats were taken".
-   All succeeded → compute amount from seat prices → `COMMIT` → return booking id,
-   amount, expiresAt.
+3. Middleware: verify JWT → per-user rate limit → validate body (zod) → idempotency check.
+4. `holdService.holdSeats()` (`backend/src/services/holdService.js`):
+   - **sort seat ids**, check show exists and hasn't started, check all seats belong to it
+   - `BEGIN`; mark the user's own *expired* pending booking for this show EXPIRED
+   - INSERT booking `PAYMENT_PENDING` (partial UNIQUE index → 409 ACTIVE_HOLD_EXISTS)
+   - for each seat in ascending id: **conditional atomic UPDATE** (available per the lazy rule → HELD)
+5. Any rowCount 0 → throw → `ROLLBACK` → **409 SEATS_TAKEN**.
+   All succeeded → insert booking_seats with prices → amount = sum → `COMMIT` → return booking.
 
 ### 2. Pay (stage 2)
 1. `POST /api/bookings/:id/payment-order` → server computes amount from the held seats,
@@ -69,11 +71,14 @@ free → take it atomically; taken by someone else → refund via Razorpay, book
 → otherwise CONFIRMED.
 
 ### 4. Background jobs
-- **expireHolds** (~every 30 s): expired holds → AVAILABLE, their bookings → EXPIRED.
+- **expireHolds** (every 30 s, `backend/src/jobs/expireHolds.js`): expired bookings → EXPIRED,
+  expired seats → AVAILABLE, stale idempotency keys deleted; `ORDER BY id FOR UPDATE SKIP LOCKED`.
   Tidiness only; lazy expiry guarantees correctness.
 - **reconcilePayments** (stage 2): bookings stuck in PAYMENT_PENDING with an order →
   ask Razorpay → confirm / refund / expire.
 
-### 5. Cancel
-`UPDATE bookings SET status='CANCELLED' WHERE id=$1 AND user_id=$2 AND status='CONFIRMED'`
-→ seats back to AVAILABLE in the same transaction. 0 rows → 404.
+### 5. Release and cancel (`backend/src/services/bookingService.js`)
+One transaction: `SELECT ... FROM bookings WHERE id = $1 AND user_id = $2 FOR UPDATE` (not found
+or not mine → 404) → check the transition (state machine) → update booking → free its seats
+with `WHERE id IN (SELECT ... ORDER BY id FOR UPDATE)`. Lock order everywhere:
+**booking row first, then seats in ascending id** — so nothing deadlocks with holds.

@@ -58,9 +58,9 @@ valid for 1 h; send it as `Authorization: Bearer <token>`.
 | POST 🔒🔁 | `/api/payments/verify` | browser path: `{ razorpay_order_id, razorpay_payment_id, razorpay_signature }` → verify → confirm |
 | POST | `/api/webhooks/razorpay` | called by Razorpay; raw body + `X-Razorpay-Signature`; no JWT |
 
-## Proposed defaults (to confirm)
-Hold 5 min · max 10 seats per booking · one active hold per user per show ·
-409 for seats taken.
+## Booking rules (confirmed, configurable in `.env`)
+Hold 5 min · max 10 seats per booking · one pending hold per user per show ·
+cancel until 60 min before the show · rate limits: 10 holds/min per user, 20 login attempts / 15 min per IP, 300 requests / 15 min per IP (429 RATE_LIMITED).
 
 ## Booking object
 ```json
