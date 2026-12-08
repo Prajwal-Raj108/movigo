@@ -12,19 +12,19 @@ Full explanations: [concepts.md](concepts.md).
 - **Scenario:** A and B click seat 5 at the same instant. Both read AVAILABLE, both write
   HELD, both go to payment.
 - **Fix:** one conditional atomic `UPDATE ... WHERE status = 'AVAILABLE'`; rowCount 0 → 409. (D-003)
-- **File:** services/holdService.js *(planned)*
+- **File:** backend/src/services/holdService.js
 - **Test:** 50 concurrent holds on one seat → exactly 1 success, 49 × 409. *(planned)*
 
 ### 2. Partial multi-seat hold
 - **Scenario:** user wants seats 1–4; seat 4 was taken 1 ms ago → user ends up with 3 useless seats blocked for 5 min.
 - **Fix:** one transaction; any rowCount 0 → ROLLBACK all. (D-005)
-- **File:** services/holdService.js *(planned)*
+- **File:** backend/src/services/holdService.js
 - **Test:** pre-hold seat 4, request 1–4 → 409 and seats 1–3 still AVAILABLE. *(planned)*
 
 ### 3. Deadlock
 - **Scenario:** A holds [5,6], B holds [6,5] concurrently; A locks 5, B locks 6, each waits for the other forever.
 - **Fix:** sort seat ids before locking. (D-006)
-- **File:** services/holdService.js *(planned)*
+- **File:** backend/src/services/holdService.js
 - **Test:** many concurrent overlapping groups in random click order → no deadlock error, every request finishes with success or 409. *(planned)*
 
 ### 4. Abandoned holds
@@ -42,7 +42,7 @@ Full explanations: [concepts.md](concepts.md).
 ### 6. Duplicate requests
 - **Scenario:** double-click, or retry after a lost response → second booking / second charge.
 - **Fix:** `Idempotency-Key` + UNIQUE table. (D-008)
-- **File:** middleware/idempotency.js *(planned)*
+- **File:** backend/src/middleware/idempotency.js
 - **Test:** same key sent twice (and twice concurrently) → one booking, same response. *(planned)*
 
 ### 7. Unauthorized actions (IDOR) and enumeration

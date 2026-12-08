@@ -45,10 +45,10 @@ valid for 1 h; send it as `Authorization: Bearer <token>`.
 ## Holds and bookings
 | Method | Path | Notes |
 |---|---|---|
-| POST 🔒🔁 | `/api/shows/:id/holds` | body `{ seatIds: [..] }` → holds all or none; creates booking `PAYMENT_PENDING`; returns `{ bookingId, amountPaise, expiresAt }`; **409** if any seat taken |
+| POST 🔒🔁 | `/api/shows/:id/holds` | ✅ body `{ seatIds: [showSeatId, ...] }` → holds all or none, creates booking `PAYMENT_PENDING`. **201** `{ booking }`. Errors: 400 VALIDATION_ERROR / DUPLICATE_SEATS / INVALID_SEATS / IDEMPOTENCY_KEY_REQUIRED · 404 show · **409 SEATS_TAKEN** (`details.seatId`) / ACTIVE_HOLD_EXISTS / REQUEST_IN_PROGRESS · 422 TOO_MANY_SEATS / SHOW_STARTED / IDEMPOTENCY_KEY_REUSED |
 | DELETE 🔒 | `/api/bookings/:id/hold` | release my hold |
-| GET 🔒 | `/api/bookings` | my bookings |
-| GET 🔒 | `/api/bookings/:id` | one booking (404 if not mine) |
+| GET 🔒 | `/api/bookings` | ✅ my bookings, newest first: `{ bookings: [booking] }` |
+| GET 🔒 | `/api/bookings/:id` | ✅ `{ booking }`; **404** if it doesn't exist, isn't mine, or the id is malformed |
 | POST 🔒 | `/api/bookings/:id/cancel` | cancel confirmed booking (404 if not mine) |
 
 ## Payments (stage 2)
@@ -61,3 +61,27 @@ valid for 1 h; send it as `Authorization: Bearer <token>`.
 ## Proposed defaults (to confirm)
 Hold 5 min · max 10 seats per booking · one active hold per user per show ·
 409 for seats taken.
+
+## Booking object
+```json
+{
+  "id": "22b8817a-…",            // UUID
+  "status": "PAYMENT_PENDING",   // see state-machines.md
+  "amountPaise": 70000,          // computed on the server from seat prices
+  "expiresAt": "2026-12-08T12:51:48Z",  // hold deadline; null unless PAYMENT_PENDING
+  "createdAt": "…",
+  "show": { "id": 19, "startsAt": "…", "movieTitle": "…", "theatre": "…", "city": "Pune", "screen": "Screen 1" },
+  "seats": [{ "id": 2279, "row": "J", "number": 11, "category": "PREMIUM", "pricePaise": 35000 }]
+}
+```
+
+## Idempotency behaviour
+| Situation | Response |
+|---|---|
+| New key | request runs; response saved with the key |
+| Same key + same body, finished | saved status + body replayed, header `Idempotent-Replayed: true` |
+| Same key, still running | 409 REQUEST_IN_PROGRESS — retry shortly |
+| Same key + different body | 422 IDEMPOTENCY_KEY_REUSED |
+| Request failed with 5xx | key forgotten, so a retry runs again |
+
+Keys are per user (two users can't collide).

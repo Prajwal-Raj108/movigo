@@ -270,3 +270,24 @@ keeps the comparison on the raw `starts_at` column, so the `(movie_id, starts_at
 can be used (wrapping the column in a function would prevent that).
 Trade-off: hard-coded Asia/Kolkata for now (single-country app).
 Files: backend/src/services/catalogService.js
+
+## D-033: Idempotency details — per-user keys, request hash, 4xx saved, 5xx forgotten
+Alternatives: global keys; save only successes
+Why: keys are UNIQUE per (user, key) so users can't collide or read each other's results.
+A hash of method + path + body detects a key reused for a different request (client bug →
+422). The response is saved before it is sent, so an immediate retry already sees it.
+4xx answers (e.g. SEATS_TAKEN) are saved: the same action retried gets the same answer; a
+new selection is a new action with a new key. 5xx answers are not saved (key deleted) so a
+retry after a server failure can run again — safe, because the transaction rolled back.
+Trade-off: a crash between INSERT and save leaves a key IN_PROGRESS; the cleanup job removes
+stale IN_PROGRESS keys after a few minutes (step 8).
+Files: backend/src/middleware/idempotency.js
+
+## D-034: Hold transaction order — booking row first, then seats ascending
+Alternatives: lock seats first, insert booking at the end
+Why: inserting the booking first means the "one pending hold per user per show" check
+happens before any seat is locked, so a user racing with themselves fails fast without
+blocking seats. A consistent lock order everywhere (booking → seats in ascending id) is what
+keeps release, cancel, confirm and the cleanup job from deadlocking with holds.
+Trade-off: none significant.
+Files: backend/src/services/holdService.js
