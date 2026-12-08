@@ -56,7 +56,7 @@ valid for 1 h; send it as `Authorization: Bearer <token>`.
 |---|---|---|
 | POST 🔒🔁 | `/api/bookings/:id/payment-order` | ✅ creates (or reuses — one order per booking) the Razorpay order. Amount from the booking, never the client. **201** `{ order: { bookingId, orderId, amountPaise, currency, keyId, expiresAt } }` · 404 · 409 INVALID_STATE / HOLD_EXPIRED · 503 PAYMENTS_NOT_CONFIGURED |
 | POST 🔒 | `/api/payments/verify` | ✅ browser path. Body: the 3 fields the checkout success handler returns `{ razorpay_order_id, razorpay_payment_id, razorpay_signature }`. Verifies HMAC → checks the order is mine → fetches the payment from Razorpay → `confirmBooking()`. **200** `{ outcome, booking }` where outcome is CONFIRMED, ALREADY_PROCESSED or REFUND_* (booking REFUNDED). 400 INVALID_SIGNATURE · 404 not my order. No Idempotency-Key: idempotent by state (D-044) |
-| POST | `/api/webhooks/razorpay` | called by Razorpay; raw body + `X-Razorpay-Signature`; no JWT |
+| POST | `/api/webhooks/razorpay` | ✅ called by **Razorpay**, not browsers. No JWT — authenticated by `X-Razorpay-Signature` (HMAC of the raw body with the webhook secret). Dedupe by `X-Razorpay-Event-Id`. Handles `payment.captured`, `order.paid` (→ `confirmBooking()`), `payment.failed` (noted; hold kept). **200** `{ status: processed|duplicate, eventId, outcome }` · 400 INVALID_SIGNATURE · 503 WEBHOOKS_NOT_CONFIGURED · 5xx → Razorpay retries |
 
 ## Booking rules (confirmed, configurable in `.env`)
 Hold 5 min · max 10 seats per booking · one pending hold per user per show ·

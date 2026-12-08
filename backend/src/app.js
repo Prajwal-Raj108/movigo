@@ -27,6 +27,9 @@ function createApp() {
       },
     })
   );
+  // Webhooks first: they need the RAW body for signature checks, and no per-IP limit.
+  app.use("/api/webhooks", require("./routes/webhooks"));
+
   app.use(express.json({ limit: "100kb" })); // parse JSON bodies; cap size
   app.use("/api", apiLimiter); // per-IP request cap for the whole API
 
