@@ -38,5 +38,13 @@
   "private": true,
   "engines": {
     "node": ">=20"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "globalSetup": "./tests/globalSetup.js",
+    "testTimeout": 30000,
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
   }
 }

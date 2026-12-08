@@ -13,25 +13,28 @@ Full explanations: [concepts.md](concepts.md).
   HELD, both go to payment.
 - **Fix:** one conditional atomic `UPDATE ... WHERE status = 'AVAILABLE'`; rowCount 0 → 409. (D-003)
 - **File:** backend/src/services/holdService.js
-- **Test:** 50 concurrent holds on one seat → exactly 1 success, 49 × 409. *(planned)*
+- **Test:** `backend/tests/concurrency.test.js` — 50 users race for one seat → exactly 1 × 201, 49 × 409 SEATS_TAKEN.
+  *Proof the test works:* removing the availability condition from the UPDATE makes all 50 "win" → test fails.
 
 ### 2. Partial multi-seat hold
 - **Scenario:** user wants seats 1–4; seat 4 was taken 1 ms ago → user ends up with 3 useless seats blocked for 5 min.
 - **Fix:** one transaction; any rowCount 0 → ROLLBACK all. (D-005)
 - **File:** backend/src/services/holdService.js
-- **Test:** pre-hold seat 4, request 1–4 → 409 and seats 1–3 still AVAILABLE. *(planned)*
+- **Test:** `backend/tests/holds.test.js` — "all or none": seat 4 taken → 409, seats 1–3 still AVAILABLE, no booking row left.
 
 ### 3. Deadlock
 - **Scenario:** A holds [5,6], B holds [6,5] concurrently; A locks 5, B locks 6, each waits for the other forever.
 - **Fix:** sort seat ids before locking. (D-006)
 - **File:** backend/src/services/holdService.js
-- **Test:** many concurrent overlapping groups in random click order → no deadlock error, every request finishes with success or 409. *(planned)*
+- **Test:** `backend/tests/concurrency.test.js` — 30 users, 3 random seats each out of 6, shuffled click order → only 201/409, no seat in two bookings.
+  *Control experiment* in the same file: two raw transactions locking in opposite order → Postgres raises deadlock `40P01`.
+  *Proof the test works:* removing the `.sort()` makes it fail with 500s (deadlocks) in 3 of 3 runs.
 
 ### 4. Abandoned holds
 - **Scenario:** user holds seats and closes the tab; seats would stay HELD forever.
 - **Fix:** `hold_expires_at` + lazy expiry in every query + cleanup job. (D-007)
 - **File:** backend/src/utils/availability.js (lazy rule), backend/src/jobs/expireHolds.js (cleanup every 30 s)
-- **Test:** set `hold_expires_at` in the past → seat map shows AVAILABLE and another user can hold it. *(planned)*
+- **Test:** `backend/tests/holds.test.js` (lazy expiry: expired hold shown AVAILABLE and re-holdable before any cleanup), `backend/tests/expireHolds.test.js` (job frees only expired holds, idempotent, `SKIP LOCKED` never waits).
 
 ### 5. Payment after the hold expired
 - **Scenario:** user pays at minute 6; seat may have gone to someone else.
@@ -43,13 +46,13 @@ Full explanations: [concepts.md](concepts.md).
 - **Scenario:** double-click, or retry after a lost response → second booking / second charge.
 - **Fix:** `Idempotency-Key` + UNIQUE table. (D-008)
 - **File:** backend/src/middleware/idempotency.js
-- **Test:** same key sent twice (and twice concurrently) → one booking, same response. *(planned)*
+- **Test:** `backend/tests/idempotency.test.js` — retry replays the same response; 10 identical requests at once → 1 booking; different body → 422; keys per user.
 
 ### 7. Unauthorized actions (IDOR) and enumeration
 - **Scenario:** A sends `POST /api/bookings/<B's id>/cancel` from Postman.
 - **Fix:** `AND user_id = $2` from JWT in every query; 404 for missing and not-yours; UUID ids. (D-009)
 - **File:** backend/src/services/bookingService.js (every query has `user_id = $userId` from the JWT; `lockOwnBooking`)
-- **Test:** A cancels B's booking → 404, booking unchanged; response identical to a random UUID. *(planned)*
+- **Test:** `backend/tests/bookings.test.js` — GET / release / cancel someone else's booking → 404 with a body identical to a random UUID; booking unchanged.
 
 ---
 

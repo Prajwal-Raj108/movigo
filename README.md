@@ -105,6 +105,19 @@ Demo login (test data from the seed script): `demo@example.com` / `demo12345`.
 
 ---
 
-## Results
+## Tests and results
+
+`npm test` (from `backend/`) runs 33 tests against a separate `ticketing_test` database in about 4 s.
+
+| Guarantee | Test | Result |
+|---|---|---|
+| No double booking | 50 users hold the same seat at once | exactly **1** winner, 49 × 409 |
+| No deadlocks | 30 users, overlapping 3-seat groups, random click order | only 201 / 409, no seat in two bookings |
+| All or none | one seat of four taken | other three stay AVAILABLE |
+| Idempotency | 10 identical requests at once | **1** booking |
+| No IDOR | access another user's booking | 404, identical to a non-existent id |
+
+The tests were checked against broken code: without the `.sort()` the deadlock test fails
+with real Postgres deadlocks; without the availability condition all 50 racers "win" the seat.
 
 Load-test numbers (stage 4) will be recorded here.
