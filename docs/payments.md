@@ -4,7 +4,7 @@ Implemented in **Stage 2**. Concept background: [concepts.md §14–16, §32–3
 
 ## Test mode in one paragraph
 Official Razorpay with the same APIs, popup, signatures and webhooks as live; only the keys
-differ (`rzp_test_...`). No real money, no KYC. Test outcomes: card `4111 1111 1111 1111`
+differ (`rzp_test_...`). No real money, no KYC. Test outcomes: card `4100 2800 0000 1007`
 (any future expiry, any CVV) or UPI `success@razorpay` / `failure@razorpay`. Switching to
 live keys (after KYC) would make the same code real. Outside production the server refuses
 to start with `rzp_live_` keys (D-043).
@@ -122,7 +122,7 @@ refund whose response was lost isn't repeated. Payment status:
 ## Payment methods in test mode (what was observed on this account)
 | Method | How to test | Note |
 |---|---|---|
-| Cards | `4111 1111 1111 1111`, any future expiry, any CVV → test bank page → Success | opens a pop-up window |
+| Cards | Indian test cards only: Visa `4100 2800 0000 1007` or Mastercard `5500 6700 0000 1002`, any future expiry, any CVV → test bank page → Success. `4111 1111 1111 1111` counts as **international** and is rejected ("International cards are not supported") — new accounts accept domestic cards only | opens a pop-up window |
 | Netbanking | pick a bank → Razorpay test page → Success / Failure | pop-up |
 | Wallet | pick a wallet → test page → Success / Failure | pop-up |
 | Pay Later | pick a provider → test page → Success / Failure | pop-up |
