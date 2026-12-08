@@ -1,0 +1,95 @@
+# Ticket Booking System (working name)
+
+A movie ticket booking system in the style of BookMyShow: browse movies and shows,
+pick seats on a seat map, hold them for a few minutes, pay with Razorpay (test mode),
+and get a confirmed booking.
+
+The focus is **how it is built**, not feature count: correct behaviour when many people
+book the same seat at once, safe payments, and security against common attacks.
+
+> Status: **Stage 0 (setup) complete.** Backend code starts in Stage 1.
+
+---
+
+## Key features (planned)
+
+| Problem | How it's solved |
+|---|---|
+| Two people booking the same seat | Check-and-change in **one atomic SQL `UPDATE`** — exactly one winner |
+| Holding 4 seats but only getting 3 | All seats held in **one transaction** — all or none |
+| Deadlocks on overlapping seat groups | Seats always locked in **sorted order** |
+| Abandoned holds | `hold_expires_at` timestamp + lazy expiry + cleanup job (no in-memory timers) |
+| Double-clicks / network retries | **Idempotency keys** |
+| Viewing / cancelling other people's bookings | Ownership in every query, **404** for not-yours, **UUID** ids |
+| Fake "payment succeeded" requests | **Signature verification** (HMAC) |
+| User closes tab after paying | **Webhooks** + reconciliation job |
+| Paid after the hold expired and seat was taken | **Automatic refund** |
+
+Full list with scenarios and tests: [`docs/edge-cases.md`](docs/edge-cases.md).
+
+---
+
+## Tech stack
+
+Node.js + Express · PostgreSQL (raw SQL via `pg`) · Razorpay test mode · JWT + bcrypt ·
+React (stage 3) · Redis + Socket.IO + Docker + Nginx + k6 (stage 4).
+Reasons for each choice: [`docs/decisions.md`](docs/decisions.md).
+
+---
+
+## Project structure
+
+```
+backend/
+  src/
+    config/       environment loading
+    db/           connection pool, migrations, seed script
+    routes/       URL → controller mapping
+    controllers/  read request, call service, send response
+    services/     business logic (holds, bookings, payments)
+    middleware/   auth, validation, idempotency, rate limit, errors
+    jobs/         expire holds, reconcile payments
+    utils/        state machine, shared lazy-expiry rule
+  tests/          incl. concurrency tests
+docs/             design docs and study notes
+```
+
+---
+
+## Setup (macOS)
+
+Prerequisites: Node 20+, PostgreSQL 16, git.
+
+```bash
+brew install postgresql@16
+brew services start postgresql@16
+createdb ticketing_dev
+createdb ticketing_test
+cp .env.example backend/.env   # then edit values
+```
+
+Install and run commands will be added in Stage 1.
+
+---
+
+## Documentation
+
+| File | What's in it |
+|---|---|
+| [requirements](docs/requirements.md) | What the system must do (v1 vs later) |
+| [architecture](docs/architecture.md) | Components and step-by-step flows |
+| [decisions](docs/decisions.md) | Every design decision, alternatives, trade-offs |
+| [database](docs/database.md) | Tables, constraints, indexes and why |
+| [state-machines](docs/state-machines.md) | Seat and booking states |
+| [api](docs/api.md) | Endpoints, requests, responses, errors |
+| [edge-cases](docs/edge-cases.md) | Problem → fix → file → test |
+| [payments](docs/payments.md) | Razorpay flow, both confirmation paths |
+| [concepts](docs/concepts.md) | Full explanations of every concept |
+| [glossary](docs/glossary.md) | Terms in plain words |
+| [interview-notes](docs/interview-notes.md) | Likely questions with short answers |
+
+---
+
+## Results
+
+Load-test numbers (stage 4) will be recorded here.

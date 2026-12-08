@@ -1,0 +1,81 @@
+# State Machines
+
+A state machine: something is in **exactly one state at a time** and can only move along
+**allowed transitions**. Any other move is a bug and is rejected. (Full explanation:
+[concepts.md §1](concepts.md#1-state-machines).)
+
+Two rules for this project:
+1. Allowed transitions are listed in **one lookup table** (`backend/src/utils/stateMachine.js`, planned).
+2. Every transition in the database is a **conditional atomic UPDATE** whose `WHERE`
+   includes the expected current state. The table documents the rules; the `WHERE`
+   enforces them under concurrency.
+
+---
+
+## Seat state (table `show_seats`, one row per seat per show)
+
+```
+            hold (atomic)            confirm payment
+AVAILABLE ───────────────▶ HELD ───────────────────▶ BOOKED
+    ▲                       │                          │
+    │   release / expiry    │                          │
+    └───────────────────────┘                          │
+    ▲               booking cancelled                  │
+    └──────────────────────────────────────────────────┘
+```
+
+| From | To | Trigger | Guard in the `WHERE` |
+|---|---|---|---|
+| AVAILABLE | HELD | user holds seats | `status = 'AVAILABLE' OR (status = 'HELD' AND hold_expires_at < NOW())` |
+| HELD | AVAILABLE | user releases | `held_by_user_id = me` |
+| HELD | AVAILABLE | expiry (cleanup job) | `status = 'HELD' AND hold_expires_at < NOW()` |
+| HELD | BOOKED | payment confirmed | `booking_id = this booking` (or expired-but-free → re-take atomically) |
+| BOOKED | AVAILABLE | booking cancelled | `booking_id = this booking` |
+
+**Lazy expiry:** a row may still say HELD after its deadline. Every read and write
+treats `HELD AND hold_expires_at < NOW()` as AVAILABLE. This rule lives in one helper
+(`backend/src/utils/availability.js`, planned).
+
+```js
+// planned
+const seatTransitions = {
+  AVAILABLE: ["HELD"],
+  HELD: ["BOOKED", "AVAILABLE"],
+  BOOKED: ["AVAILABLE"],
+};
+```
+
+---
+
+## Booking state (table `bookings`)
+
+```
+                  ┌──▶ CONFIRMED ──▶ CANCELLED
+                  │
+PAYMENT_PENDING ──┼──▶ EXPIRED    (hold ran out, no payment)
+                  ├──▶ FAILED     (payment definitively failed)
+                  └──▶ REFUNDED   (paid, but seats were taken → auto refund)
+```
+
+| From | To | Trigger |
+|---|---|---|
+| PAYMENT_PENDING | CONFIRMED | `confirmBooking()` — all seats secured |
+| PAYMENT_PENDING | EXPIRED | cleanup job — hold expired, no payment |
+| PAYMENT_PENDING | FAILED | payment failed and the hold was given up (see D-019) |
+| PAYMENT_PENDING | REFUNDED | paid late, a seat was taken by someone else → refund |
+| CONFIRMED | CANCELLED | user cancels (rule: e.g. before show start — to confirm) |
+
+Terminal states: EXPIRED, FAILED, REFUNDED, CANCELLED.
+
+```js
+// planned
+const bookingTransitions = {
+  PAYMENT_PENDING: ["CONFIRMED", "EXPIRED", "FAILED", "REFUNDED"],
+  CONFIRMED: ["CANCELLED"],
+  EXPIRED: [], FAILED: [], REFUNDED: [], CANCELLED: [],
+};
+```
+
+**Conflicting actions** (cancel arrives while payment confirmation arrives): both are
+conditional updates on the same row; whichever locks the row first wins, the other's
+`WHERE status = ...` no longer matches → rejected cleanly.

@@ -1,0 +1,174 @@
+# Decision Log
+
+Every meaningful design decision: what we chose, what else we considered, why, and
+what it costs. Newest at the bottom. "Files" lists where the decision lives in code
+(filled in as code is written; *planned* until then).
+
+---
+
+## D-001: PostgreSQL over MongoDB
+Alternatives: MongoDB
+Why: the data is relational (users, shows, seats, bookings, payments all reference each
+other → foreign keys + JOINs); confirming a booking changes several tables at once and
+must be all-or-nothing (multi-table ACID transactions); the database itself enforces
+rules (UNIQUE, FK, CHECK, NOT NULL) even if our code has a bug; bookings/payments
+systems in industry are almost always relational; the user already knows MongoDB, so
+SQL adds learning value. (Atomic single updates exist in both — not the deciding reason.)
+Trade-off: schema changes need migrations; less flexible for unstructured data.
+Files: backend/src/db/ (planned)
+
+## D-002: PostgreSQL vs MySQL — either would work
+Alternatives: MySQL
+Why: both have ACID transactions, row locks, `SELECT ... FOR UPDATE`, constraints.
+Postgres chosen for extras (better JSON / jsonb, PostGIS if we add location later).
+The real choice was SQL vs MongoDB, not between SQL databases.
+Trade-off: none significant.
+Files: —
+
+## D-003: Seat hold = one conditional atomic UPDATE
+Alternatives: SELECT then UPDATE in app code; an in-memory lock in Node
+Why: SELECT-then-UPDATE has a check-then-act gap → two requests both see AVAILABLE →
+double booking. One `UPDATE ... WHERE status = 'AVAILABLE'` checks and changes in one
+indivisible step; the row lock makes the second request wait and then see HELD
+(rowCount 0 → "seat taken"). Node locks fail with multiple server instances (each has
+its own memory); the database is the one shared place.
+Trade-off: the logic lives partly in SQL, which must be read carefully.
+Files: backend/src/services/holdService.js (planned)
+
+## D-004: Design B — select seats locally, hold all on "Proceed"
+Alternatives: Design A — hold a seat on every click
+Why: Design A blocks seats while users are still deciding and invites hoarding.
+Design B (like BookMyShow) sends no request on click; one request on Proceed.
+Trade-off: a user may pick a seat someone else grabbed meanwhile and only learns at
+Proceed ("some seats were taken, please reselect"). Acceptable; a live seat map
+(stage 4) makes it rare.
+Files: frontend (stage 3), backend/src/services/holdService.js (planned)
+
+## D-005: Multi-seat hold in ONE transaction (all or none)
+Alternatives: hold seats one by one, keep whatever succeeded
+Why: holding 3 of 4 seats is useless to the user and blocks 3 seats for others for
+5 minutes. In one transaction, if any seat's update returns rowCount 0 → ROLLBACK →
+all seats back to AVAILABLE.
+Trade-off: the transaction holds row locks slightly longer (a few ms per seat).
+Files: backend/src/services/holdService.js (planned)
+
+## D-006: Lock seats in sorted order (by id)
+Alternatives: lock in click order; rely on Postgres deadlock detection
+Why: overlapping groups locked in different orders (A: 5→6, B: 6→5) create a circular
+wait = deadlock. Sorting means everyone only ever waits for a higher id than any they
+hold, so no cycle can form (breaks the Coffman "circular wait" condition). Postgres
+would detect a deadlock after ~1 s and kill one transaction, but that user gets an
+error for no reason — prevent, don't detect.
+Trade-off: one `.sort()`; none really.
+Files: backend/src/services/holdService.js (planned)
+
+## D-007: Hold expiry via timestamp + lazy check + cleanup job (no timers)
+Alternatives: `setTimeout` per hold in Node
+Why: in-memory timers are lost on restart (seats stuck HELD forever), live on only one
+server, and pile up in memory. A stored `hold_expires_at` survives crashes and is
+shared by all servers. Every query treats `HELD AND hold_expires_at < NOW()` as
+available (lazy expiry → correctness); a node-cron job every ~30 s tidies stored data
+(not needed for correctness, safe to run on several servers). General lesson: store
+deadlines as data.
+Trade-off: every query must remember the rule → it lives in ONE shared helper.
+Files: backend/src/utils/availability.js, backend/src/jobs/expireHolds.js (planned)
+
+## D-008: Idempotency keys for create-hold, payment-order, verify-payment
+Alternatives: disable the button only
+Why: double-clicks, retries after lost responses, and multiple tabs repeat actions.
+Client sends one UUID per action in `Idempotency-Key`; the server stores it with a
+UNIQUE constraint. First insert → process and save the response; conflict → return the
+saved response (or "in progress"). UNIQUE also handles two identical requests at the
+same instant. Disabling the button is UX only.
+Trade-off: extra table and middleware; stored responses need cleanup eventually.
+Files: backend/src/middleware/idempotency.js (planned)
+
+## D-009: Ownership in every query, 404 for not-yours, UUID ids
+Alternatives: check login only; check ownership and return 403
+Why: login-only allows IDOR (cancel anyone's booking by changing the id). A separate
+ownership check returning 403 vs 404 leaks which ids exist (enumeration). Putting
+`AND user_id = $2` (user id from the JWT, never the request body) in the query makes
+"doesn't exist" and "not yours" identical, and is one atomic query. UUIDs can't be
+guessed or counted (sequential ids reveal how many bookings exist).
+Trade-off: UUIDs are longer and slightly slower to index than integers — negligible here.
+Files: backend/src/services/bookingService.js (planned)
+
+## D-010: Both payment confirmation paths (browser + webhook) → one idempotent confirm
+Alternatives: browser path only; webhook only
+Why: browser-only loses bookings when the tab closes after paying; webhook-only leaves
+the user staring at "processing…" (webhooks can be late). Both, calling the same
+`confirmBooking()`, give instant feedback normally and a guaranteed booking always.
+Whichever arrives first does the work; the second sees CONFIRMED and does nothing.
+Trade-off: two code paths to secure (two different signatures).
+Files: backend/src/services/paymentService.js (planned)
+
+## D-011: Money as integer paise
+Alternatives: decimal rupees in floats
+Why: floats can't represent most decimals exactly (`0.1 + 0.2 = 0.30000000000000004`).
+Integers are exact. Razorpay also works in paise.
+Trade-off: convert to ₹ for display only.
+Files: all `*_paise` columns (planned)
+
+## D-012: All times in UTC (`timestamptz`)
+Alternatives: store local IST time
+Why: one unambiguous timeline for servers, DB, and Razorpay; convert to IST only for
+display.
+Trade-off: remember to convert in the UI.
+Files: migrations (planned)
+
+## D-013: `seats` (physical) vs `show_seats` (status per show)
+Alternatives: a status column on `seats`
+Why: seat A5 exists permanently but can be BOOKED for the 6 pm show and AVAILABLE for
+9 pm. Status belongs to a show. Holds and atomic updates happen on `show_seats`.
+Trade-off: one row per seat per show (more rows) — that's correct modelling.
+Files: migrations (planned)
+
+## D-014: Razorpay test mode instead of a fully mock gateway
+Alternatives: fake payment endpoint we write ourselves
+Why: test mode is the real Razorpay with the same APIs, popup, signatures and webhooks;
+only the keys differ (`rzp_test_`). The code is production code. A mock teaches nothing
+about signatures, webhooks or refunds.
+Trade-off: needs an account, ngrok for webhooks in development.
+Files: backend/src/services/paymentService.js (planned)
+
+## D-015: JWT for stateless auth (bcrypt for passwords)
+Alternatives: server-side sessions in memory; sessions in Redis
+Why: any server can verify a JWT without a lookup → works behind a load balancer with
+no shared session store. bcrypt is slow on purpose → hard to brute-force stolen hashes.
+Trade-off: JWTs are hard to revoke before expiry → short expiry; refresh tokens later.
+Files: backend/src/middleware/auth.js (planned)
+
+## D-016: Docker only in stage 4
+Alternatives: Docker from day one
+Why: locally, Homebrew Postgres is simpler to start with; Docker earns its place when
+we need Postgres + Redis + 3 servers + Nginx with one command.
+Trade-off: local setup differs from the final Compose setup until stage 4.
+Files: docker-compose.yml (stage 4)
+
+## D-017: Raw SQL with `pg`, no ORM (at first)
+Alternatives: Prisma, Sequelize, Knex
+Why: the project's core is SQL behaviour (conditional updates, row locks, transactions).
+An ORM hides exactly what the user needs to learn and explain.
+Trade-off: more boilerplate; mapping rows by hand.
+Files: backend/src/db/ (planned)
+
+## D-018: Plain JavaScript, not TypeScript
+Alternatives: TypeScript
+Why: the user knows JS; focus stays on backend design. zod validates inputs at runtime.
+Trade-off: fewer compile-time checks.
+Files: —
+
+## D-019: Payment failure keeps the hold (until cancel or expiry) — TO CONFIRM WITH USER
+Alternatives: release seats immediately on failure
+Why: Razorpay checkout lets the user retry on the same order while the hold is valid;
+releasing at once would make them lose their seats over a declined card.
+Trade-off: a failed payer keeps seats blocked for the rest of the 5 minutes.
+Files: backend/src/services/paymentService.js (planned)
+
+## D-020: Local Postgres 16 via Homebrew; separate test database
+Alternatives: Postgres.app; one database for dev and tests
+Why: Homebrew is already installed and is scriptable. Tests create/delete data freely,
+so they get their own database (`ticketing_test`) and never touch dev data.
+Trade-off: `postgresql@16` isn't on PATH by default (add
+`/opt/homebrew/opt/postgresql@16/bin` to PATH).
+Files: .env.example
