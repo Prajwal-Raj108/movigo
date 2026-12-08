@@ -107,3 +107,23 @@ refund whose response was lost isn't repeated. Payment status:
   `payment.failed`, `order.paid`.
 - If ngrok's URL changes after a restart, edit the webhook URL in the dashboard.
 - ngrok inspector: `http://localhost:4040` shows every request Razorpay sent.
+
+## Repeated attempts: the user closes everything and comes back
+| Situation | What happens | Enforced by |
+|---|---|---|
+| Comes back while the hold is valid, clicks Pay again | **same Razorpay order** returned, popup reopens; Razorpay lets a failed/abandoned attempt be retried on the same order | UNIQUE(payments.booking_id) + lookup in `createPaymentOrder` |
+| Double-clicks Pay / network retry of the same click | same response replayed | `Idempotency-Key` middleware |
+| Tries to hold seats again for the same show instead | 409 ACTIVE_HOLD_EXISTS — pay or release the pending one first | partial UNIQUE index (one pending hold per user per show) |
+| Comes back after the hold expired, didn't pay | 409 HOLD_EXPIRED on Pay; old booking becomes EXPIRED; selects seats again | `expires_at` check + lazy expiry |
+| Paid, then closed the tab before the page heard back | webhook (or reconciliation) confirms; "My bookings" shows CONFIRMED | webhook + `confirmBooking()` |
+| Paid twice from two tabs | Razorpay marks the order paid after one success; we record exactly one payment id per order and per booking | Razorpay order + UNIQUE(razorpay_payment_id) + row lock |
+| Paid after the hold expired | late-payment rules: seats if still free, otherwise refund | `confirmBooking()` |
+
+## Payment methods in test mode (what was observed on this account)
+| Method | How to test | Note |
+|---|---|---|
+| Cards | `4111 1111 1111 1111`, any future expiry, any CVV → test bank page → Success | opens a pop-up window |
+| Netbanking | pick a bank → Razorpay test page → Success / Failure | pop-up |
+| Wallet | pick a wallet → test page → Success / Failure | pop-up |
+| Pay Later | pick a provider → test page → Success / Failure | pop-up |
+| UPI | only a QR is offered on this account (no UPI-ID field) | a test-mode QR **can't be paid by real UPI apps**; `success@razorpay` needs the UPI-ID ("collect") flow, which Razorpay enables per account. Our checkout asks for it (`config.display`), Razorpay ignores it here. Same server-side flow as every other method. |
