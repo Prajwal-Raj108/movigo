@@ -252,3 +252,21 @@ Verification pins `algorithms: ["HS256"]` so a token can't pick a weaker/none al
 Short expiry limits damage from a stolen token (refresh tokens: later).
 Trade-off: users log in again after 1 h for now.
 Files: backend/src/middleware/auth.js
+
+## D-031: Lazy-expiry rule as one shared SQL-fragment helper
+Alternatives: a SQL VIEW; copy the condition into each query
+Why: `utils/availability.js` exports `seatIsAvailable(alias)` (for WHERE) and
+`effectiveSeatStatus(alias)` (for SELECT). Every query — seat map, available-seat counts,
+holds — uses these, so none can forget the rule. A VIEW would work for reads but not for the
+conditional UPDATE used by holds. The alias is a constant from our code, never user input,
+so building SQL text this way is safe (all user values still go through `$1` parameters).
+Trade-off: string-built SQL fragments need that rule kept in mind.
+Files: backend/src/utils/availability.js, services/catalogService.js, services/holdService.js
+
+## D-032: `date` filter means an IST calendar day, converted to a UTC range in SQL
+Alternatives: filter by UTC date; `starts_at::date = $1`
+Why: users think in IST. `[date 00:00 IST, next day 00:00 IST)` converted to UTC instants
+keeps the comparison on the raw `starts_at` column, so the `(movie_id, starts_at)` index
+can be used (wrapping the column in a function would prevent that).
+Trade-off: hard-coded Asia/Kolkata for now (single-country app).
+Files: backend/src/services/catalogService.js

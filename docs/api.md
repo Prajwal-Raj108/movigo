@@ -28,13 +28,19 @@
 `user` = `{ id, name, email, createdAt }`. Email is trimmed and lowercased. `token` is a JWT
 valid for 1 h; send it as `Authorization: Bearer <token>`.
 
-## Catalog (public)
-| Method | Path | Returns |
-|---|---|---|
-| GET | `/api/movies` | list of movies |
-| GET | `/api/movies/:id/shows?date=&city=` | shows of the movie |
-| GET | `/api/shows/:id` | show + movie + theatre/screen |
-| GET | `/api/shows/:id/seats` | seat map; expired holds shown as AVAILABLE (lazy expiry) |
+## Catalog (public, no login) ✅ implemented
+| Method | Path | Success | Errors |
+|---|---|---|---|
+| GET | `/api/movies` | `{ movies: [{ id, title, durationMin, language, genre, rating, posterUrl }] }` | — |
+| GET | `/api/movies/:id` | `{ movie }` | 400 bad id · 404 |
+| GET | `/api/movies/:id/shows?date=YYYY-MM-DD&city=Pune` | `{ shows: [{ id, startsAt, theatre: { id, name, city }, screen: { id, name }, availableSeats }] }` — upcoming only | 400 · 404 movie |
+| GET | `/api/shows/:id` | `{ show: { id, startsAt, movie, theatre, screen } }` | 400 · 404 |
+| GET | `/api/shows/:id/seats` | `{ showId, seats: [{ id, row, number, category, pricePaise, status }] }` | 400 · 404 |
+
+- `date` is an **IST calendar day**; `city` is case-insensitive. Both optional.
+- Seat `id` is the **show_seat id** — send these ids when holding.
+- Seat `status` has the **lazy-expiry rule** applied: an expired hold shows as `AVAILABLE`.
+  The map is a snapshot; the hold request is the final check. Who holds a seat is never returned.
 
 ## Holds and bookings
 | Method | Path | Notes |
