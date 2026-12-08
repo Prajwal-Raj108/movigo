@@ -443,3 +443,14 @@ REFUND_PENDING; after COMMIT the refund API is called. A failed call is retried 
 reconciliation job, so a cancelled booking can't silently keep the customer's money.
 Trade-off: refund confirmation is asynchronous (booking says CANCELLED, payment shows the refund state).
 Files: backend/src/services/bookingService.js, backend/src/services/refundService.js
+
+## D-051: Dev-only checkout test page served by the backend at /dev
+Alternatives: start the React frontend early; test payments only with scripts
+Why: CLAUDE.md allows one tiny plain-HTML page in stages 0–2 to exercise the real Razorpay
+popup. It's served by Express at `http://localhost:3000/dev/` only when NODE_ENV is not
+production. Helmet's strict Content-Security-Policy (and Cross-Origin-Opener-Policy) are
+removed for these files only, because they would block Razorpay's checkout script and iframe;
+the API keeps the strict headers. The page uses only public data (the Key ID); the key secret
+never reaches the browser.
+Trade-off: a relaxed CSP on a dev page — never shipped to production.
+Files: backend/dev/checkout.html, backend/dev/checkout.js, backend/src/app.js

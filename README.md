@@ -85,6 +85,7 @@ Demo login (test data from the seed script): `demo@example.com` / `demo12345`.
 | `npm run migrate` / `migrate:down` | apply / undo migrations |
 | `npm run seed` | wipe dev DB and load sample data |
 | `npm test` | run all tests (uses `ticketing_test`) |
+| open `http://localhost:3000/dev/` | dev-only checkout test page (login → seats → Razorpay test payment) |
 
 ---
 

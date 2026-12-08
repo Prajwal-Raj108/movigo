@@ -45,6 +45,21 @@ function createApp() {
   app.use("/api/bookings", require("./routes/bookings"));
   app.use("/api/payments", require("./routes/payments"));
 
+  // Dev-only test page for the Razorpay checkout popup (never served in production).
+  // Helmet's strict Content-Security-Policy would block Razorpay's checkout script and
+  // iframe, so it is removed for these two files only.
+  if (config.env !== "production") {
+    app.use(
+      "/dev",
+      (req, res, next) => {
+        res.removeHeader("Content-Security-Policy");
+        res.removeHeader("Cross-Origin-Opener-Policy");
+        next();
+      },
+      express.static(require("path").join(__dirname, "../dev"), { index: "checkout.html" })
+    );
+  }
+
   app.use(notFoundRoute);
   app.use(errorHandler);
   return app;

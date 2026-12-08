@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Dev checkout — ticket booking (Stage 2 test page)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font: 14px/1.4 system-ui, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; color: #222; }
+    h1 { font-size: 18px; } h2 { font-size: 15px; margin-top: 24px; border-bottom: 1px solid #ddd; }
+    .note { background: #fff8e1; border: 1px solid #f0d58a; padding: 8px 12px; }
+    input, select, button { font: inherit; padding: 4px 8px; margin: 2px; }
+    #seats { display: grid; grid-template-columns: repeat(12, 34px); gap: 4px; margin: 8px 0; }
+    .seat { width: 34px; height: 28px; font-size: 11px; padding: 0; border: 1px solid #999; background: #fff; cursor: pointer; }
+    .seat.PREMIUM { border-color: #7a5; }
+    .seat.HELD { background: #ffd27a; cursor: not-allowed; } .seat.BOOKED { background: #ccc; cursor: not-allowed; }
+    .seat.selected { background: #2a6; color: #fff; }
+    pre { background: #f4f4f4; padding: 8px; overflow: auto; max-height: 260px; font-size: 12px; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    table { border-collapse: collapse; } td, th { border: 1px solid #ddd; padding: 4px 8px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Dev checkout page (Stage 2)</h1>
+  <p class="note">Development-only page to exercise the real flow: login → hold seats → Razorpay
+    test checkout → verify → booking. Pay with test card <code>4111 1111 1111 1111</code> (any future
+    expiry, any CVV) or UPI <code>success@razorpay</code> / <code>failure@razorpay</code>.</p>
+
+  <h2>1. Login</h2>
+  <div class="row">
+    <input id="email" value="demo@example.com" size="24" />
+    <input id="password" type="password" value="demo12345" size="12" />
+    <button id="loginBtn">Log in</button> <span id="who"></span>
+  </div>
+
+  <h2>2. Pick a show and seats</h2>
+  <div class="row">
+    <select id="movie"></select> <select id="show"></select> <button id="loadSeats">Load seat map</button>
+  </div>
+  <div id="seats"></div>
+  <div class="row">Selected: <span id="selected">none</span> <button id="holdBtn">Proceed (hold seats)</button></div>
+
+  <h2>3. Pay</h2>
+  <div class="row"><span id="holdInfo">No hold yet.</span> <button id="payBtn" disabled>Pay with Razorpay</button>
+    <button id="releaseBtn" disabled>Release hold</button></div>
+
+  <h2>4. My bookings</h2>
+  <button id="refreshBookings">Refresh</button>
+  <table><thead><tr><th>Booking</th><th>Status</th><th>Show</th><th>Seats</th><th>Amount</th><th></th></tr></thead>
+    <tbody id="bookings"></tbody></table>
+
+  <h2>Log</h2>
+  <pre id="log"></pre>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="/dev/checkout.js"></script>
+</body>
+</html>
