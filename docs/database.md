@@ -18,6 +18,7 @@ topics — read the "why" column.
 | `1765200000001_catalog.js` | `set_updated_at()` trigger function, users, movies, theatres, screens, seats, shows |
 | `1765200000002_bookings.js` | bookings, show_seats, booking_seats |
 | `1765200000003_payments_idempotency.js` | payments, idempotency_keys, webhook_events |
+| `1765200000004_payments_stage2.js` | payments: UNIQUE(booking_id), REFUND_PENDING status, refunded_at, (status, updated_at) index |
 
 Commands (from `backend/`): `npm run migrate` · `npm run migrate:down` (undo last) · `npm run migrate:test`.
 Which migrations already ran is stored in the `pgmigrations` table.
@@ -110,13 +111,18 @@ Constraints and indexes:
 booking_id FK, show_seat_id FK, price_paise (price at booking time — history survives later
 price changes). **PK(booking_id, show_seat_id)**.
 
-### payments (used in stage 2)
+### payments
 | Column | Why |
 |---|---|
-| id uuid PK, booking_id FK (+ INDEX) | |
+| id uuid PK | |
+| booking_id FK **UNIQUE** | exactly **one Razorpay order per booking** (migration 4, D-041); two tabs can't create two payable orders |
 | razorpay_order_id **UNIQUE** | saved before the user pays; links Razorpay events to our booking |
 | razorpay_payment_id **UNIQUE** | one payment can't confirm two bookings |
-| amount_paise, status (CREATED/CAPTURED/FAILED/REFUNDED), refund_id | |
+| amount_paise | what the order is for (from the booking, never the browser) |
+| status | CREATED (order made, not paid) → CAPTURED (money received) → REFUND_PENDING (we owe it back; written **before** calling the refund API) → REFUNDED. FAILED reserved |
+| refund_id, refunded_at | Razorpay refund id and time |
+
+- **INDEX(status, updated_at)** — reconciliation job: "orders still CREATED", "refunds still pending". |
 
 ### idempotency_keys
 id, user_id FK, key, endpoint, request_hash, status (IN_PROGRESS/COMPLETED), response_code,

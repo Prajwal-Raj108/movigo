@@ -18,6 +18,10 @@ const schema = z.object({
   CANCELLATION_CUTOFF_MINUTES: z.coerce.number().int().nonnegative().default(60),
   ENABLE_JOBS: z.enum(["true", "false"]).default("true"),
   LOG_LEVEL: z.string().default("info"),
+  // Payments are optional at startup: without keys the API runs, payment endpoints answer 503.
+  RAZORPAY_KEY_ID: z.string().optional().default(""),
+  RAZORPAY_KEY_SECRET: z.string().optional().default(""),
+  RAZORPAY_WEBHOOK_SECRET: z.string().optional().default(""),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -34,6 +38,17 @@ if (isTest && !env.TEST_DATABASE_URL) {
   process.exit(1);
 }
 
+// Safety: live keys move real money. Outside production only test keys are accepted.
+if (env.NODE_ENV !== "production" && env.RAZORPAY_KEY_ID && !env.RAZORPAY_KEY_ID.startsWith("rzp_test_")) {
+  console.error("Only Razorpay TEST keys (rzp_test_...) are allowed outside production");
+  process.exit(1);
+}
+
+// Tests never use your real keys: fixed fake secrets, and Razorpay itself is replaced by a fake.
+const razorpay = isTest
+  ? { keyId: "rzp_test_fakekey", keySecret: "test_key_secret", webhookSecret: "test_webhook_secret" }
+  : { keyId: env.RAZORPAY_KEY_ID, keySecret: env.RAZORPAY_KEY_SECRET, webhookSecret: env.RAZORPAY_WEBHOOK_SECRET };
+
 module.exports = {
   env: env.NODE_ENV,
   isTest,
@@ -47,6 +62,8 @@ module.exports = {
     maxSeats: env.MAX_SEATS_PER_BOOKING,
     cancellationCutoffMinutes: env.CANCELLATION_CUTOFF_MINUTES,
   },
+  razorpay,
+  currency: "INR",
   enableJobs: env.ENABLE_JOBS === "true" && !isTest,
   logLevel: isTest ? "silent" : env.LOG_LEVEL,
 };

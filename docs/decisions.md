@@ -337,3 +337,38 @@ Stage 2's `confirmBooking()` must therefore also accept EXPIRED bookings that ha
 captured payment: re-take the seats if still free (→ CONFIRMED) or refund (→ REFUNDED).
 The state machine will gain `EXPIRED → CONFIRMED | REFUNDED` (only via a verified payment).
 Files: backend/src/utils/stateMachine.js (stage 2)
+
+## D-040: All Razorpay API calls go through one gateway module
+Alternatives: call the razorpay library wherever needed
+Why: one place to read (`razorpayGateway.js`), one module for tests to replace with a fake
+(no network, no real keys), and only one file to change if we switched providers.
+Errors from the library are turned into normal Errors with Razorpay's description.
+Trade-off: a thin extra layer.
+Files: backend/src/services/razorpayGateway.js
+
+## D-041: Exactly one Razorpay order per booking (UNIQUE booking_id)
+Alternatives: a new order every time the user clicks Pay
+Why: the amount is fixed when seats are held, and Razorpay lets the user retry a failed
+payment on the same order. One order per booking means "is this booking paid?" has one
+answer, and two tabs can't create two payable orders. A repeat request returns the saved order.
+Trade-off: none for our flow (amount never changes after the hold).
+Files: backend/src/db/migrations/1765200000004_payments_stage2.js, services/paymentService.js
+
+## D-042: REFUND_PENDING written before calling the refund API
+Alternatives: call the refund API, then save the result
+Why: if the server crashes or the API call fails between "we decided to refund" and "Razorpay
+refunded", the decision would be lost — the customer paid and never gets money back. Writing
+REFUND_PENDING in the same transaction as the decision, then calling the API after commit,
+means the reconciliation job can always find and retry owed refunds. (This is the "outbox"
+idea: record the intent durably, perform the side effect afterwards, retry until done.)
+Trade-off: a refund may be retried; Razorpay rejects refunding more than was paid, and we
+check the payment's refunded amount before retrying.
+Files: backend/src/services/paymentService.js, backend/src/jobs/reconcilePayments.js
+
+## D-043: Payment config safety — test keys only outside production; fake keys in tests
+Alternatives: trust whatever is in .env
+Why: a `rzp_live_` key in development could move real money — the server refuses to start.
+Tests use fixed fake secrets and a fake gateway, so they never touch your account or keys.
+Without keys the server still runs; payment endpoints answer 503 PAYMENTS_NOT_CONFIGURED.
+Trade-off: none.
+Files: backend/src/config/index.js
