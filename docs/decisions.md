@@ -198,3 +198,40 @@ with a clear message, instead of failing on some later request. Tests automatica
 `TEST_DATABASE_URL`.
 Trade-off: one more file.
 Files: backend/src/config/index.js
+
+## D-024: UUIDs for private objects, integer ids for catalog and show_seats
+Alternatives: UUID everywhere; integers everywhere
+Why: users, bookings and payments are private → UUIDs (not guessable/countable, D-009).
+Movies, theatres, shows and seats are public anyway, so readable integer ids are fine.
+`show_seats.id` is an integer so "lock in ascending id order" (D-006) is simple and cheap.
+Trade-off: two id styles in the API.
+Files: backend/src/db/migrations/*
+
+## D-025: CHECK constraint keeps seat columns consistent with seat status
+Alternatives: trust application code
+Why: e.g. a HELD seat must have a holder, booking and expiry; an AVAILABLE seat must have
+none. The DB refuses any row that breaks this, even if our code has a bug.
+Trade-off: every seat UPDATE must set/clear all related columns together (good discipline).
+Files: backend/src/db/migrations/1765200000002_bookings.js
+
+## D-026: "One pending hold per user per show" via a partial UNIQUE index
+Alternatives: check in code with a SELECT first
+Why: a SELECT-then-INSERT check has the same check-then-act race as double booking (two
+tabs, same user). `UNIQUE (user_id, show_id) WHERE status = 'PAYMENT_PENDING'` makes the
+database reject the second one atomically.
+Trade-off: an old pending booking whose hold expired must be marked EXPIRED before the
+user can hold again — the hold service does that first, in the same transaction.
+Files: backend/src/db/migrations/1765200000002_bookings.js, backend/src/services/holdService.js
+
+## D-027: updated_at maintained by a trigger
+Alternatives: set `updated_at = NOW()` in every UPDATE
+Why: a query can't forget it.
+Trade-off: a little "hidden" behaviour in the DB (documented in database.md).
+Files: backend/src/db/migrations/1765200000001_catalog.js
+
+## D-028: node-pg-migrate with raw-SQL migrations, run through our own `migrate.js`
+Alternatives: one big schema.sql; an ORM's migrations
+Why: versioned, ordered, reversible (`down`), and the DB records which ran. Raw SQL inside
+keeps the schema readable. `migrate.js` reuses our config, so tests migrate the test DB.
+Trade-off: none significant.
+Files: backend/src/db/migrate.js, backend/src/db/migrations/
