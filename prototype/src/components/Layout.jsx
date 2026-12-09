@@ -15,7 +15,12 @@ export function Header() {
     <header className="header">
       <div className="container header-row">
         <Link to="/" className="logo" aria-label="Marquee home">
-          <span className="logo-mark" />
+          <span className="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <path d="M3 7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4z" fill="#fff" />
+              <path d="M15 7.5v9" stroke="#e11d2e" strokeWidth="1.6" strokeDasharray="1.6 1.6" />
+            </svg>
+          </span>
           <span>marquee<b>.</b></span>
         </Link>
 
