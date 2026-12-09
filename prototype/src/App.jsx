@@ -1,7 +1,6 @@
 import { Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { Curtains } from "./components/Cinema.jsx";
-import { Footer, Header, LoginModal } from "./components/Layout.jsx";
+import { BottomNav, Footer, Header, LoginModal } from "./components/Layout.jsx";
 import Home from "./pages/Home.jsx";
 import Movie from "./pages/Movie.jsx";
 import Shows from "./pages/Shows.jsx";
@@ -17,11 +16,11 @@ export default function App() {
   }, [pathname]);
   return (
     <>
-      <Curtains />
       <Header />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/search" element={<Home focusSearch />} />
           <Route path="/movie/:id" element={<Movie />} />
           <Route path="/movie/:id/shows" element={<Shows />} />
           <Route path="/show/:showId/seats" element={<Seats />} />
@@ -32,6 +31,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <BottomNav />
       <LoginModal />
     </>
   );
