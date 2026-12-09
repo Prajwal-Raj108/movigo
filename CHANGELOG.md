@@ -4,6 +4,17 @@ All notable changes, newest first. One entry per stage / meaningful step.
 
 ## [Unreleased]
 
+### Stage 3 — Frontend (2026-12-09)
+- React + Vite app in `frontend/`, built from the approved prototype design (red/black, popcorn).
+- Every user-facing backend feature has a screen: sign in / register / session, movies, search,
+  city, showtimes, seat map + atomic hold, checkout with Razorpay, verify + polling, ticket,
+  my tickets (pay pending, release, cancel + refund state).
+- Handles 409 SEATS_TAKEN, ACTIVE_HOLD_EXISTS, HOLD_EXPIRED, payment failure, slow
+  confirmation, late-payment refund, 401 expiry, network errors (retry with the same key).
+- Buttons grow slightly on hover and press in on click (off with reduced motion).
+- Backend: `paymentStatus` + `show.movieId` on bookings, `GET /api/cities` (51 tests).
+- Docs: frontend/README.md, decisions D-052..D-058, concepts §37, api.md.
+
 ### Stage 2 — Payments (2026-12-08)
 - Verified live (Razorpay test mode + ngrok): card payment, webhooks accepted, browser/webhook race confirmed once, late payment confirmed.
 - Dev page: Pay / Release for pending bookings; Indian test card numbers.

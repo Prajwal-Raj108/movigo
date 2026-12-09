@@ -454,3 +454,65 @@ the API keeps the strict headers. The page uses only public data (the Key ID); t
 never reaches the browser.
 Trade-off: a relaxed CSP on a dev page — never shipped to production.
 Files: backend/dev/checkout.html, backend/dev/checkout.js, backend/src/app.js
+
+## D-052: Stage 3 frontend = the approved prototype's design, React + plain CSS
+Alternatives: a UI component library (MUI, Chakra, shadcn); Tailwind; TypeScript
+Why: the user approved the red/black "marquee." prototype (v2), so the real app reuses its CSS and
+components and swaps mock data for API calls. Plain CSS with variables and no component library
+keeps the look non-generic and every style explainable. Fonts (Sora, Poppins) are self-hosted npm
+packages, so there are no third-party font requests. Plain JavaScript, like the backend.
+Trade-off: we write our own modal, toast, dropdown and loading states.
+Files: frontend/src/styles.css, frontend/src/components/*
+
+## D-053: JWT in sessionStorage; session restored via GET /me; 401 opens the login modal in place
+Alternatives: localStorage (survives closing the tab); httpOnly cookie (JS can't read it)
+Why: sessionStorage is simple and is cleared when the tab closes. On load, the token is trusted only
+after `GET /api/auth/me` succeeds. Any request that gets a 401 while sending a token means the
+session expired: the token is dropped and the login modal opens on the same page. After signing in,
+an interrupted action (e.g. Buy) continues.
+Trade-off: any script running on the page could read the token (XSS risk), the same as localStorage.
+An httpOnly cookie + CSRF protection is the stronger option; noted as a later improvement.
+Files: frontend/src/lib/api.js, frontend/src/store.jsx, frontend/src/components/Layout.jsx
+
+## D-054: One fetch wrapper; automatic retry only when the outcome is unknown, with the same key
+Alternatives: axios; retrying every failure; no retries
+Why: `api.js` adds the token, turns every error into `ApiError { status, code, message, details }`,
+and can retry. It retries only when it can't know what happened (network error, 5xx, 409
+REQUEST_IN_PROGRESS), with backoff and jitter, re-sending the SAME Idempotency-Key, so the
+server runs the action at most once. 4xx answers are definite and never retried.
+Trade-off: retries make a slow failure take a few seconds longer.
+Files: frontend/src/lib/api.js
+
+## D-055: Idempotency keys tied to the user's intent
+Alternatives: a new key per click; a key per page load
+Why: hold = "hold THESE seats": the key is kept while the selection stays the same (double-click,
+retry, "try again") and replaced when the selection changes or the server gives a definite answer.
+Pay = "pay for this booking": one key per attempt to open payment; the server returns the same
+Razorpay order anyway (D-041). Verify needs no key (idempotent by state, D-044). Buttons are also
+disabled while waiting, but that's only UX; the key is the real guarantee.
+Files: frontend/src/pages/Seats.jsx, frontend/src/pages/Checkout.jsx
+
+## D-056: The server is the source of truth: pages read fresh, checkout is addressed by booking id
+Alternatives: keep bookings in client state; pass the hold to checkout via router state
+Why: `/checkout/:bookingId` loads the booking from the API, so a refresh, a new tab, or coming back
+later (My tickets → Pay) all work the same way. The seat map refreshes every 20 s and on tab focus,
+and a selected seat that turns out to be taken is dropped with a message (live updates come in
+stage 4). After payment, if the browser-path verify fails or is slow, the booking page polls
+`GET /api/bookings/:id` every 2 s for up to 60 s, because the webhook can confirm it.
+Trade-off: more requests than a cached client store; fine at this scale.
+Files: frontend/src/pages/*
+
+## D-057: Small backend additions for the UI: paymentStatus + movieId on bookings, GET /api/cities
+Alternatives: the frontend guesses refund state from booking status; hard-coded city list
+Why: a CANCELLED booking can be "refund in progress" or "refunded", which only the payment row knows.
+The booking object now includes `paymentStatus` (null before an order exists) and `show.movieId`
+(for the poster and "Book again"). `GET /api/cities` lists cities with theatres for the city picker.
+Read-only additions; tests extended (51 passing).
+Files: backend/src/services/bookingService.js, backend/src/services/catalogService.js, backend/src/app.js
+
+## D-058: Vite dev server watches files by polling
+Alternatives: the default native watcher (macOS FSEvents)
+Why: on the dev Mac, the native watcher hung the dev server at start-up (it never opened its port).
+Polling every 300 ms always works. `VITE_NATIVE_WATCH=1` switches back.
+Trade-off: a little CPU while the dev server runs. Dev only; production builds are unaffected.
+Files: frontend/vite.config.js

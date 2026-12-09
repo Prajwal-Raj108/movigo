@@ -7,9 +7,10 @@ and get a confirmed booking.
 The focus is **how it is built**, not feature count: correct behaviour when many people
 book the same seat at once, safe payments, and security against common attacks.
 
-> Status: **Stage 2 (payments) complete** — booking API with atomic holds and Razorpay test-mode
-> payments (browser + webhook confirmation, refunds, reconciliation), 50 passing tests, verified live.
-> Next: Stage 3 (frontend).
+> Status: **Stage 3 (frontend) complete** — React app ("marquee.") on top of the booking API with
+> atomic holds and Razorpay test-mode payments (browser + webhook confirmation, refunds,
+> reconciliation), 51 passing backend tests. Next: Stage 4 (scaling).
+> Run it: see [`frontend/README.md`](frontend/README.md).
 
 ---
 
@@ -34,7 +35,7 @@ Full list with scenarios and tests: [`docs/edge-cases.md`](docs/edge-cases.md).
 ## Tech stack
 
 Node.js + Express · PostgreSQL (raw SQL via `pg`) · Razorpay test mode · JWT + bcrypt ·
-React (stage 3) · Redis + Socket.IO + Docker + Nginx + k6 (stage 4).
+React + Vite, plain CSS · Redis + Socket.IO + Docker + Nginx + k6 (stage 4).
 Reasons for each choice: [`docs/decisions.md`](docs/decisions.md).
 
 ---
