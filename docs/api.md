@@ -31,6 +31,7 @@ valid for 1 h; send it as `Authorization: Bearer <token>`.
 ## Catalog (public, no login) ✅ implemented
 | Method | Path | Success | Errors |
 |---|---|---|---|
+| GET | `/api/cities` | `{ cities: ["Mumbai", "Pune"] }`: cities that have a theatre (for the city picker) | — |
 | GET | `/api/movies` | `{ movies: [{ id, title, durationMin, language, genre, rating, posterUrl }] }` | — |
 | GET | `/api/movies/:id` | `{ movie }` | 400 bad id · 404 |
 | GET | `/api/movies/:id/shows?date=YYYY-MM-DD&city=Pune` | `{ shows: [{ id, startsAt, theatre: { id, name, city }, screen: { id, name }, availableSeats }] }` — upcoming only | 400 · 404 movie |
@@ -70,8 +71,10 @@ cancel until 60 min before the show · rate limits: 10 holds/min per user, 20 lo
   "amountPaise": 70000,          // computed on the server from seat prices
   "expiresAt": "2026-12-08T12:51:48Z",  // hold deadline; null unless PAYMENT_PENDING
   "createdAt": "…",
-  "show": { "id": 19, "startsAt": "…", "movieTitle": "…", "theatre": "…", "city": "Pune", "screen": "Screen 1" },
-  "seats": [{ "id": 2279, "row": "J", "number": 11, "category": "PREMIUM", "pricePaise": 35000 }]
+  "show": { "id": 19, "startsAt": "…", "movieId": 3, "movieTitle": "…", "theatre": "…", "city": "Pune", "screen": "Screen 1" },
+  "seats": [{ "id": 2279, "row": "J", "number": 11, "category": "PREMIUM", "pricePaise": 35000 }],
+  "paymentStatus": "REFUND_PENDING" // null before a Razorpay order exists; else CREATED, CAPTURED,
+                                    // FAILED, REFUND_PENDING or REFUNDED (lets the UI say "refund in progress")
 }
 ```
 

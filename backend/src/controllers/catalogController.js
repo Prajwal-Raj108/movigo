@@ -1,5 +1,9 @@
 const catalog = require("../services/catalogService");
 
+async function listCities(req, res) {
+  res.json({ cities: await catalog.listCities() });
+}
+
 async function listMovies(req, res) {
   res.json({ movies: await catalog.listMovies() });
 }
@@ -20,4 +24,4 @@ async function getSeatMap(req, res) {
   res.json({ showId: req.valid.params.id, seats: await catalog.getSeatMap(req.valid.params.id) });
 }
 
-module.exports = { listMovies, getMovie, listShowsForMovie, getShow, getSeatMap };
+module.exports = { listCities, listMovies, getMovie, listShowsForMovie, getShow, getSeatMap };

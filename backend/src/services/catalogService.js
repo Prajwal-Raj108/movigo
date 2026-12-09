@@ -101,4 +101,10 @@ async function getSeatMap(showId) {
   }));
 }
 
-module.exports = { listMovies, getMovie, listShowsForMovie, getShow, getSeatMap };
+// Cities that have at least one theatre (for the city picker).
+async function listCities() {
+  const { rows } = await db.query("SELECT DISTINCT city FROM theatres ORDER BY city");
+  return rows.map((r) => r.city);
+}
+
+module.exports = { listCities, listMovies, getMovie, listShowsForMovie, getShow, getSeatMap };

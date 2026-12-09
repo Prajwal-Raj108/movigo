@@ -241,6 +241,9 @@ describe("refunds and reconciliation", () => {
     const res = await api.post(`/api/bookings/${booking.id}/cancel`).set(as(user));
     expect(res.body.booking.status).toBe("CANCELLED");
     expect(await paymentRow(booking.id)).toMatchObject({ status: "REFUNDED" });
+    // The booking the UI reads shows the refund state too.
+    const mine = await api.get(`/api/bookings/${booking.id}`).set(as(user));
+    expect(mine.body.booking.paymentStatus).toBe("REFUNDED");
     expect(fake.__state.refunds).toEqual([expect.objectContaining({ payment_id: payment.id, amount: 40000 })]);
     expect(await seatStatuses(show.seatIds.slice(0, 2))).toEqual(["AVAILABLE", "AVAILABLE"]);
   });

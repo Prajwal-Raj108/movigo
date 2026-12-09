@@ -40,6 +40,7 @@ function createApp() {
   });
 
   app.use("/api/auth", require("./routes/auth"));
+  app.get("/api/cities", require("./controllers/catalogController").listCities);
   app.use("/api/movies", require("./routes/movies"));
   app.use("/api/shows", require("./routes/shows"));
   app.use("/api/bookings", require("./routes/bookings"));

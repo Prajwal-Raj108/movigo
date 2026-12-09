@@ -10,7 +10,8 @@ const { isUuid } = require("../routes/schemas");
 
 const BOOKING_SELECT = `
   SELECT b.id, b.status, b.amount_paise, b.expires_at, b.created_at, b.updated_at,
-         sh.id AS show_id, sh.starts_at, m.title AS movie_title,
+         sh.id AS show_id, sh.starts_at, m.id AS movie_id, m.title AS movie_title,
+         p.status AS payment_status,
          t.name AS theatre_name, t.city, sc.name AS screen_name,
          COALESCE(json_agg(json_build_object(
            'id', bs.show_seat_id, 'row', se.row_label, 'number', se.seat_number,
@@ -23,9 +24,10 @@ const BOOKING_SELECT = `
   JOIN theatres t ON t.id = sc.theatre_id
   LEFT JOIN booking_seats bs ON bs.booking_id = b.id
   LEFT JOIN show_seats ss ON ss.id = bs.show_seat_id
-  LEFT JOIN seats se ON se.id = ss.seat_id`;
+  LEFT JOIN seats se ON se.id = ss.seat_id
+  LEFT JOIN payments p ON p.booking_id = b.id`;
 
-const GROUP_BY = "GROUP BY b.id, sh.id, m.title, t.name, t.city, sc.name";
+const GROUP_BY = "GROUP BY b.id, sh.id, m.id, m.title, t.name, t.city, sc.name, p.status";
 
 function toBooking(r) {
   return {
@@ -38,12 +40,16 @@ function toBooking(r) {
     show: {
       id: r.show_id,
       startsAt: r.starts_at,
+      movieId: r.movie_id,
       movieTitle: r.movie_title,
       theatre: r.theatre_name,
       city: r.city,
       screen: r.screen_name,
     },
     seats: r.seats,
+    // Payment status (CREATED, CAPTURED, FAILED, REFUND_PENDING, REFUNDED) or null when no
+    // Razorpay order exists yet. Lets the UI show "refund in progress" vs "refunded".
+    paymentStatus: r.payment_status ?? null,
   };
 }
 

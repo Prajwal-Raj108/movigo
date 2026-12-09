@@ -45,7 +45,17 @@ describe("IDOR: other people's bookings look exactly like bookings that don't ex
     const res = await api.get("/api/bookings").set(as(a));
     expect(res.body.bookings).toHaveLength(1);
     expect(res.body.bookings[0].seats[0].id).toBe(seatIds[0]);
+    // No Razorpay order yet → no payment status; movie id is included for the UI.
+    expect(res.body.bookings[0].paymentStatus).toBeNull();
+    expect(typeof res.body.bookings[0].show.movieId).toBe("number");
   });
+});
+
+test("GET /api/cities lists cities that have theatres", async () => {
+  await seedShow();
+  const res = await api.get("/api/cities");
+  expect(res.status).toBe(200);
+  expect(res.body.cities).toEqual(["Pune"]);
 });
 
 test("release: seats become AVAILABLE, booking CANCELLED, second release rejected", async () => {
