@@ -34,7 +34,7 @@ export default function Home({ focusSearch = false }) {
               </div>
               <div className="hero-cta">
                 <Link to={`/movie/${featured.id}/shows`} className="btn btn-red"><Icon name="ticket" size={18} /> Book tickets</Link>
-                <Link to={`/movie/${featured.id}`} className="btn btn-glass"><Icon name="play" size={16} fill /> Details</Link>
+                <Link to={`/movie/${featured.id}`} className="btn btn-glass"><Icon name="info" size={16} /> Details</Link>
               </div>
             </div>
             <div className="hero-art">
