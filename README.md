@@ -103,7 +103,8 @@ Demo login (test data from the seed script): `demo@example.com` / `demo12345`.
 | [api](docs/api.md) | Endpoints, requests, responses, errors |
 | [edge-cases](docs/edge-cases.md) | Problem → fix → file → test |
 | [payments](docs/payments.md) | Razorpay flow, both confirmation paths |
-| [concepts](docs/concepts.md) | Full explanations of every concept |
+| [concepts](docs/concepts.md) | Full explanations of every concept (⭐ must-know list at the top) |
+| [doubts](docs/doubts.md) | Every question I asked while building, and what we concluded |
 | [glossary](docs/glossary.md) | Terms in plain words |
 | [interview-notes](docs/interview-notes.md) | Likely questions with short answers |
 
