@@ -86,10 +86,70 @@ Full explanations: [concepts.md](concepts.md).
 - **Test:** `payments.test.js` — refund call fails → REFUND_PENDING → reconciliation → REFUNDED, exactly one refund.
 
 ### 13. Stale seat map
-- **Fix:** Socket.IO live updates (stage 4); the atomic hold stays the final authority.
+- **Fix (stage 3):** the map refreshes every 20 s and on tab focus; a picked seat that turns out to be
+  taken is dropped with a message; on Buy, 409 SEATS_TAKEN highlights the lost seat (`details.seatId`)
+  and reloads. The atomic hold stays the final authority.
+- **Fix (stage 4):** Socket.IO live updates.
+- **File:** frontend/src/pages/Seats.jsx
+- **Test:** manual browser test (2026-12-09): picked G6+G7, another user held G6 via the API, pressed Buy
+  → G6 flashed red, G7 kept, message shown.
 
 ### 14. Seat hoarding / bots
 - **Fix:** max 10 seats per booking (holdService), one pending hold per user per show (partial UNIQUE index), rate limiting: 10 holds/min per user, 20 login attempts/15 min per IP, 300 requests/15 min per IP (backend/src/middleware/rateLimit.js).
 
 ### 15. Traffic spike
 - **Fix:** Redis cache for seat maps, horizontal scaling (stage 4).
+
+---
+
+## Stage 3 — frontend handling
+
+The backend guarantees correctness; these make sure the **UI uses those guarantees correctly**.
+Tested by hand in the browser (2026-12-09) unless noted. Explanations: concepts.md §37.
+
+### 17. Network drop / 5xx while holding or creating a payment order
+- **Scenario:** Wi-Fi drops after Buy. Did the hold happen? Unknown.
+- **Fix:** automatic retry with backoff + jitter, re-sending the **same Idempotency-Key**: the server
+  runs the action at most once and replays the saved answer. 4xx answers are never retried. (D-054)
+- **File:** frontend/src/lib/api.js
+
+### 18. Same selection, new click / double-click
+- **Fix:** the key is tied to the user's intent ("hold THESE seats"): same seats → same key; new seats
+  or a definite server answer → new key. The button is disabled while waiting (UX only). (D-055)
+- **File:** frontend/src/pages/Seats.jsx
+
+### 19. User already holds seats for this show
+- **Scenario:** user comes back to the seat map and picks again → 409 ACTIVE_HOLD_EXISTS.
+- **Fix:** dialog showing the held seats: "Pay for those instead" or "Release them & hold these".
+- **Test:** browser: held E6+E7, then picked F6+F7 → dialog → release & hold → checkout for F6+F7.
+
+### 20. User leaves after holding and comes back later
+- **Fix:** checkout is `/checkout/:bookingId` and loads from the API; My tickets lists pending
+  holds with a live timer and **Pay** (the same Razorpay order is reused) / **Release**.
+- **File:** frontend/src/pages/Checkout.jsx, Bookings.jsx
+
+### 21. Hold runs out on the checkout page
+- **Fix:** timer at 0 or 409 HOLD_EXPIRED → "your hold ran out" + pick seats again. If they had
+  already paid, the backend confirms (seats free) or refunds; the page says so.
+
+### 22. Payment fails inside Razorpay
+- **Fix:** message "payment failed, your seats are still held"; Razorpay lets the user retry on the
+  same order (D-019).
+
+### 23. Paid, but the verify call fails or is slow
+- **Fix:** the booking page polls `GET /api/bookings/:id` every 2 s for up to 60 s ("Confirming your
+  payment"), then "safe to leave: confirmed automatically or refunded". The webhook path confirms it.
+- **File:** frontend/src/pages/Booking.jsx
+
+### 24. Session (JWT) expires in the middle of something
+- **Fix:** any 401 with a token → token dropped → login modal opens on the same page with "Your
+  session expired"; after sign-in, the interrupted action continues. (D-053)
+- **Test:** browser: replaced the token with an invalid one on My tickets, pressed refresh → modal shown.
+
+### 25. Signed out and pressing Buy
+- **Fix:** the login modal opens; after a successful sign-in the hold request is sent with the same selection.
+- **Test:** browser: signed out → E6+E7 → Buy → wrong password (error shown) → right password → checkout.
+
+### 26. Show already started / sold out
+- **Fix:** sold-out times shown as "Sold out" (not clickable); a started show's seat map is read-only;
+  the backend still rejects with 422 SHOW_STARTED.

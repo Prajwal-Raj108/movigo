@@ -38,6 +38,18 @@ payments always go to Postgres.
 Servers are **stateless**: no sessions, timers or locks in memory. Anything shared lives
 in Postgres (or Redis in stage 4).
 
+## Frontend layers (stage 3, `frontend/src`)
+| Layer | Job | Example |
+|---|---|---|
+| pages | one screen each; load data, handle that screen's errors | `Seats.jsx` (hold), `Checkout.jsx` (Razorpay) |
+| components | shared UI | `Cinema.jsx` (popcorn, poster, seat), `Layout.jsx` (header, login), `Feedback.jsx` (loading, error, dialog, toast) |
+| store | app-wide state only: user, city, movie list, login modal, toast | `store.jsx` |
+| lib | talking to the server, formatting | `api.js` (the ONE fetch wrapper), `format.js` (₹, IST), `useApi.js`, `razorpay.js` |
+
+Rule: **the frontend never owns important data.** Bookings, seat status and amounts are
+always read from the API; the URL carries the booking id (`/checkout/:id`), so refresh, a new
+tab or coming back later all work. Details: concepts.md §37, frontend/README.md.
+
 ## Flows
 
 ### 1. Hold seats
@@ -83,3 +95,22 @@ One transaction: `SELECT ... FROM bookings WHERE id = $1 AND user_id = $2 FOR UP
 or not mine → 404) → check the transition (state machine) → update booking → free its seats
 with `WHERE id IN (SELECT ... ORDER BY id FOR UPDATE)`. Lock order everywhere:
 **booking row first, then seats in ascending id** — so nothing deadlocks with holds.
+
+### 6. The same flows from the browser (stage 3)
+1. **Seat map** `/show/:id/seats`: `GET /api/shows/:id` + `/seats`; refreshed every 20 s and on
+   tab focus. Clicks only select seats locally (Design B).
+2. **Buy** → not signed in? The login modal opens, and after sign-in the hold continues.
+   `POST /api/shows/:id/holds` with an Idempotency-Key tied to this exact seat selection; on a
+   network error / 5xx it retries automatically with the same key.
+   - 201 → `/checkout/:bookingId`
+   - 409 SEATS_TAKEN → that seat flashes red, is dropped from the selection, map reloads
+   - 409 ACTIVE_HOLD_EXISTS → dialog: pay for the existing hold, or release it and hold these
+3. **Checkout** `/checkout/:id`: `GET /api/bookings/:id` (anything but PAYMENT_PENDING → booking
+   page). The timer comes from `expiresAt`. **Pay** → `POST …/payment-order` (key) + load Razorpay's
+   script → popup. A failed attempt keeps the hold; **Release** → `DELETE …/hold`.
+4. **Success handler** → `POST /api/payments/verify` → booking page with the popcorn ticket.
+   If verify fails or is slow → booking page **polls** `GET /api/bookings/:id` every 2 s
+   (up to 60 s) while the webhook confirms it.
+5. **My tickets** `/bookings`: pending (timer, Pay, Release), upcoming (Cancel → refund), past.
+   `paymentStatus` shows "refund in progress" vs "refunded".
+6. **Any 401** with a token → token dropped, login modal on the same page.

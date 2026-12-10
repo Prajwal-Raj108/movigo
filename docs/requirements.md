@@ -14,9 +14,9 @@
 
 **Holding seats**
 - Select several seats locally, then hold them all with one request ("Proceed").
-- A hold lasts **5 minutes** (proposed; configurable).
+- A hold lasts **5 minutes** (configurable).
 - All seats are held or none ("some seats were taken, please reselect").
-- Max **10 seats** per booking; **one active hold per user per show** (proposed).
+- Max **10 seats** per booking; **one active hold per user per show**.
 - Release a hold manually.
 
 **Payment** (stage 2)
@@ -26,10 +26,16 @@
 
 **Bookings**
 - View my bookings and a single booking.
-- Cancel a confirmed booking (rule proposed: not after show start — to confirm).
+- Cancel a confirmed booking up to **60 minutes before the show**, with a **full refund** (D-021, D-050).
 
-**Frontend** (stage 3)
-- Movie list, show selection, seat map, checkout with countdown, my bookings.
+**Frontend** (stage 3) ✅
+- Sign in / create account; session restored; expired session → login without losing the page.
+- Movie list with language filter and search; city picker; movie details.
+- Showtimes for 7 days (IST), grouped by cinema, with seats left.
+- Seat map: choose a count, pick seats locally, hold them all with one Buy.
+- Checkout with the 5-minute countdown, server-computed amount, Razorpay popup, release seats.
+- Booking/ticket page (waits for confirmation after paying); my bookings (pending, upcoming, past;
+  pay, release, cancel with refund status).
 
 ### Later (stage 4+)
 - Live seat map (Socket.IO), caching (Redis), load balancing (Nginx, 3 instances),
@@ -52,9 +58,10 @@ Offers/coupons, reviews, food add-ons, full theatre admin panel, 24/7 monitoring
 | Testability | Automated concurrency tests prove the guarantees |
 | Data | Money in integer paise; times in UTC |
 
-## Open questions (to confirm with user)
-- Cancellation rules (deadline before show? refund?)
-- Max seats per booking (proposed 10)
-- Hold duration (proposed 5 min)
-- Payment-failure behaviour (proposed: keep hold until cancel/expiry — D-019)
-- Project / repo name
+## Decided (were open questions)
+- Cancellation: allowed until 60 min before the show, full refund (D-021, D-050).
+- Max seats per booking: 10. Hold duration: 5 min. One pending hold per user per show.
+- Payment failure: keep the hold until cancel/expiry; the user can retry (D-019).
+
+## Still open
+- Project / repo name ("marquee." is the working name in the UI).
