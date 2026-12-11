@@ -17,6 +17,18 @@ const schema = z.object({
   MAX_SEATS_PER_BOOKING: z.coerce.number().int().positive().default(10),
   CANCELLATION_CUTOFF_MINUTES: z.coerce.number().int().nonnegative().default(60),
   ENABLE_JOBS: z.enum(["true", "false"]).default("true"),
+  // ---- Stage 4: scaling ----
+  // Redis is optional: without REDIS_URL the app works exactly as before (no cache, rate-limit
+  // counters in memory). With it: shared cache + shared rate-limit counters across servers.
+  REDIS_URL: z.string().optional().default(""),
+  TEST_REDIS_URL: z.string().optional().default(""),
+  CACHE_ENABLED: z.enum(["true", "false"]).default("true"),
+  // Number of proxies in front of us (Nginx = 1). 0 = no proxy: don't trust X-Forwarded-For.
+  TRUST_PROXY: z.coerce.number().int().nonnegative().default(0),
+  // Rate limits (per window). Raised only for load-test runs, never in normal use.
+  RATE_LIMIT_API: z.coerce.number().int().positive().default(300),
+  RATE_LIMIT_AUTH: z.coerce.number().int().positive().default(20),
+  RATE_LIMIT_HOLDS: z.coerce.number().int().positive().default(10),
   LOG_LEVEL: z.string().default("info"),
   // Payments are optional at startup: without keys the API runs, payment endpoints answer 503.
   RAZORPAY_KEY_ID: z.string().optional().default(""),
@@ -65,5 +77,10 @@ module.exports = {
   razorpay,
   currency: "INR",
   enableJobs: env.ENABLE_JOBS === "true" && !isTest,
+  // Tests use a separate Redis database (index) only when TEST_REDIS_URL is set.
+  redisUrl: isTest ? env.TEST_REDIS_URL : env.REDIS_URL,
+  cacheEnabled: env.CACHE_ENABLED === "true",
+  trustProxy: env.TRUST_PROXY,
+  rateLimits: { api: env.RATE_LIMIT_API, auth: env.RATE_LIMIT_AUTH, holds: env.RATE_LIMIT_HOLDS },
   logLevel: isTest ? "silent" : env.LOG_LEVEL,
 };
