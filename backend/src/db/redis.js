@@ -9,10 +9,11 @@ const config = require("../config");
 const logger = require("../utils/logger");
 
 let client = null;
+let closed = false; // after closeRedis() (shutdown), never reconnect
 let lastErrorLog = 0;
 
 function getRedis() {
-  if (!config.redisUrl) return null;
+  if (!config.redisUrl || closed) return null;
   if (client) return client;
   client = createClient({
     url: config.redisUrl,
@@ -56,6 +57,7 @@ async function safely(fn, fallback = null, timeoutMs = 150) {
 }
 
 async function closeRedis() {
+  closed = true;
   if (client) {
     const c = client;
     client = null;

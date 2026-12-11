@@ -16,4 +16,16 @@ const effectiveSeatStatus = (alias = "show_seats") =>
   `(CASE WHEN ${alias}.status = 'HELD' AND ${alias}.hold_expires_at < NOW()
          THEN 'AVAILABLE' ELSE ${alias}.status END)`;
 
-module.exports = { seatIsAvailable, effectiveSeatStatus };
+/**
+ * The SAME rule in JavaScript, for seat maps served from the Redis cache (D-060).
+ * A cached map can't notice a hold expiring (lazy expiry writes nothing), so we keep each
+ * seat's deadline in the cache and apply the rule when serving: correct at the exact second.
+ * Uses this server's clock instead of the database's; a few ms of skew only matters for a seat
+ * expiring right now, and the hold request (SQL rule) stays the final authority.
+ */
+function effectiveStatusAt(status, holdExpiresAt, now = Date.now()) {
+  if (status === "HELD" && holdExpiresAt && new Date(holdExpiresAt).getTime() < now) return "AVAILABLE";
+  return status;
+}
+
+module.exports = { seatIsAvailable, effectiveSeatStatus, effectiveStatusAt };

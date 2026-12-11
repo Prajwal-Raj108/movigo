@@ -79,7 +79,9 @@ module.exports = {
   enableJobs: env.ENABLE_JOBS === "true" && !isTest,
   // Tests use a separate Redis database (index) only when TEST_REDIS_URL is set.
   redisUrl: isTest ? env.TEST_REDIS_URL : env.REDIS_URL,
-  cacheEnabled: env.CACHE_ENABLED === "true",
+  // Off in tests (each test resets the DB, a cache would serve the previous test's data);
+  // tests/cache.test.js switches it on explicitly.
+  cacheEnabled: !isTest && env.CACHE_ENABLED === "true",
   trustProxy: env.TRUST_PROXY,
   rateLimits: { api: env.RATE_LIMIT_API, auth: env.RATE_LIMIT_AUTH, holds: env.RATE_LIMIT_HOLDS },
   logLevel: isTest ? "silent" : env.LOG_LEVEL,
