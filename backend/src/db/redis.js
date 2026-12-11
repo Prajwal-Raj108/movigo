@@ -56,6 +56,17 @@ async function safely(fn, fallback = null, timeoutMs = 150) {
   }
 }
 
+/** For one-off scripts (seed): wait up to `timeoutMs` for the first connection. True if ready. */
+async function waitForRedis(timeoutMs = 2000) {
+  const c = getRedis();
+  if (!c) return false;
+  if (c.isReady) return true;
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(false), timeoutMs);
+    c.once("ready", () => { clearTimeout(timer); resolve(true); });
+  });
+}
+
 async function closeRedis() {
   closed = true;
   if (client) {
@@ -65,4 +76,4 @@ async function closeRedis() {
   }
 }
 
-module.exports = { getRedis, redisReady, safely, closeRedis };
+module.exports = { getRedis, redisReady, safely, waitForRedis, closeRedis };

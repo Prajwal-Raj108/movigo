@@ -132,7 +132,10 @@ async function seed() {
 // Everything cached in Redis now describes rows that no longer exist: drop it all.
 async function clearCache() {
   const { invalidatePattern } = require("./cache");
-  const { closeRedis } = require("./redis");
+  const { closeRedis, waitForRedis } = require("./redis");
+  // A fresh script has no connection yet: without this wait the clear silently does nothing
+  // and servers keep serving the old cached catalog until TTLs expire.
+  await waitForRedis();
   const n = await invalidatePattern("*");
   await closeRedis();
   if (n) console.log(`Cleared ${n} cached keys`);
