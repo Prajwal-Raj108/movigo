@@ -1,4 +1,4 @@
-// Load data for a page: { data, error, loading, reload }. Re-runs when `deps` change.
+// Load data for a page: { data, error, loading, reload, mutate }. Re-runs when `deps` change.
 // Ignores a response that arrives after the page moved on (stale request).
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -13,5 +13,7 @@ export function useApi(load, deps) {
       .catch((error) => { if (id === run.current) setState((s) => ({ data: quiet ? s.data : null, error, loading: false })); });
   }, deps); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { reload(); }, [reload]);
-  return { ...state, reload };
+  // Patch the loaded data in place (e.g. a live update) without refetching.
+  const mutate = useCallback((fn) => setState((s) => (s.data ? { ...s, data: fn(s.data) } : s)), []);
+  return { ...state, reload, mutate };
 }

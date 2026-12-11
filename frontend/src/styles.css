@@ -520,6 +520,13 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; margin: 0; }
 .toast.ok .toast-icon { color: var(--ok); }
 .bottom-nav button { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; color: var(--muted); }
 
+/* Live seat updates badge */
+.live { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .12em; background: rgba(255,255,255,.08); color: var(--muted); }
+.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
+.live.on { background: rgba(74,222,128,.12); color: var(--ok); }
+.live.on::before { background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+
 /* ---------- Responsive (mobile = app feel) ---------- */
 @media (max-width: 860px) {
   .search, .nav { display: none; }

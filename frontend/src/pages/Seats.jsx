@@ -6,12 +6,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import { api, friendly, newKey } from "../lib/api.js";
 import { istDay, istTime, rupees, seatLabel, titleCase } from "../lib/format.js";
 import { useApi } from "../lib/useApi.js";
+import { watchShow } from "../lib/live.js";
 import { useStore } from "../store.jsx";
 import { Icon, Popcorn, SeatIcon } from "../components/Cinema.jsx";
 import { ConfirmDialog, ErrorState, Loading } from "../components/Feedback.jsx";
 
 const MAX_SEATS = 10; // backend rule (MAX_SEATS_PER_BOOKING); the server enforces it too
-const REFRESH_MS = 20000;
+const REFRESH_MS = 60000; // backup only; live updates arrive over Socket.IO
 
 export default function Seats() {
   const showId = Number(useParams().showId);
@@ -24,12 +25,13 @@ export default function Seats() {
   const [busy, setBusy] = useState(false);
   const [existing, setExisting] = useState(null); // { booking } when ACTIVE_HOLD_EXISTS
   const [releasing, setReleasing] = useState(false);
+  const [live, setLive] = useState(false); // connected to live seat updates
   // Idempotency key tied to the user's intent: "hold THESE seats". Same selection → same key
   // (double-click, automatic retry, "try again" after a network error). New selection or a
   // definite answer from the server → new key next time (concepts §11).
   const intent = useRef({ sig: null, key: null });
 
-  const { data, error, loading, reload } = useApi(async () => {
+  const { data, error, loading, reload, mutate } = useApi(async () => {
     const [{ show }, { seats }] = await Promise.all([
       api("GET", `/api/shows/${showId}`, { retries: 1 }),
       api("GET", `/api/shows/${showId}/seats`, { retries: 1 }),
@@ -37,7 +39,22 @@ export default function Seats() {
     return { show, seats };
   }, [showId]);
 
-  // Keep the snapshot fresh: on tab focus and every 20 s (live updates come in stage 4).
+  // Live updates: other people's holds/bookings/releases appear instantly. Each message patches
+  // only the seats that changed; after a reconnect we reload the whole map (we may have missed
+  // messages). The seat map is still a snapshot: the hold request stays the final check.
+  useEffect(() => {
+    const w = watchShow(showId, {
+      onSeats: (changed) => {
+        const next = new Map(changed.map((c) => [c.id, c.status]));
+        mutate((d) => ({ ...d, seats: d.seats.map((seat) => (next.has(seat.id) ? { ...seat, status: next.get(seat.id) } : seat)) }));
+      },
+      onResync: () => reload({ quiet: true }),
+      onStatus: setLive,
+    });
+    return () => w.stop();
+  }, [showId, mutate, reload]);
+
+  // Backup refresh: on tab focus and every 60 s (in case live updates are unavailable).
   useEffect(() => {
     const quiet = () => document.visibilityState === "visible" && reload({ quiet: true });
     const t = setInterval(quiet, REFRESH_MS);
@@ -153,7 +170,7 @@ export default function Seats() {
       <div className="container seat-top">
         <button className="icon-btn" onClick={() => navigate(-1)} aria-label="Back"><Icon name="back" /></button>
         <div className="info">
-          <div className="t">{show.movie.title}</div>
+          <div className="t">{show.movie.title} <span className={`live ${live ? "on" : ""}`} title={live ? "Seat changes appear instantly" : "Live updates offline; refreshing every minute"}>{live ? "LIVE" : "OFFLINE"}</span></div>
           <div className="s">{show.theatre.name} · {show.screen.name} · {istDay(show.startsAt)}, {istTime(show.startsAt)}</div>
         </div>
         <button className="icon-btn" onClick={() => reload({ quiet: true })} aria-label="Refresh seat map" title="Refresh seats"><Icon name="refresh" size={18} /></button>
@@ -218,7 +235,7 @@ export default function Seats() {
           <span><span className="seat reserved"><SeatIcon /></span> Booked</span>
           <span><span className="seat selected" style={{ animation: "none" }}><SeatIcon /></span> Your pick</span>
         </div>
-        <p className="hint">Seats on hold may free up if the other person doesn't pay within 5 minutes.</p>
+        <p className="hint">Seats on hold may free up if the other person doesn't pay within 5 minutes. {live ? "Changes appear live." : ""}</p>
       </div>
 
       <div className={`sheet ${selected.length ? "show" : ""}`}>
