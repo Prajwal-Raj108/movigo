@@ -43,5 +43,51 @@ seat maps). Under stress the cache lets one server handle ~47% more requests.
 
 ---
 
-## Run 2 — Docker: Nginx + 3 API servers + Postgres + Redis
-*To be filled in when Docker Desktop is installed.*
+## Run 2 — Docker: Nginx + 3 API servers + Postgres + Redis, 2026-12-11
+`docker compose up --build -d` with raised limits, all requests to http://localhost:8080 (Nginx).
+Docker Desktop VM: 8 CPUs, 4 GB RAM, on the same laptop as k6. Fresh `marquee` database from the setup container.
+
+**Round robin check:** 30 requests to `/api/movies` → api1 10, api2 11, api3 10.
+
+### Race test — `race.js`, 300 users, holds spread over 3 servers
+| What | Result |
+|---|---|
+| Winners | **5** (same as one server: 1 single + 1 set of 3 + 3 pairs) |
+| Unexpected responses / failed requests | **0** / **0** of 607 |
+| Hold latency | p95 **316 ms** (one server: 122 ms; extra Nginx hop + Docker VM, all 300 at once) |
+| **SQL proof** | **0** double-booked · **0** partial · **0** orphan |
+
+The point of this run: three separate Node processes (separate memory) raced for the same rows and
+still exactly one winner per seat. The lock lives in Postgres, not in any server.
+
+### Browse test — `browse.js` (cache on vs off, 3 servers)
+| Mode | Cache | Requests | Requests/s | Seat map p95 | Errors |
+|---|---|---|---|---|---|
+| 200 users, realistic pauses, 30 s | off | 59,594 | 1,308 | 4.48 ms | 0% |
+| 200 users, realistic pauses, 30 s | **on** | 60,102 | 1,319 | **2.03 ms** | 0% |
+| 100 users, **no pauses** (stress), 20 s | off | 143,790 | 4,104 | 74.2 ms | 0% |
+| 100 users, **no pauses** (stress), 20 s | **on** | 202,890 | **5,793 (+41%)** | **41.2 ms** | 0% |
+
+### Mixed test — `mixed.js`, 300 users (270 browsing, 30 booking), 30 s
+| What | Result |
+|---|---|
+| Requests | 50,982 (1,584/s), **0** failed, **0** unexpected |
+| Seat map p95 / hold p95 | 5.8 ms / 27.5 ms |
+| **SQL proof** | **0 / 0 / 0** |
+
+### Failover — `browse.js` 200 users, 45 s; `docker compose stop api2` at ~12 s, `start api2` 16 s later
+| What | Result |
+|---|---|
+| Requests | 83,310, **0 failed** (0.00%) |
+| What Nginx saw | 21 upstream errors the moment api2 stopped (connections cut), 11 more while it restarted |
+| Why users saw none | `proxy_next_upstream error timeout http_502 http_503` retried each on another server; `max_fails=3 fail_timeout=10s` then skipped api2 |
+| After restart | api2 got traffic again with no config change (served 30k of the ~134k requests in the logs vs 48k/56k for api1/api3) |
+
+### Why 3 servers did NOT beat 1 server here (important, honest)
+Stress: one local server did 12,551 req/s; three in Docker did 5,793. Not a contradiction:
+- All three, plus Postgres, Redis, Nginx and k6, share **one laptop's 8 cores**. Three copies on one
+  machine just split the same CPU; adding copies only adds capacity when they run on **separate machines**.
+- Docker Desktop on a Mac runs everything inside a Linux **VM** (4 GB here), with virtualised networking
+  between k6 → Nginx → API → Postgres. Every request makes an extra hop through Nginx.
+- What this run proves is the **architecture**: correctness across servers (race 0/0/0), shared cache
+  (+41% still), round robin, and surviving a server dying (0 failed requests). Raw speed needs real hardware.

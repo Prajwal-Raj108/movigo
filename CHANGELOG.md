@@ -15,7 +15,9 @@ All notable changes, newest first. One entry per stage / meaningful step.
 - Docker: backend Dockerfile (slim, non-root, healthcheck), Nginx multi-stage image, docker-compose with
   postgres, redis, one-shot setup (migrate + seed if empty), api1–3, nginx :8080.
 - k6: race / browse / mixed scripts + SQL proof. One-server baseline: 300-user race → 0 double bookings;
-  cache +47% throughput. Docker (3 servers) runs pending Docker Desktop.
+  cache +47% throughput. Docker run (Nginx + 3 servers): race 0/0/0, cache +41%, failover with api2 stopped
+  → 0 failed requests.
+- Fix: seed/setup now waits for Redis before clearing the cache (it silently cleared nothing before).
 - 57 tests (6 new for cache, NOTIFY, live updates), verified against broken code.
 - Docs: decisions D-059..D-067, concepts §44 (LISTEN/NOTIFY) + §20/§39–43 updated, edge cases 27–31,
   interview notes, architecture, loadtest/README + RESULTS.
