@@ -1,10 +1,10 @@
 // One shared connection pool for the whole process.
 // Opening a Postgres connection is slow (~ms + memory on the DB side), so we keep a
-// small set open and lend them out per query. Default max = 10 connections.
+// small set open and lend them out per query. Default max = 10 connections (DB_POOL_MAX).
 const { Pool } = require("pg");
 const config = require("../config");
 
-const pool = new Pool({ connectionString: config.databaseUrl, max: 10 });
+const pool = new Pool({ connectionString: config.databaseUrl, max: config.dbPoolMax });
 
 // Runs `fn` inside a transaction on ONE dedicated connection.
 // BEGIN ... COMMIT if fn succeeds, ROLLBACK if it throws. All statements in a

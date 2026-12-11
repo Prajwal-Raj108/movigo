@@ -1,0 +1,109 @@
+# The whole system with one command (concepts §42):
+#
+#   docker compose up --build -d     → http://localhost:8080
+#
+#   postgres ─┐
+#   redis ────┼── setup (migrate + seed if empty, then exits)
+#             └── api1 (runs the jobs) · api2 · api3  ◀── nginx :8080 ◀── browser / ngrok / k6
+#
+# Only Nginx is reachable from your Mac. Postgres, Redis and the APIs live on Compose's private
+# network and find each other by service name (postgres:5432, redis:6379, api1:3000...).
+#
+# Secrets (JWT_SECRET, Razorpay keys) come from backend/.env at runtime; nothing secret is
+# baked into an image. Load-test knobs can be set from the shell, e.g.
+#   RATE_LIMIT_API=1000000 CACHE_ENABLED=false docker compose up -d
+name: marquee
+
+x-api: &api
+  build: ./backend
+  image: marquee-api
+  env_file:
+    - path: ./backend/.env
+      required: false
+  environment: &api-env
+    NODE_ENV: production
+    PORT: "3000"
+    DATABASE_URL: postgres://marquee:${POSTGRES_PASSWORD:-marquee}@postgres:5432/marquee
+    DB_POOL_MAX: ${DB_POOL_MAX:-10}
+    REDIS_URL: redis://redis:6379
+    CORS_ORIGIN: http://localhost:8080
+    TRUST_PROXY: "1"            # one proxy (Nginx) in front
+    ENABLE_JOBS: "false"        # only api1 runs the background jobs
+    CACHE_ENABLED: ${CACHE_ENABLED:-true}
+    RATE_LIMIT_API: ${RATE_LIMIT_API:-300}
+    RATE_LIMIT_AUTH: ${RATE_LIMIT_AUTH:-20}
+    RATE_LIMIT_HOLDS: ${RATE_LIMIT_HOLDS:-10}
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    setup: { condition: service_completed_successfully }
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: marquee
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-marquee} # local-only database, never exposed
+      POSTGRES_DB: marquee
+    volumes:
+      - pgdata:/var/lib/postgresql/data # data survives `docker compose down` (not `down -v`)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marquee -d marquee"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    # Pure cache: cap memory, evict least-recently-used keys when full, no disk persistence
+    # (everything in it can be rebuilt from Postgres).
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # One-shot: migrations + seed-if-empty, BEFORE any API starts (never 3 servers migrating at once).
+  setup:
+    <<: *api
+    command: ["node", "src/db/setup.js"]
+    environment:
+      <<: *api-env
+      NODE_ENV: development # the seed script refuses to run in production
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      disable: true
+    restart: "no"
+
+  api1:
+    <<: *api
+    environment:
+      <<: *api-env
+      ENABLE_JOBS: "true"
+  api2:
+    <<: *api
+  api3:
+    <<: *api
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx.Dockerfile
+    image: marquee-nginx
+    ports:
+      - "8080:80"
+    depends_on:
+      api1: { condition: service_healthy }
+      api2: { condition: service_healthy }
+      api3: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  pgdata:

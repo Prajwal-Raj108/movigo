@@ -129,10 +129,24 @@ async function seed() {
   console.log(`Demo login: ${DEMO_USER.email} / ${DEMO_USER.password}`);
 }
 
-seed()
-  .then(() => pool.end())
-  .catch(async (err) => {
-    console.error(err);
-    await pool.end();
-    process.exit(1);
-  });
+// Everything cached in Redis now describes rows that no longer exist: drop it all.
+async function clearCache() {
+  const { invalidatePattern } = require("./cache");
+  const { closeRedis } = require("./redis");
+  const n = await invalidatePattern("*");
+  await closeRedis();
+  if (n) console.log(`Cleared ${n} cached keys`);
+}
+
+if (require.main === module) {
+  seed()
+    .then(clearCache)
+    .then(() => pool.end())
+    .catch(async (err) => {
+      console.error(err);
+      await pool.end();
+      process.exit(1);
+    });
+}
+
+module.exports = { seed, clearCache };

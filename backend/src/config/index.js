@@ -11,6 +11,9 @@ const schema = z.object({
   CORS_ORIGIN: z.string().default("http://localhost:5173"),
   DATABASE_URL: z.string().min(1),
   TEST_DATABASE_URL: z.string().optional(),
+  // Postgres connections per server process (3 servers × 10 + listeners stays well under
+  // Postgres's default limit of 100).
+  DB_POOL_MAX: z.coerce.number().int().positive().default(10),
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be a long random string"),
   JWT_EXPIRES_IN: z.string().default("1h"),
   HOLD_DURATION_MINUTES: z.coerce.number().int().positive().default(5),
@@ -68,6 +71,7 @@ module.exports = {
   corsOrigin: env.CORS_ORIGIN,
   // Tests always use the separate test database so they never touch dev data.
   databaseUrl: isTest ? env.TEST_DATABASE_URL : env.DATABASE_URL,
+  dbPoolMax: env.DB_POOL_MAX,
   jwt: { secret: env.JWT_SECRET, expiresIn: env.JWT_EXPIRES_IN },
   booking: {
     holdMinutes: env.HOLD_DURATION_MINUTES,

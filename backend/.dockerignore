@@ -1,0 +1,9 @@
+# Never send these to the Docker build: secrets, local installs (built for macOS, not Linux),
+# tests and dev-only files.
+.env
+.env.*
+node_modules
+tests
+dev
+coverage
+*.log
