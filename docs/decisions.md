@@ -615,3 +615,12 @@ test users never touch dev data. Rate limits are raised only for these runs and 
 Numbers are relative (everything on one laptop).
 Files: loadtest/*
 
+
+## D-068: No Nginx rate limit for now (app-layer limits only)
+Alternatives: Nginx `limit_req` per IP in front of the app
+Why: the app already limits per IP (Redis, shared by all servers) and per user for holds; at our
+scale there are no floods to absorb; a per-IP limit at Nginx can block many users behind one shared
+IP (college Wi-Fi, office NAT). Note: our own `apiLimiter` and `authLimiter` are per IP too, kept loose for that reason.
+Trade-off: a flood reaches Node before being rejected. Add a loose `limit_req` (or a CDN/WAF) if the app
+is ever deployed publicly.
+Files: backend/src/middleware/rateLimit.js, docker/nginx.conf
