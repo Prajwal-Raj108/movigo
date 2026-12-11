@@ -11,18 +11,21 @@
                  Razorpay (test mode) ────┘
 ```
 
-### Stage 4 (scaling)
+### Stage 4 (scaling) — built
 ```
- Browsers ──HTTP + WebSocket──▶ Nginx (load balancer)
-                                  ├──▶ Express #1 ─┐
-                                  ├──▶ Express #2 ─┼──▶ PostgreSQL (truth)
-                                  └──▶ Express #3 ─┘
-                                         │  ▲
-                                         ▼  │
-                                        Redis  (cache + pub/sub between servers)
+ Browser ──HTTP + WebSocket──▶ Nginx :8080  (serves React, load-balances /api and /socket.io)
+                                 ├──▶ api1 (runs the jobs) ─┐
+                                 ├──▶ api2 ─────────────────┼──▶ PostgreSQL (truth)
+                                 └──▶ api3 ─────────────────┘        │  trigger: NOTIFY seat_changes
+                                        │   ▲      ▲                  │  (after COMMIT)
+                                        │   │      └──── LISTEN ──────┘  every server hears every change
+                                        ▼   │
+                                       Redis  (cache-aside + shared rate-limit counters)
+ Razorpay ──▶ ngrok ──▶ Nginx (webhooks reach any server)
 ```
-Rule: **Redis makes it fast and live; Postgres makes it correct.** Holds, bookings and
-payments always go to Postgres.
+Rule: **Redis makes it fast; Postgres makes it correct, and Postgres also announces changes.**
+Holds, bookings and payments always go to Postgres. A seat change: transaction COMMITs → trigger's
+NOTIFY → every server: delete `cache:seatmap:<show>` + emit to Socket.IO room `show:<show>`.
 
 ## Backend layers
 | Layer | Job | Example |

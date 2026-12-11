@@ -516,3 +516,102 @@ Why: on the dev Mac, the native watcher hung the dev server at start-up (it neve
 Polling every 300 ms always works. `VITE_NATIVE_WATCH=1` switches back.
 Trade-off: a little CPU while the dev server runs. Dev only; production builds are unaffected.
 Files: frontend/vite.config.js
+
+## D-059: Redis is optional and fails fast
+Alternatives: require Redis to start; let commands queue while Redis is down
+Why: Redis is a helper (cache, rate-limit counters), never needed for correctness. Without
+`REDIS_URL` the app behaves exactly as before. With it, the client has **no offline queue** (a
+command while disconnected fails immediately) and every call has a 150 ms time limit, so a slow or
+dead Redis makes requests fall back to Postgres instead of hanging. The client reconnects in the
+background. Verified: with Redis stopped, `/api/movies` still answered in 2 ms and health said
+"degraded".
+Trade-off: during an outage, rate limits are not enforced (D-061) and responses are a bit slower.
+Files: backend/src/db/redis.js
+
+## D-060: Cache-aside on Redis with per-type TTLs; lazy expiry applied to cached seat maps
+Alternatives: no cache; cache with long TTL only; write-through (update the cache on writes)
+Why: catalog reads dominate traffic. Cached: movies, cities, a movie, a show (10 min), showtimes
+(30 s, "seats left" is only a hint), seat maps (60 s TTL **plus** deleted on every seat change).
+The seat-map cache stores raw status + `hold_expires_at`, and the lazy-expiry rule is applied on
+every read (same rule as SQL, `effectiveStatusAt()`), so an expiring hold shows as free at the
+exact second without any write. Single flight per server (one DB query per key when many miss
+at once). Delete, don't update; a second delete ~1 s later closes the "reader cached old data just
+before commit" gap. Holds, bookings, payments are never cached. The cache is off in tests by
+default (each test resets the DB). Measured: seat map p95 0.8 ms vs 2.4 ms; +47% requests/s
+under stress (loadtest/RESULTS.md).
+Trade-off: up to 30 s stale "seats left"; JS clock vs DB clock for the expiry second.
+Files: backend/src/db/cache.js, backend/src/services/catalogService.js, backend/src/utils/availability.js
+
+## D-061: Rate-limit counters in Redis, fail open
+Alternatives: in-memory counters per server; fail closed (block when Redis is down)
+Why: with 3 servers and round robin, per-server counters silently allow 3× every limit (e.g. 60
+login attempts instead of 20). A shared Redis store makes every server count the same key,
+atomically. If Redis fails, requests are let through (`passOnStoreError`): a broken limiter must not
+take the site down, and correctness doesn't depend on rate limits. Limits are now configurable
+(`RATE_LIMIT_*`), raised only for load-test runs.
+Trade-off: no rate limiting during a Redis outage.
+Files: backend/src/middleware/rateLimit.js
+
+## D-062: trust proxy = exactly one hop (Nginx)
+Alternatives: trust all proxies; read X-Forwarded-For by hand
+Why: behind Nginx every request comes from Nginx's IP, so per-IP limits would lump all users
+together. Nginx appends the real IP to `X-Forwarded-For`; `TRUST_PROXY=1` makes Express take the
+address added by that one hop, which a client can't fake (a client-sent header is further left).
+0 by default (no proxy in front locally).
+Files: backend/src/app.js, docker/nginx.conf, docker-compose.yml
+
+## D-063: Health check reports Redis but fails only on Postgres
+Alternatives: fail on any dependency; check only that the process is alive
+Why: `/api/health` returns `{status, database, redis}`. Postgres down → 503 (this server can't work;
+Docker/Nginx should avoid it). Redis down → 200 "degraded" (still correct, slower). Failing on Redis
+would take every server out of rotation because of a cache problem.
+Files: backend/src/app.js, backend/Dockerfile (HEALTHCHECK)
+
+## D-064: Seat changes announced by a Postgres trigger + LISTEN/NOTIFY; WebSocket-only Socket.IO
+Alternatives: call "invalidate + broadcast" in each service after commit; Socket.IO Redis adapter
++ sticky sessions
+Why: seats change in 6 code paths. One trigger on `show_seats` sends `pg_notify` for every visible
+change; NOTIFY is delivered only after COMMIT (never for a rolled-back hold), so "DB first, cache
+second" is guaranteed and nothing can be forgotten. Every server LISTENs, so every server hears
+every change: it clears the cached map and emits to its own Socket.IO room `show:<id>`. That makes
+the Redis adapter unnecessary. Clients use WebSocket only (no long-polling), so a connection is one
+long-lived socket on one server and **no sticky sessions** are needed (ip_hash would also have sent
+all load-test traffic from one IP to one server). On listener reconnect, all cached seat maps are
+cleared (missed notifications). Frontend: patches changed seats, reloads the full map after a
+reconnect, LIVE badge, 60 s backup refresh.
+Trade-off: no live updates on networks that block WebSockets (map still refreshes); every server
+holds one extra Postgres connection.
+Files: backend/src/db/migrations/1765200000005_seat_change_notify.js, backend/src/realtime/*,
+frontend/src/lib/live.js, frontend/src/pages/Seats.jsx
+
+## D-065: Nginx as reverse proxy + L7 load balancer, same origin
+Alternatives: HAProxy; a cloud load balancer; exposing the APIs directly
+Why: round robin over api1–3 with keepalive; passive health checks (max_fails=3, fail_timeout=10s);
+`proxy_next_upstream` retries a dead server only for idempotent requests (never a POST that may have
+run; the client retries those with its Idempotency-Key); WebSocket upgrade headers and a 1 h read
+timeout for /socket.io; serves the React build (hashed assets cached for a year, index.html
+no-cache, SPA fallback). One origin (localhost:8080) → no CORS. ngrok points here for webhooks.
+Trade-off: a single Nginx is a single point of failure (fine for this project).
+Files: docker/nginx.conf, docker/nginx.Dockerfile
+
+## D-066: Docker Compose: one-shot setup, 3 API copies, only Nginx exposed
+Alternatives: run migrations on API start-up; expose Postgres/Redis ports; Alpine base image
+Why: `setup` runs migrations and seeds **only if empty**, before any API starts (3 copies never
+migrate at once; restarting never wipes data). api1 runs the jobs (`ENABLE_JOBS=true`), api2/3 don't.
+Health checks gate the start order. Only Nginx has a host port (8080). Postgres data in a named volume;
+Redis is a pure cache (128 MB, allkeys-lru, no persistence). Secrets come from backend/.env at runtime,
+never baked into images (.dockerignore). Backend image: node:22-bookworm-slim, `npm ci --omit=dev`,
+non-root user, HEALTHCHECK via Node's fetch. Frontend: multi-stage build → nginx:alpine + static files.
+Trade-off: Debian slim image is a bit bigger than Alpine (bcrypt needs glibc prebuilds).
+Files: docker-compose.yml, backend/Dockerfile, backend/.dockerignore, .dockerignore, backend/src/db/setup.js
+
+## D-067: Load tests with k6 + SQL proof, on a separate database
+Alternatives: only jest concurrency tests; Apache Bench / autocannon
+Why: k6 scripts in JavaScript with scenarios and thresholds: race (single seat, same set, overlapping
+pairs in random order), browse (cache on/off, with or without pauses), mixed (90% browse / 10% book).
+Correctness is proven by SQL afterwards (double-booked seats, partial bookings, orphan seats = 0),
+not only by HTTP codes. Local runs use a separate `ticketing_load` database and Redis database 2 so
+test users never touch dev data. Rate limits are raised only for these runs and the README says so.
+Numbers are relative (everything on one laptop).
+Files: loadtest/*
+

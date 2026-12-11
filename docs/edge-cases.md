@@ -89,7 +89,10 @@ Full explanations: [concepts.md](concepts.md).
 - **Fix (stage 3):** the map refreshes every 20 s and on tab focus; a picked seat that turns out to be
   taken is dropped with a message; on Buy, 409 SEATS_TAKEN highlights the lost seat (`details.seatId`)
   and reloads. The atomic hold stays the final authority.
-- **Fix (stage 4):** Socket.IO live updates.
+- **Fix (stage 4):** live seat map: a trigger NOTIFY on every seat change → every server clears the
+  cached map and pushes `{seats:[{id,status}]}` to the show's Socket.IO room (D-064).
+- **Test:** `backend/tests/cache.test.js` ("live: a browser watching the show receives the change"),
+  and in the browser: another user's hold turned A1–A3 "on hold" in an open page instantly.
 - **File:** frontend/src/pages/Seats.jsx
 - **Test:** manual browser test (2026-12-09): picked G6+G7, another user held G6 via the API, pressed Buy
   → G6 flashed red, G7 kept, message shown.
@@ -98,7 +101,30 @@ Full explanations: [concepts.md](concepts.md).
 - **Fix:** max 10 seats per booking (holdService), one pending hold per user per show (partial UNIQUE index), rate limiting: 10 holds/min per user, 20 login attempts/15 min per IP, 300 requests/15 min per IP (backend/src/middleware/rateLimit.js).
 
 ### 15. Traffic spike
-- **Fix:** Redis cache for seat maps, horizontal scaling (stage 4).
+- **Fix:** Redis cache (D-060) + 3 servers behind Nginx (D-065, D-066); rate-limit counters shared in Redis (D-061).
+- **Test:** `loadtest/` (k6): 300-user race with 0 double bookings proven by SQL; cache +47% throughput (loadtest/RESULTS.md).
+
+### 27. Stale cache after a seat change
+- **Scenario:** seat map cached; someone holds a seat; viewers would see it as free for up to the TTL.
+- **Fix:** trigger NOTIFY (delivered after COMMIT) → delete the key, again ~1 s later; 60 s TTL safety net (D-060, D-064).
+- **Test:** `cache.test.js`: without the listener the map is stale (shows why); with it, the key is gone and the map is fresh.
+  *Proof the test works:* removing the invalidate call makes the test fail.
+
+### 28. Hold expires while the seat map is cached
+- **Fix:** the cache stores `holdExpiresAt`; the lazy-expiry rule runs on every read (D-060).
+- **Test:** `cache.test.js` "lazy expiry is applied to CACHED seat maps".
+  *Proof the test works:* serving the raw cached status makes it fail.
+
+### 29. Rolled-back hold announced to viewers
+- **Fix:** NOTIFY is transactional: a rolled-back transaction's notifications are never delivered.
+- **Test:** `cache.test.js` "a rolled-back hold (all or none) announces nothing".
+
+### 30. Redis down
+- **Fix:** fail fast, fall back to Postgres; health "degraded" (200); rate limits fail open (D-059, D-061, D-063).
+- **Test:** manual: Redis stopped → API answered in ms, health `degraded`, reconnected by itself when Redis returned.
+
+### 31. Rate limits multiplied / one shared limit behind a load balancer
+- **Fix:** counters in Redis (shared); `trust proxy` = 1 hop for the real client IP (D-061, D-062).
 
 ---
 

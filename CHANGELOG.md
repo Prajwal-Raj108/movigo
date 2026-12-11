@@ -4,6 +4,22 @@ All notable changes, newest first. One entry per stage / meaningful step.
 
 ## [Unreleased]
 
+### Stage 4 — Scaling (2026-12-11)
+- Redis (optional, fail-fast): cache-aside for movies, cities, shows, showtimes (30 s) and seat maps
+  (60 s + cleared on every seat change); lazy expiry applied to cached maps; single flight; double delete.
+- Migration 5: trigger on show_seats → Postgres NOTIFY after COMMIT; every server LISTENs, clears the
+  cached map and pushes changes to Socket.IO rooms (no Redis adapter, WebSocket-only, no sticky sessions).
+- Frontend: live seat map with a LIVE badge, resync after reconnect.
+- Multi-server safety: rate-limit counters in Redis (fail open), `trust proxy`, health check with Redis
+  ("degraded"), configurable limits and DB pool size, jobs only on api1.
+- Docker: backend Dockerfile (slim, non-root, healthcheck), Nginx multi-stage image, docker-compose with
+  postgres, redis, one-shot setup (migrate + seed if empty), api1–3, nginx :8080.
+- k6: race / browse / mixed scripts + SQL proof. One-server baseline: 300-user race → 0 double bookings;
+  cache +47% throughput. Docker (3 servers) runs pending Docker Desktop.
+- 57 tests (6 new for cache, NOTIFY, live updates), verified against broken code.
+- Docs: decisions D-059..D-067, concepts §44 (LISTEN/NOTIFY) + §20/§39–43 updated, edge cases 27–31,
+  interview notes, architecture, loadtest/README + RESULTS.
+
 ### Stage 3 — Frontend (2026-12-09)
 - React + Vite app in `frontend/`, built from the approved prototype design (red/black, popcorn).
 - Every user-facing backend feature has a screen: sign in / register / session, movies, search,

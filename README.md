@@ -7,10 +7,10 @@ and get a confirmed booking.
 The focus is **how it is built**, not feature count: correct behaviour when many people
 book the same seat at once, safe payments, and security against common attacks.
 
-> Status: **Stage 3 (frontend) complete** — React app ("marquee.") on top of the booking API with
-> atomic holds and Razorpay test-mode payments (browser + webhook confirmation, refunds,
-> reconciliation), 51 passing backend tests. Next: Stage 4 (scaling).
-> Run it: see [`frontend/README.md`](frontend/README.md).
+> Status: **Stage 4 (scaling) built** — React app ("marquee.") + booking API with atomic holds,
+> Razorpay test-mode payments, Redis cache, live seat map, Docker Compose with Nginx in front of
+> 3 API servers, and k6 load tests. 57 passing backend tests.
+> **300 users racing for the same seats → 0 double bookings (proven in SQL).** Results below.
 
 ---
 
@@ -27,6 +27,9 @@ book the same seat at once, safe payments, and security against common attacks.
 | Fake "payment succeeded" requests | **Signature verification** (HMAC) |
 | User closes tab after paying | **Webhooks** + reconciliation job |
 | Paid after the hold expired and seat was taken | **Automatic refund** |
+| Thousands viewing the same seat map | **Redis cache-aside**, cleared after every committed seat change (Postgres NOTIFY) |
+| Seat map out of date | **Live updates** over WebSocket, pushed by every server |
+| More traffic than one server can take | **3 stateless servers behind Nginx**, shared rate limits in Redis |
 
 Full list with scenarios and tests: [`docs/edge-cases.md`](docs/edge-cases.md).
 
@@ -34,9 +37,38 @@ Full list with scenarios and tests: [`docs/edge-cases.md`](docs/edge-cases.md).
 
 ## Tech stack
 
-Node.js + Express · PostgreSQL (raw SQL via `pg`) · Razorpay test mode · JWT + bcrypt ·
-React + Vite, plain CSS · Redis + Socket.IO + Docker + Nginx + k6 (stage 4).
+Node.js + Express · PostgreSQL (raw SQL via `pg`, LISTEN/NOTIFY) · Razorpay test mode · JWT + bcrypt ·
+React + Vite, plain CSS · Redis · Socket.IO · Docker Compose · Nginx · k6.
 Reasons for each choice: [`docs/decisions.md`](docs/decisions.md).
+
+---
+
+## Architecture (Stage 4)
+
+```
+ Browser ──HTTP + WebSocket──▶ Nginx :8080  (React build + load balancer)
+                                 ├──▶ api1 (runs the jobs) ─┐
+                                 ├──▶ api2 ─────────────────┼──▶ PostgreSQL (source of truth)
+                                 └──▶ api3 ─────────────────┘        │ trigger → NOTIFY after COMMIT
+                                        │   ▲      ▲                  │
+                                        │   │      └──── LISTEN ──────┘ (every server hears every seat change)
+                                        ▼   │
+                                       Redis (cache + shared rate-limit counters)
+ Razorpay ──webhook──▶ ngrok ──▶ Nginx
+```
+*Redis makes it fast; Postgres makes it correct.* Details: [docs/architecture.md](docs/architecture.md).
+
+## Load test results (k6) — full tables in [loadtest/RESULTS.md](loadtest/RESULTS.md)
+
+| Test | Result |
+|---|---|
+| **Race:** 300 users, one hold each, same seat / same 3-seat set / overlapping pairs, all at once | 5 winners exactly as expected, 0 errors, 0 deadlocks; **SQL: 0 double-booked seats, 0 partial bookings** |
+| **Browse** (one server, realistic pauses) | seat map p95 **0.8 ms** with cache vs 2.4 ms without |
+| **Stress** (one server, no pauses) | **12,551 vs 8,543 requests/s** with vs without cache (+47%), 0 errors |
+| **Mixed** 270 browsing + 30 booking on one show | 52k requests, 0 failed; hold p95 11 ms; SQL proof 0/0/0 |
+| Nginx + 3 servers, failover | *pending Docker Desktop* |
+
+All on one MacBook Air M2, so the numbers are relative, not production capacity.
 
 ---
 
@@ -52,20 +84,36 @@ backend/
     services/     business logic (holds, bookings, payments)
     middleware/   auth, validation, idempotency, rate limit, errors
     jobs/         expire holds, reconcile payments
+    realtime/     Socket.IO + Postgres LISTEN for seat changes
     utils/        state machine, shared lazy-expiry rule
-  tests/          incl. concurrency tests
+  tests/          incl. concurrency + cache tests
+  Dockerfile
+frontend/         React (Vite) app — see frontend/README.md
+docker/           Nginx config + image
+docker-compose.yml
+loadtest/         k6 scripts, SQL proof, results
 docs/             design docs and study notes
 ```
 
 ---
 
-## Setup (macOS)
-
-Prerequisites: Node 20+, PostgreSQL 16, git.
+## Run everything with Docker (Nginx + 3 APIs + Postgres + Redis)
 
 ```bash
-brew install postgresql@16
+cp .env.example backend/.env    # set JWT_SECRET (and Razorpay test keys for payments)
+docker compose up --build -d    # → http://localhost:8080
+docker compose ps               # all services healthy?
+docker compose down             # stop (data kept; `down -v` wipes it)
+```
+
+## Setup without Docker (macOS)
+
+Prerequisites: Node 20+, PostgreSQL 16, git. Redis is optional (cache + shared rate limits).
+
+```bash
+brew install postgresql@16 redis
 brew services start postgresql@16
+brew services start redis
 createdb ticketing_dev
 createdb ticketing_test
 cp .env.example backend/.env   # then edit DATABASE_URL user and JWT_SECRET
