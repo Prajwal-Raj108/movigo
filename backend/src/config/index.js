@@ -20,6 +20,8 @@ const schema = z.object({
   MAX_SEATS_PER_BOOKING: z.coerce.number().int().positive().default(10),
   CANCELLATION_CUTOFF_MINUTES: z.coerce.number().int().nonnegative().default(60),
   ENABLE_JOBS: z.enum(["true", "false"]).default("true"),
+  // Demo data: keep sample shows for the next 7 days (jobs/scheduleShows.js). false = real show data.
+  AUTO_SCHEDULE_SHOWS: z.enum(["true", "false"]).default("true"),
   // ---- Stage 4: scaling ----
   // Redis is optional: without REDIS_URL the app works exactly as before (no cache, rate-limit
   // counters in memory). With it: shared cache + shared rate-limit counters across servers.
@@ -81,6 +83,7 @@ module.exports = {
   razorpay,
   currency: "INR",
   enableJobs: env.ENABLE_JOBS === "true" && !isTest,
+  autoScheduleShows: env.AUTO_SCHEDULE_SHOWS === "true",
   // Tests use a separate Redis database (index) only when TEST_REDIS_URL is set.
   redisUrl: isTest ? env.TEST_REDIS_URL : env.REDIS_URL,
   // Off in tests (each test resets the DB, a cache would serve the previous test's data);

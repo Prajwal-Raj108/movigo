@@ -4,6 +4,11 @@ All notable changes, newest first. One entry per stage / meaningful step.
 
 ## [Unreleased]
 
+### Show scheduler (2026-12-13)
+- New job `scheduleShows`: keeps sample shows for the next 7 days (start-up + hourly, api1 only), insert-only
+  and idempotent via `UNIQUE(screen_id, starts_at)` + `ON CONFLICT DO NOTHING`. Seed reuses it (7 days).
+  `AUTO_SCHEDULE_SHOWS` setting. 60 tests (3 new). Dev and Docker databases topped up. (D-069)
+
 ### Stage 4 — Scaling (2026-12-11)
 - Redis (optional, fail-fast): cache-aside for movies, cities, shows, showtimes (30 s) and seat maps
   (60 s + cleared on every seat change); lazy expiry applied to cached maps; single flight; double delete.

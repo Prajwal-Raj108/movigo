@@ -126,6 +126,13 @@ Full explanations: [concepts.md](concepts.md).
 ### 31. Rate limits multiplied / one shared limit behind a load balancer
 - **Fix:** counters in Redis (shared); `trust proxy` = 1 hop for the real client IP (D-061, D-062).
 
+### 32. Sample shows run out (the app shows "no shows" a few days after seeding)
+- **Fix:** `scheduleShows` job (api1 only, at start-up + hourly) inserts missing shows for the next 7 days;
+  insert-only, `UNIQUE(screen_id, starts_at)` + `ON CONFLICT DO NOTHING` → idempotent even when two runs race;
+  past slots skipped; never touches existing shows or bookings. Off with `AUTO_SCHEDULE_SHOWS=false` (D-069).
+- **File:** `backend/src/jobs/scheduleShows.js` · **Test:** `tests/scheduleShows.test.js` (7 days, future only,
+  prices, second run = 0, two parallel runs = no duplicates, existing bookings untouched).
+
 ---
 
 ## Stage 3 — frontend handling

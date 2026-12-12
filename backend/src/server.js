@@ -29,7 +29,12 @@ if (config.enableJobs) {
     const { startReconcilePaymentsJob } = require("./jobs/reconcilePayments");
     jobs.push(startReconcilePaymentsJob());
   }
-  logger.info(`Background jobs started: ${jobs.length} (expireHolds every 30 s, reconcilePayments every 2 min)`);
+  // Demo data: keep sample shows for the next 7 days (runs now, then hourly).
+  if (config.autoScheduleShows) {
+    const { startScheduleShowsJob } = require("./jobs/scheduleShows");
+    jobs.push(startScheduleShowsJob());
+  }
+  logger.info(`Background jobs started: ${jobs.length} (expireHolds 30 s, reconcilePayments 2 min, scheduleShows hourly)`);
 }
 
 // Graceful shutdown: stop accepting requests, let in-flight ones finish, close DB pool.

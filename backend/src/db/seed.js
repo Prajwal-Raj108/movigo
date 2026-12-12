@@ -2,12 +2,14 @@
 // Run: npm run seed   (refuses to run in production)
 //
 // Creates: 5 movies, 3 theatres in 2 cities, 2 screens each (120 seats per screen),
-// shows for today + next 2 days at 10:00, 14:30, 19:00 IST, and a demo user.
+// shows for the next 7 days at 10:00, 14:30, 19:00 IST (via the show scheduler job, which
+// keeps topping them up afterwards), and a demo user.
 // show_seats rows are generated with ONE set-based INSERT ... SELECT (shows × seats),
 // which is far faster than inserting thousands of rows one by one from Node.
 const bcrypt = require("bcrypt");
 const config = require("../config");
 const { pool, withTransaction } = require("./pool");
+const { scheduleShows, DAYS_AHEAD } = require("../jobs/scheduleShows");
 
 // Test account for local development / Postman (not a real person, not a real password).
 const DEMO_USER = { name: "Demo User", email: "demo@example.com", password: "demo12345" };
@@ -29,9 +31,6 @@ const THEATRES = [
 const ROWS = "ABCDEFGHIJ".split(""); // 10 rows × 12 seats = 120 seats per screen
 const SEATS_PER_ROW = 12;
 const PREMIUM_ROWS = new Set(["I", "J"]); // back rows are premium
-const PRICE_PAISE = { REGULAR: 20000, PREMIUM: 35000 }; // ₹200, ₹350
-const SHOW_TIMES_IST = ["10:00", "14:30", "19:00"];
-const DAYS = 3;
 
 async function seed() {
   if (config.env === "production") throw new Error("Refusing to seed a production database");
@@ -48,14 +47,12 @@ async function seed() {
       hash,
     ]);
 
-    const movieIds = [];
     for (const [title, duration, language, genre, rating] of MOVIES) {
-      const { rows } = await c.query(
+      await c.query(
         `INSERT INTO movies (title, duration_min, language, genre, rating)
-         VALUES ($1, $2, $3, $4, $5) RETURNING id`,
+         VALUES ($1, $2, $3, $4, $5)`,
         [title, duration, language, genre, rating]
       );
-      movieIds.push(rows[0].id);
     }
 
     const screenIds = [];
@@ -92,33 +89,9 @@ async function seed() {
       );
     }
 
-    // Shows: each screen runs 3 shows a day; movies rotate across screens and slots.
-    // Times are built in IST, then stored as UTC timestamptz (D-012).
-    let i = 0;
-    for (let day = 0; day < DAYS; day++) {
-      for (const time of SHOW_TIMES_IST) {
-        for (const screenId of screenIds) {
-          const movieId = movieIds[i++ % movieIds.length];
-          await c.query(
-            `INSERT INTO shows (movie_id, screen_id, starts_at)
-             VALUES ($1, $2, ((NOW() AT TIME ZONE 'Asia/Kolkata')::date + $3::int + $4::time)
-                             AT TIME ZONE 'Asia/Kolkata')`,
-            [movieId, screenId, day, time]
-          );
-        }
-      }
-    }
-
-    // One show_seats row per (show, seat of that show's screen) — set-based.
-    await c.query(
-      `INSERT INTO show_seats (show_id, seat_id, price_paise)
-       SELECT sh.id, se.id,
-              CASE se.category WHEN 'PREMIUM' THEN $1::int ELSE $2::int END
-       FROM shows sh
-       JOIN seats se ON se.screen_id = sh.screen_id
-       ORDER BY sh.id, se.id`,
-      [PRICE_PAISE.PREMIUM, PRICE_PAISE.REGULAR]
-    );
+    // Shows + their show_seats: the same code the hourly scheduler job uses (one source of truth
+    // for times, prices and movie rotation), run inside this transaction.
+    await scheduleShows({ days: DAYS_AHEAD, client: c });
   });
 
   const counts = await pool.query(`SELECT

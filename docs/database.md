@@ -67,7 +67,8 @@ id, screen_id FK, row_label ("A"), seat_number (CHECK > 0), category (CHECK REGU
 
 ### shows
 id, movie_id FK, screen_id FK, starts_at timestamptz.
-- **UNIQUE(screen_id, starts_at)** — a screen can't run two shows at the same moment.
+- **UNIQUE(screen_id, starts_at)** — a screen can't run two shows at the same moment. Also what makes the
+  `scheduleShows` job safe to repeat: `INSERT ... ON CONFLICT (screen_id, starts_at) DO NOTHING` (D-069).
 - **INDEX(movie_id, starts_at)** — "shows of this movie, upcoming, by time".
 
 ### show_seats ⭐ (where holds happen)

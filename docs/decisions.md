@@ -624,3 +624,15 @@ IP (college Wi-Fi, office NAT). Note: our own `apiLimiter` and `authLimiter` are
 Trade-off: a flood reaches Node before being rejected. Add a loose `limit_req` (or a CDN/WAF) if the app
 is ever deployed publicly.
 Files: backend/src/middleware/rateLimit.js, docker/nginx.conf
+
+## D-069: Demo shows kept topped up by an hourly insert-only job
+Alternatives: seed far into the future (data still runs out, huge tables); re-run the seed (wipes bookings);
+a cron outside the app
+Why: the seed created 3 days of shows, so the app (and the hosted demo) would show "no shows" soon after.
+The job inserts only missing slots for the next 7 days: `UNIQUE(screen_id, starts_at)` + `ON CONFLICT DO
+NOTHING` = idempotent and race-safe; past slots skipped; movie per slot computed from date/slot/screen so every
+run agrees. Runs at start-up (fills gaps after downtime) and hourly, on the jobs server only. The seed calls the
+same function (one source of truth for times, prices, rotation; seed now covers 7 days).
+Trade-off: generated data in the shows table; a real deployment with real schedules sets
+`AUTO_SCHEDULE_SHOWS=false`. Old shows are kept (bookings reference them); cleanup not needed at this size.
+Files: backend/src/jobs/scheduleShows.js, src/db/seed.js, src/server.js, src/config/index.js, tests/scheduleShows.test.js

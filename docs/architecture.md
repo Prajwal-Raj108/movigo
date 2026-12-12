@@ -35,7 +35,7 @@ NOTIFY → every server: delete `cache:seatmap:<show>` + emit to Socket.IO room 
 | controllers | read request, call service, send response | `holdController.create` |
 | services | business logic, transactions | `holdService.holdSeats()` |
 | db | connection pool, migrations, seed | `pool.js` |
-| jobs | periodic work | `expireHolds.js`, `reconcilePayments.js` |
+| jobs | periodic work | `expireHolds.js`, `reconcilePayments.js`, `scheduleShows.js` |
 | utils | shared rules | `stateMachine.js`, `availability.js` |
 
 Servers are **stateless**: no sessions, timers or locks in memory. Anything shared lives
@@ -92,6 +92,10 @@ free → take it atomically; taken by someone else → refund via Razorpay, book
 - **reconcilePayments** (every 2 min, `backend/src/jobs/reconcilePayments.js`): (1) orders still
   CREATED for 2+ min (last 24 h) → ask Razorpay for the order's payments → a captured one →
   `confirmBooking()`; (2) payments REFUND_PENDING → retry the refund. Started only if Razorpay keys exist.
+- **scheduleShows** (at start-up, then hourly, `backend/src/jobs/scheduleShows.js`): demo data. Inserts the
+  missing shows (3 a day per screen, movies rotating) + their show_seats for the next 7 days in ONE statement;
+  `ON CONFLICT (screen_id, starts_at) DO NOTHING` makes it idempotent. The seed uses the same function.
+  Off with `AUTO_SCHEDULE_SHOWS=false`. All jobs run only where `ENABLE_JOBS=true` (api1).
 
 ### 5. Release and cancel (`backend/src/services/bookingService.js`)
 One transaction: `SELECT ... FROM bookings WHERE id = $1 AND user_id = $2 FOR UPDATE` (not found

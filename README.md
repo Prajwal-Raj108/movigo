@@ -125,7 +125,7 @@ cd backend
 npm install
 npm run migrate          # create tables in ticketing_dev
 npm run migrate:test     # create tables in ticketing_test
-npm run seed             # sample movies, theatres, shows + demo user
+npm run seed             # sample movies, theatres, shows (7 days, kept topped up hourly) + demo user
 npm run dev              # API on http://localhost:3000 (restarts on file change)
 ```
 
