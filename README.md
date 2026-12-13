@@ -63,15 +63,17 @@ Reasons for each choice: [`docs/decisions.md`](docs/decisions.md).
 | Test | Result |
 |---|---|
 | **Race:** 300 users, one hold each, same seat / same 3-seat set / overlapping pairs, all at once | 5 winners exactly as expected, 0 errors, 0 deadlocks; **SQL: 0 double-booked seats, 0 partial bookings** |
-| **Browse** (one server, 200 users, 0.25–0.75 s pauses) | seat map p95 **0.8 ms** with cache vs 2.4 ms without |
-| **Stress** (one server, no pauses) | **12,551 vs 8,543 requests/s** with vs without cache (+47%), 0 errors |
-| **Mixed** 270 browsing + 30 booking on one show | 52k requests, 0 failed; hold p95 11 ms; SQL proof 0/0/0 |
+| **Browse** (one server, 200 virtual users, 0.25–0.75 s pauses) | seat map p95 **0.8 ms** with cache vs 2.4 ms without |
+| **Heavy fixed load** (one server, 100 virtual users, no pauses) | **12,551 vs 8,543 requests/s** (average) with vs without cache: +47% at the same load, 0 errors |
+| **Mixed** 270 browsing + 30 booking on one show (paced, cache on) | 52k requests in total, 0 failed; hold p95 11 ms; SQL proof 0/0/0 |
 | **Race on 3 servers behind Nginx** (Docker) | 5 winners, 0 errors; **SQL 0/0/0**: no double booking across separate servers |
-| **Failover:** stop 1 of 3 servers mid-test | 83k requests, **0 failed**: Nginx retried on the others and skipped the dead one |
-| Cache on 3 servers (stress) | 5,793 vs 4,104 requests/s (+41%) |
+| **Failover:** stop 1 of 3 servers mid-test | 83k requests in total (not per second), **0 failed**: Nginx retried on the others and skipped the dead one |
+| Cache on 3 servers (100 virtual users, no pauses) | 5,793 vs 4,104 requests/s (average): +41% at the same load |
 
-All on one MacBook Air M2, so the numbers are relative, not production capacity. (3 servers on one
-laptop are not faster than 1: they share the same CPU. See RESULTS.md "Why 3 servers did NOT beat 1".)
+All on one MacBook Air M2, so the numbers are relative, not production capacity. Every run used a
+**fixed** load: none was a stress or capacity test, so **no number above is a maximum**, and no real-user
+figure is claimed yet (see RESULTS.md "Read this first"). (3 servers on one laptop are not faster than 1:
+they share the same CPU. See RESULTS.md "Why 3 servers did NOT beat 1".)
 
 ---
 

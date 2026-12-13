@@ -538,7 +538,7 @@ exact second without any write. Single flight per server (one DB query per key w
 at once). Delete, don't update; a second delete ~1 s later closes the "reader cached old data just
 before commit" gap. Holds, bookings, payments are never cached. The cache is off in tests by
 default (each test resets the DB). Measured: seat map p95 0.8 ms vs 2.4 ms; +47% requests/s
-under stress (loadtest/RESULTS.md).
+at the same heavy fixed load (100 virtual users, no pauses; a relative result, not a maximum; loadtest/RESULTS.md).
 Trade-off: up to 30 s stale "seats left"; JS clock vs DB clock for the expiry second.
 Files: backend/src/db/cache.js, backend/src/services/catalogService.js, backend/src/utils/availability.js
 

@@ -4,6 +4,12 @@ All notable changes, newest first. One entry per stage / meaningful step.
 
 ## [Unreleased]
 
+### Load-test docs corrected (2026-12-13)
+- Stage 4 k6 runs relabelled: they were fixed loads, not stress/capacity tests. "Stress" → "heavy fixed load";
+  requests/s marked as whole-run averages (ramps included); p99 added; failover per-server counts removed
+  (log window held other traffic); all "≈ 60,000 real users" / capacity claims removed. Raw numbers re-checked
+  against the k6 output: unchanged. Files: loadtest/, README, interview notes, concepts, doubts, decisions.
+
 ### Show scheduler (2026-12-13)
 - New job `scheduleShows`: keeps sample shows for the next 7 days (start-up + hourly, api1 only), insert-only
   and idempotent via `UNIQUE(screen_id, starts_at)` + `ON CONFLICT DO NOTHING`. Seed reuses it (7 days).
@@ -20,8 +26,8 @@ All notable changes, newest first. One entry per stage / meaningful step.
 - Docker: backend Dockerfile (slim, non-root, healthcheck), Nginx multi-stage image, docker-compose with
   postgres, redis, one-shot setup (migrate + seed if empty), api1–3, nginx :8080.
 - k6: race / browse / mixed scripts + SQL proof. One-server baseline: 300-user race → 0 double bookings;
-  cache +47% throughput. Docker run (Nginx + 3 servers): race 0/0/0, cache +41%, failover with api2 stopped
-  → 0 failed requests.
+  cache +47% throughput at the same fixed load. Docker run (Nginx + 3 servers): race 0/0/0, cache +41%,
+  failover with api2 stopped → 0 failed requests. (Fixed loads only; no stress/capacity test.)
 - Fix: seed/setup now waits for Redis before clearing the cache (it silently cleared nothing before).
 - 57 tests (6 new for cache, NOTIFY, live updates), verified against broken code.
 - Docs: decisions D-059..D-067, concepts §44 (LISTEN/NOTIFY) + §20/§39–43 updated, edge cases 27–31,
