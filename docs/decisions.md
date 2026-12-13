@@ -650,3 +650,15 @@ DB pool, k6 itself) is recorded so the bottleneck is known. No stress or spike t
 Trade-off: ~3 hours of runs on a laptop that also runs k6, so absolute numbers stay laptop numbers.
 Files: loadtest/stage5-2026-12-14/REPORT.md (plan + results), loadtest/ (scripts)
 
+## D-071: Runtime metrics switch for load testing (off by default)
+Alternatives: only outside tools (top / docker stats); a /metrics endpoint (Prometheus style)
+Why: to name the bottleneck in Stage 5 we need numbers only the process knows: event-loop delay, DB pool
+"waiting" (requests queued for a connection), cache hits/misses, plus its own CPU and memory. With
+METRICS_LOG_MS > 0 each server writes one JSON line per interval to stdout (independent of LOG_LEVEL). Off by
+default, so normal runs are unchanged. Event-loop delay is reported as the EXTRA delay beyond Node's 10 ms sampling
+tick (the raw histogram reads ≈ 10 ms when idle; found in the smoke runs). A /metrics endpoint would be the
+production choice (scraped by Prometheus), but it's more moving parts than a laptop test needs.
+Trade-off: one timer per second per server while on; stdout gets one extra line per second.
+Files: backend/src/utils/runtimeMetrics.js, src/server.js, src/config/index.js, docker-compose.yml,
+tests/runtimeMetrics.test.js, loadtest/tools/stage5.py (reads the lines)
+

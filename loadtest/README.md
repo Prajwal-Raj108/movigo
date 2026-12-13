@@ -9,6 +9,21 @@ What and why: `docs/concepts.md` §43. Results: Stage 5 (current) [stage5-2026-1
 | `browse.js` | **Browse test**: movies → showtimes → seat map. `THINK=0` removes pauses (a heavy fixed load, **not** a stress test: users ramp up to the set number in 10 s and then stay there; the load is never pushed higher). Run with the cache on and off. Also used for **failover** (stop a server mid-run). |
 | `mixed.js` | **Mixed**: 90% browsing + 10% booking/releasing on one show, at the same time. |
 | `lib.js` | Shared helpers (register users, pick a show, hold, release). |
+| `capacity.js` | **Stage 5.** Fixed **rate** (requests/s, or actions/s in mixed): one capacity step, a cache on/off comparison, the soak, or the failover run. Warm-up not counted; results tagged `phase=measure`. |
+| `littles-law.js` | **Stage 5.** 1,000 users, one request then a 5 s pause each: checks requests/s ≈ users ÷ (response time + pause). |
+| `dup-key.js` | **Stage 5.** One user sends the same hold with the same Idempotency-Key 50 times at once: exactly one booking. |
+| `tools/stage5.py` | **Stage 5 runner**: starts the system, runs a test (T01–T16), samples CPU/memory/DB/event loop, judges pass/fail, saves `stage5-*/raw/`. `--smoke` = tiny trial run, saved outside the repo. |
+| `tools/tokens.mjs` | Stage 5 helper: creates the booking test users and writes fresh JWTs (kept outside the repo). |
+
+`race.js`, `browse.js`, `mixed.js` were the Stage 4 scripts; Stage 5 reuses `race.js` and the SQL proof.
+
+## Stage 5 (current): one command per test
+```bash
+python3 loadtest/tools/stage5.py T04            # e.g. browse capacity, cache on, one server
+python3 loadtest/tools/stage5.py T08 --rate N   # tests that need a rate from an earlier test
+```
+The test list, order and rates are in [stage5-2026-12-14/REPORT.md](stage5-2026-12-14/REPORT.md) §6.
+Below: the Stage 4 way of running the old scripts by hand.
 
 ## Against Docker (Nginx + 3 APIs) — http://localhost:8080
 ```bash

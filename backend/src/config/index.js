@@ -35,6 +35,9 @@ const schema = z.object({
   RATE_LIMIT_AUTH: z.coerce.number().int().positive().default(20),
   RATE_LIMIT_HOLDS: z.coerce.number().int().positive().default(10),
   LOG_LEVEL: z.string().default("info"),
+  // Load testing only (D-071): > 0 writes runtime metrics (CPU, event-loop delay, memory, DB pool)
+  // to stdout every N ms. 0 = off (default).
+  METRICS_LOG_MS: z.coerce.number().int().nonnegative().default(0),
   // Payments are optional at startup: without keys the API runs, payment endpoints answer 503.
   RAZORPAY_KEY_ID: z.string().optional().default(""),
   RAZORPAY_KEY_SECRET: z.string().optional().default(""),
@@ -92,4 +95,5 @@ module.exports = {
   trustProxy: env.TRUST_PROXY,
   rateLimits: { api: env.RATE_LIMIT_API, auth: env.RATE_LIMIT_AUTH, holds: env.RATE_LIMIT_HOLDS },
   logLevel: isTest ? "silent" : env.LOG_LEVEL,
+  metricsLogMs: env.METRICS_LOG_MS,
 };

@@ -34,6 +34,7 @@ x-api: &api
     RATE_LIMIT_AUTH: ${RATE_LIMIT_AUTH:-20}
     RATE_LIMIT_HOLDS: ${RATE_LIMIT_HOLDS:-10}
     LOG_LEVEL: ${LOG_LEVEL:-info}
+    METRICS_LOG_MS: ${METRICS_LOG_MS:-0} # load testing only (D-071); 0 = off
   depends_on:
     postgres: { condition: service_healthy }
     redis: { condition: service_healthy }

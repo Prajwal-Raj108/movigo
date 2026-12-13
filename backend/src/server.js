@@ -18,6 +18,14 @@ const server = app.listen(config.port, () => {
 const { io, emitSeatChanges } = attachSocketServer(server);
 const seatListener = startSeatChangeListener(emitSeatChanges);
 
+// Load testing only (D-071): runtime metrics every METRICS_LOG_MS ms. Off by default.
+let runtimeMetrics = null;
+if (config.metricsLogMs > 0) {
+  const { startRuntimeMetrics } = require("./utils/runtimeMetrics");
+  runtimeMetrics = startRuntimeMetrics({ intervalMs: config.metricsLogMs, pool, cacheStats: require("./db/cache").stats });
+  logger.warn(`Runtime metrics ON: one line every ${config.metricsLogMs} ms (load testing only)`);
+}
+
 const jobs = [];
 // Background jobs: only on ONE server (ENABLE_JOBS=true on api1, false on api2/api3).
 // Running them everywhere would still be correct (idempotent + SKIP LOCKED), just wasteful.
@@ -41,6 +49,7 @@ if (config.enableJobs) {
 function shutdown(signal) {
   logger.info(`${signal} received, shutting down`);
   jobs.forEach((job) => job.stop());
+  if (runtimeMetrics) runtimeMetrics.stop();
   io.close(); // closes WebSockets (browsers reconnect to another server) and the HTTP server
   server.close(async () => {
     await seatListener.stop();

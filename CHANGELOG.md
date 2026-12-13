@@ -4,6 +4,11 @@ All notable changes, newest first. One entry per stage / meaningful step.
 
 ## [Unreleased]
 
+### Stage 5 preparation (2026-12-14)
+- Runtime metrics switch `METRICS_LOG_MS` (off by default; CPU, event-loop delay, memory, DB pool, cache hits per
+  server) + 3 tests (63 total). New k6 scripts `capacity.js`, `littles-law.js`, `dup-key.js`; runner
+  `loadtest/tools/stage5.py`; tokens helper. Smoke runs found and fixed 5 measuring problems (report §6a). (D-071)
+
 ### Stage 5 test plan (2026-12-14)
 - Plan for re-running every test in one session (Jest, race, duplicate request, capacity browse/mixed with cache
   on/off, fixed-rate comparisons, Little's Law check, soak, Docker 3-server capacity + failover):
