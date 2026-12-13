@@ -25,10 +25,15 @@ Local server on port 3100, separate database `ticketing_load`, Redis database 2.
 ### Browse test (performance) — `browse.js`
 | Mode | Cache | Requests | Requests/s | Seat map p95 | Errors |
 |---|---|---|---|---|---|
-| 200 users, realistic pauses, 30 s | off | 59,630 | 1,306 | 2.42 ms | 0% |
-| 200 users, realistic pauses, 30 s | **on** | 60,106 | 1,318 | **0.80 ms** | 0% |
+| 200 users, short pauses (0.25–0.75 s), 30 s | off | 59,630 | 1,306 | 2.42 ms | 0% |
+| 200 users, short pauses (0.25–0.75 s), 30 s | **on** | 60,106 | 1,318 | **0.80 ms** | 0% |
 | 100 users, **no pauses** (stress), 20 s | off | 299,158 | 8,543 | 19.4 ms | 0% |
 | 100 users, **no pauses** (stress), 20 s | **on** | 439,522 | **12,551 (+47%)** | **12.6 ms** | 0% |
+
+**Virtual users vs real users:** a real person clicks about once every 5 s (~0.2 requests/s). Our "short
+pause" users made ~6.6 requests/s each (≈ 33 real users each); the no-pause stress users made ~125 requests/s
+each (≈ 600 real users each). So 100 stress users ≈ 60,000 real browsing users *in theory* (one server,
+cache on, reads only). The breaking point was not tested.
 
 With pauses, requests/s is set by the users' pace, so only latency differs (cache: ~3× faster
 seat maps). Under stress the cache lets one server handle ~47% more requests.
@@ -63,8 +68,8 @@ still exactly one winner per seat. The lock lives in Postgres, not in any server
 ### Browse test — `browse.js` (cache on vs off, 3 servers)
 | Mode | Cache | Requests | Requests/s | Seat map p95 | Errors |
 |---|---|---|---|---|---|
-| 200 users, realistic pauses, 30 s | off | 59,594 | 1,308 | 4.48 ms | 0% |
-| 200 users, realistic pauses, 30 s | **on** | 60,102 | 1,319 | **2.03 ms** | 0% |
+| 200 users, short pauses (0.25–0.75 s), 30 s | off | 59,594 | 1,308 | 4.48 ms | 0% |
+| 200 users, short pauses (0.25–0.75 s), 30 s | **on** | 60,102 | 1,319 | **2.03 ms** | 0% |
 | 100 users, **no pauses** (stress), 20 s | off | 143,790 | 4,104 | 74.2 ms | 0% |
 | 100 users, **no pauses** (stress), 20 s | **on** | 202,890 | **5,793 (+41%)** | **41.2 ms** | 0% |
 
