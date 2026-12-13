@@ -3,7 +3,8 @@
 // (k6's requests/s is an average over the whole run, ramp-up and ramp-down included):
 //   k6 run -e VUS=200 loadtest/browse.js
 //   k6 run -e VUS=100 -e THINK=0 loadtest/browse.js   ← no pauses: a heavy FIXED load. Not a stress
-//     test (the user count never rises) and its requests/s is not the server's maximum.
+//     test (users ramp up to VUS and stay there; never pushed higher), so its requests/s is not the
+//     server's maximum.
 // Also used for the FAILOVER test: stop one API mid-run and see how many requests fail.
 import { check, sleep } from "k6";
 import { get } from "./lib.js";

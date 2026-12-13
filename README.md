@@ -62,7 +62,7 @@ Reasons for each choice: [`docs/decisions.md`](docs/decisions.md).
 
 | Test | Result |
 |---|---|
-| **Race:** 300 users, one hold each, same seat / same 3-seat set / overlapping pairs, all at once | 5 winners exactly as expected, 0 errors, 0 deadlocks; **SQL: 0 double-booked seats, 0 partial bookings** |
+| **Race:** 300 users, one hold each, same seat / same 3-seat set / overlapping pairs, all at once | 5 winners (1 single seat + 1 set of 3 + 3 pairs), every other answer a 409, 0 errors, 0 deadlocks; **SQL: 0 double-booked seats, 0 partial bookings** |
 | **Browse** (one server, 200 virtual users, 0.25–0.75 s pauses) | seat map p95 **0.8 ms** with cache vs 2.4 ms without |
 | **Heavy fixed load** (one server, 100 virtual users, no pauses) | **12,551 vs 8,543 requests/s** (average) with vs without cache: +47% at the same load, 0 errors |
 | **Mixed** 270 browsing + 30 booking on one show (paced, cache on) | 52k requests in total, 0 failed; hold p95 11 ms; SQL proof 0/0/0 |

@@ -8,7 +8,7 @@ All notable changes, newest first. One entry per stage / meaningful step.
 - Stage 4 k6 runs relabelled: they were fixed loads, not stress/capacity tests. "Stress" → "heavy fixed load";
   requests/s marked as whole-run averages (ramps included); p99 added; failover per-server counts removed
   (log window held other traffic); all "≈ 60,000 real users" / capacity claims removed. Raw numbers re-checked
-  against the k6 output: unchanged. Files: loadtest/, README, interview notes, concepts, doubts, decisions.
+  against the k6 output: unchanged. Files: loadtest/, README, interview notes, concepts, doubts, decisions, edge cases, CLAUDE.md.
 
 ### Show scheduler (2026-12-13)
 - New job `scheduleShows`: keeps sample shows for the next 7 days (start-up + hourly, api1 only), insert-only

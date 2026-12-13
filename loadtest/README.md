@@ -6,7 +6,7 @@ What and why: `docs/concepts.md` §43. Results: [RESULTS.md](RESULTS.md).
 |---|---|
 | `race.js` | **Race test**: N different users each send ONE hold at the same instant, for the same single seat, the same set of 3, or overlapping pairs in random order. Pass = only 201/409 answers. |
 | `check-double-bookings.sql` | **Proof** after the race: double-booked seats, partial bookings, orphan seats (all must be 0). |
-| `browse.js` | **Browse test**: movies → showtimes → seat map. `THINK=0` removes pauses (a heavy fixed load, **not** a stress test: the number of users never increases). Run with the cache on and off. Also used for **failover** (stop a server mid-run). |
+| `browse.js` | **Browse test**: movies → showtimes → seat map. `THINK=0` removes pauses (a heavy fixed load, **not** a stress test: users ramp up to the set number in 10 s and then stay there; the load is never pushed higher). Run with the cache on and off. Also used for **failover** (stop a server mid-run). |
 | `mixed.js` | **Mixed**: 90% browsing + 10% booking/releasing on one show, at the same time. |
 | `lib.js` | Shared helpers (register users, pick a show, hold, release). |
 

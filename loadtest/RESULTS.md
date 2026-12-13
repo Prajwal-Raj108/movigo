@@ -7,18 +7,19 @@ the **same laptop**, competing for CPU. Rate limits were raised for these runs o
 virtual user, all from one IP, would be blocked after 300 requests).
 
 ## Read this first: what these runs are, and what they are NOT (corrected 2026-12-13)
-Every number below is copied from the raw k6 output and was re-checked. What was wrong before was
-the **labels and conclusions**, not the numbers:
+Every number below was re-checked against the saved raw output of these runs (k6 summaries, the SQL proof
+queries, Nginx and server logs, `docker info`). What was wrong before was the **labels and conclusions**,
+not the numbers:
 
-- **None of these runs is a stress test or a capacity test.** Each run used a **fixed** number of virtual
-  users (VUs). A stress/capacity test raises the load step by step until a target fails (errors, p95 too
-  high), and the safe limit is set below that point. **That was never done.** So no number here is the
-  maximum the app can handle.
+- **None of these runs is a stress test or a capacity test.** Each run went to **one set number** of
+  virtual users (VUs) (the browse runs after a 10 s ramp-up) and stayed there. A stress/capacity test keeps
+  raising the load step by step until a target fails (errors, p95 too high), and the safe limit is set below
+  that point. **That was never done.** So no number here is the maximum the app can handle.
 - The "100 users, no pauses" rows (earlier wrongly called "stress") are a **heavy fixed load**: 100 VUs,
   each sending its next request the moment the last answer arrived. We do **not** know if the server was
   full: CPU, database and event-loop usage were **not measured**, and k6 itself used the same CPU.
-- **Requests/s** is k6's average over the **whole run, including the 10 s ramp-up and 5 s ramp-down**
-  (fewer VUs then). p95/p99 also cover the whole run.
+- **Requests** and **requests/s** are k6's totals/averages over the **whole run**: the few setup requests,
+  the 10 s ramp-up and 5 s ramp-down (fewer VUs then) are included. p95/p99 also cover the whole run.
 - **No "real users" figure is claimed.** Converting VUs to real users (Little's Law) needs a measured
   capacity first; that is for the next testing stage. Earlier "≈ 60,000 real users" claims were removed.
 - **What these runs DO show:** correctness under concurrency (race, mixed → 0 double bookings, proven
@@ -50,7 +51,7 @@ Each run: ramp up 10 s → steady (30 s or 20 s) → ramp down 5 s. Requests/s =
 | 100 VUs, **no pauses** (heavy fixed load, NOT a stress test), 20 s steady | **on** | 439,522 | **12,551** | **12.6 ms** | 13.7 ms | 0% |
 
 How to read it:
-- **With pauses**, requests/s is set by the users' pace (same in both runs), so only latency differs:
+- **With pauses**, requests/s is set by the users' pace (almost the same: 1,306 vs 1,318), so only latency differs:
   seat-map p95 **0.80 ms vs 2.42 ms** (cache ~3× faster).
 - **With no pauses**, each VU waits only for answers, so faster answers = more requests. At the **same**
   100-VU load, the cache got **47% more requests through** (12,551 vs 8,543 per second) with lower p95.
@@ -71,7 +72,8 @@ Fixed, paced load (browsers pause 0.25–0.75 s; bookers pause too). Not pushed 
 `docker compose up --build -d` with raised limits, all requests to http://localhost:8080 (Nginx).
 Docker Desktop VM: 8 CPUs, 4 GB RAM, on the same laptop as k6. Fresh `marquee` database from the setup container.
 
-**Round robin check:** 30 requests to `/api/movies` → api1 10, api2 11, api3 10.
+**Round robin check:** 30 requests to `/api/movies`; counting `/api/movies` lines in each server's log gave
+api1 10, api2 11, api3 10 (31: the logs also held one `/api/movies` request from before the check).
 
 ### Race test — `race.js`, 300 users, holds spread over 3 servers
 | What | Result |
@@ -101,14 +103,16 @@ Same shape as Run 1: ramp up 10 s → steady → ramp down 5 s; requests/s = ave
 | Hold p95 / p99 | 27.5 ms / 196 ms |
 | **SQL proof** | **0 / 0 / 0** |
 
-### Failover — `browse.js` 200 VUs with short pauses, 45 s steady; `docker compose stop api2` at ~12 s, `start api2` 16 s later
+### Failover — `browse.js` 200 VUs with short pauses, 45 s steady; api2 stopped mid-run, then started again
+`docker compose stop api2` was issued ~12 s after k6 was launched (around the end of the 10 s ramp-up), at 23:22:02 IST
+(stopped by 23:22:05); `docker compose start api2` finished at 23:22:21. So api2 was down for about 16–19 s.
 | What | Result |
 |---|---|
 | Requests | **83,310 in total** over the whole run (≈ 60 s with ramps; average 1,377/s). This is a **total, not a rate**. **0 failed** (0.00%) |
-| Seat map p95 / p99 | 2.14 ms / 4.99 ms (max 258 ms: the requests that had to be retried) |
-| What Nginx saw | 21 upstream errors the moment api2 stopped (connections cut), 11 more over the next seconds while it was down (Nginx tries a failed server again after `fail_timeout`) |
+| Seat map p95 / p99 / max | 2.14 ms / 4.99 ms / 258 ms |
+| What Nginx saw | 21 upstream errors the second api2 was stopped (connections cut), then 11 more while it was down: 3 at +3 s, 7 at +13 s, 1 at +16 s (timing consistent with Nginx re-trying a failed server after `fail_timeout` = 10 s) |
 | Why users saw none | `proxy_next_upstream error timeout http_502 http_503` retried each on another server; `max_fails=3 fail_timeout=10s` then skipped api2 |
-| After restart | Not measured separately. (Nginx's config sends traffic to api2 again once it answers; the earlier per-server request counts came from a 2-minute log window that also held other traffic, so they were removed.) |
+| After restart | Not measured separately. (By config, Nginx tries api2 again after `fail_timeout` and uses it once it answers. Earlier per-server request counts were removed: they came from a 2-minute log window that also held other traffic.) |
 
 ### Why 3 servers did NOT beat 1 server here (important, honest)
 Same no-pause 100-VU load, cache on: one local server averaged 12,551 req/s; three in Docker averaged 5,793.
