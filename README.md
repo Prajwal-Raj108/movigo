@@ -58,7 +58,7 @@ Reasons for each choice: [`docs/decisions.md`](docs/decisions.md).
 ```
 *Redis makes it fast; Postgres makes it correct.* Details: [docs/architecture.md](docs/architecture.md).
 
-## Load test results (k6) — full tables in [loadtest/RESULTS.md](loadtest/RESULTS.md)
+## Load test results (k6) — full tables in [loadtest/stage4-2026-12-11/RESULTS.md](loadtest/stage4-2026-12-11/RESULTS.md)
 
 | Test | Result |
 |---|---|
@@ -72,8 +72,8 @@ Reasons for each choice: [`docs/decisions.md`](docs/decisions.md).
 
 All on one MacBook Air M2, so the numbers are relative, not production capacity. Every run used a
 **fixed** load: none was a stress or capacity test, so **no number above is a maximum**, and no real-user
-figure is claimed yet (see RESULTS.md "Read this first"). (3 servers on one laptop are not faster than 1:
-they share the same CPU. See RESULTS.md "Why 3 servers did NOT beat 1".)
+figure is claimed yet (see the Stage 4 RESULTS.md "Read this first"). (3 servers on one laptop are not faster than 1:
+they share the same CPU. See the Stage 4 RESULTS.md "Why 3 servers did NOT beat 1".)
 
 ---
 

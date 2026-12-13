@@ -1,6 +1,10 @@
 # Load test results (Stage 4 runs, 2026-12-11)
 
-How to run: [README.md](README.md). What each test means: `docs/concepts.md` §43.
+> **OLD SESSION, kept as a record.** Every test here is being re-run in Stage 5 (one session, one setup, with
+> resource measurements and real capacity tests); see `loadtest/stage5-2026-12-14/REPORT.md`. Quote Stage 5
+> numbers, not these, once Stage 5 is done.
+
+How to run: [../README.md](../README.md). What each test means: `docs/concepts.md` §43.
 
 **Machine:** MacBook Air, Apple M2 (8 cores), 8 GB RAM. k6, Postgres, Redis and the API all ran on
 the **same laptop**, competing for CPU. Rate limits were raised for these runs only (otherwise every

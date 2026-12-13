@@ -1,6 +1,6 @@
 # Load tests (k6)
 
-What and why: `docs/concepts.md` §43. Results: [RESULTS.md](RESULTS.md).
+What and why: `docs/concepts.md` §43. Results: Stage 5 (current) [stage5-2026-12-14/REPORT.md](stage5-2026-12-14/REPORT.md) · Stage 4 (old record) [stage4-2026-12-11/RESULTS.md](stage4-2026-12-11/RESULTS.md).
 
 | File | What it is |
 |---|---|

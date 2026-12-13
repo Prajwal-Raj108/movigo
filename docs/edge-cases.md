@@ -102,7 +102,7 @@ Full explanations: [concepts.md](concepts.md).
 
 ### 15. Traffic spike
 - **Fix:** Redis cache (D-060) + 3 servers behind Nginx (D-065, D-066); rate-limit counters shared in Redis (D-061).
-- **Test:** `loadtest/` (k6): 300-user race with 0 double bookings proven by SQL; cache +47% throughput at the same fixed load (loadtest/RESULTS.md; no capacity/stress test yet).
+- **Test:** `loadtest/` (k6): 300-user race with 0 double bookings proven by SQL; cache +47% throughput at the same fixed load (loadtest/stage4-2026-12-11/RESULTS.md; no capacity/stress test yet).
 
 ### 27. Stale cache after a seat change
 - **Scenario:** seat map cached; someone holds a seat; viewers would see it as free for up to the TTL.

@@ -538,7 +538,7 @@ exact second without any write. Single flight per server (one DB query per key w
 at once). Delete, don't update; a second delete ~1 s later closes the "reader cached old data just
 before commit" gap. Holds, bookings, payments are never cached. The cache is off in tests by
 default (each test resets the DB). Measured: seat map p95 0.8 ms vs 2.4 ms; +47% requests/s
-at the same heavy fixed load (100 virtual users, no pauses; a relative result, not a maximum; loadtest/RESULTS.md).
+at the same heavy fixed load (100 virtual users, no pauses; a relative result, not a maximum; loadtest/stage4-2026-12-11/RESULTS.md).
 Trade-off: up to 30 s stale "seats left"; JS clock vs DB clock for the expiry second.
 Files: backend/src/db/cache.js, backend/src/services/catalogService.js, backend/src/utils/availability.js
 
@@ -636,3 +636,17 @@ same function (one source of truth for times, prices, rotation; seed now covers 
 Trade-off: generated data in the shows table; a real deployment with real schedules sets
 `AUTO_SCHEDULE_SHOWS=false`. Old shows are kept (bookings reference them); cleanup not needed at this size.
 Files: backend/src/jobs/scheduleShows.js, src/db/seed.js, src/server.js, src/config/index.js, tests/scheduleShows.test.js
+
+## D-070: Stage 5 re-tests everything in one session; capacity measured with a fixed request rate
+Alternatives: keep the Stage 4 numbers and only add new tests; measure capacity with "users without pauses"
+(closed model, as in Stage 4); test each scenario twice (no pauses and real 5 s pauses)
+Why: Stage 4 runs were fixed loads, described wrongly as stress/capacity (corrected 2026-12-13). One session on
+one setup makes every number comparable. Capacity = k6 sends a **set number of requests per second** (open model),
+raised step by step until a target fails (p95 < 200 ms reads, < 500 ms holds, errors < 1%); each step is its own
+run with a warm-up that is not counted. The safe limit is re-run to confirm it. Cache on/off comparisons use one
+fixed request rate for both runs (identical load). Real users are an **estimate** via Little's Law from the measured
+safe limit, with the formula checked by a 1,000-VU run with real 5 s pauses. Resource use (CPU, memory, event loop,
+DB pool, k6 itself) is recorded so the bottleneck is known. No stress or spike tests this time (user's choice).
+Trade-off: ~3 hours of runs on a laptop that also runs k6, so absolute numbers stay laptop numbers.
+Files: loadtest/stage5-2026-12-14/REPORT.md (plan + results), loadtest/ (scripts)
+

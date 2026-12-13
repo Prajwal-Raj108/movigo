@@ -4,6 +4,11 @@ All notable changes, newest first. One entry per stage / meaningful step.
 
 ## [Unreleased]
 
+### Stage 5 test plan (2026-12-14)
+- Plan for re-running every test in one session (Jest, race, duplicate request, capacity browse/mixed with cache
+  on/off, fixed-rate comparisons, Little's Law check, soak, Docker 3-server capacity + failover):
+  loadtest/stage5-2026-12-14/REPORT.md (D-070). Stage 4 results moved to loadtest/stage4-2026-12-11/ (marked old).
+
 ### Load-test docs corrected (2026-12-13)
 - Stage 4 k6 runs relabelled: they were fixed loads, not stress/capacity tests. "Stress" → "heavy fixed load";
   requests/s marked as whole-run averages (ramps included); p99 added; failover per-server counts removed
