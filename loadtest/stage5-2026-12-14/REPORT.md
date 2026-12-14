@@ -26,12 +26,12 @@ plus what is safe to say in an interview)*
 | **Mixed load** | k6 starts a set number of **actions per second**: 90% are one browse request, 10% are one **booking attempt** (hold 1–4 seats on one popular show, released at once if won). A won attempt makes 2 requests (hold + release), so measured requests/s is a little above the action rate; both are reported. In mixed load, every browse request is about the popular show (its movie list, showtimes, details, seat map), like a blockbuster opening. |
 | **Fixed-rate test** | k6 sends **one set number of requests per second** for the whole test. Used to **compare** (cache on vs off). Gives no maximum. |
 | **Capacity test (step-up)** | The requests/s **goes up step by step** until a target fails. Gives the **breaking point** and the **safe limit**. |
-| **Breaking point** | The first step where a target fails. |
-| **Safe limit** | The highest step where every target passed, confirmed by running that step a second time. |
+| **Breaking point** | The lowest rate that failed a target, directly above the safe limit (at most 500 req/s above it for browse, 250 actions/s for mixed). |
+| **Safe limit** | The highest rate where every target passed, **confirmed by running that rate a second time**. No untested gap wider than 500 (browse) / 250 (mixed) is left between the safe limit and the breaking point. |
 | **Requests/s (req/s)** | Counted over the **measured part of a step only** (warm-up excluded). A **total** is always labelled *total*. |
 | **p50 / p95 / p99** | 50% / 95% / 99% of requests finished within this time. |
 | **Error** | A failed request: network error, no answer within **10 s**, 5xx, or any status the test does not expect. **409 "seat taken" and 409 "you already hold seats for this show" are correct answers in booking tests, not errors** (counted separately). |
-| **Dropped iterations** | Requests k6 was asked to send but could not (it ran out of VUs). If this is above 1%, the step measured **k6's limit, not the server's**, and is marked *inconclusive*. |
+| **Dropped iterations** | Requests k6 should have started but could not start on time, because all its VUs were still waiting for earlier answers (answers got slow). 1% or more = the step **fails**. Whether the API, the database or the shared laptop CPU made the answers slow is read from the recorded resources, not assumed. |
 
 Not in this session (decided 2026-12-13): stress tests (pushing past the breaking point to see how it fails)
 and the spike test.
@@ -45,7 +45,7 @@ and the spike test.
 | Read requests (movies, showtimes, show, seat map) | **p95 < 200 ms** |
 | Hold requests | **p95 < 500 ms** |
 | Errors | **< 1%** of requests |
-| k6 able to send the requested load | dropped iterations **< 1%** |
+| The requested rate was really sent (answers came back fast enough for k6 to keep up) | dropped iterations **< 1%** |
 | Correctness | **0** double-booked seats, **0** partial bookings, **0** orphan seats (SQL proof after every run that holds seats) |
 
 A capacity step **passes** only if every target passes.
@@ -55,22 +55,30 @@ A capacity step **passes** only if every target passes.
 ## 4. Setup (to be recorded exactly during the session)
 
 **Machine:** MacBook Air, Apple M2, 8 cores, 8 GB RAM, macOS. k6 v2.4.0, Node v24.15.0, Docker 29.10.1.
-Everything (k6, API, Postgres, Redis, Docker VM) runs on this one laptop. Laptop on charger, not used during runs.
+Everything (k6, API, Postgres, Redis, Docker VM) runs on this one laptop. Laptop not used during runs.
+**Power:** every run starts only on the charger with Low Power Mode off; the power source is recorded every 2 s.
+A capacity step during which the power source changed is thrown away and run again; any other test is run again
+as a whole.
 
 **Data (same seed for both setups):** 5 movies, 3 theatres, 6 screens × 120 seats, 3 shows per screen per day
-for the next 7 days. Exact row counts are recorded before the first run.
+for the next 7 days. **The test database is rebuilt fresh (drop, create, migrate, seed) before every test**, so no
+test is affected by rows (bookings, users, idempotency keys) an earlier test left behind. The seed only creates
+shows that have not started yet, so a test that starts later in the day has a few fewer shows; the exact row
+counts are recorded for every test (`db-reset.txt`, `rows_before` / `rows_after`).
 
 **Setup A: one server (no Nginx, no Docker)**
 - API on port 3100, `NODE_ENV=production`, `ENABLE_JOBS=false`, `LOG_LEVEL=warn`, DB pool 10 (default).
-- Its own database `ticketing_load`, **dropped and rebuilt fresh** (migrate + seed) before the session.
+- Its own database `ticketing_load`, rebuilt fresh before every test (and before each of the two runs of #8 / #9).
 - Homebrew Postgres 16 and Redis (database 2, flushed before each run).
 - The Docker stack is **stopped** (`docker compose stop`, data kept) so its VM does not take CPU.
 
 **Setup B: Docker (Nginx + 3 API servers + Postgres + Redis)**
 - `docker compose up -d --build` (image always matches the code) with raised rate limits, `LOG_LEVEL=warn` and
   `METRICS_LOG_MS=1000`; requests to `http://localhost:8080`.
-- Docker VM: 8 CPUs, 4 GB RAM. Uses the existing `marquee` database (demo data kept; test users are added,
-  as in Stage 4).
+- Docker VM: 8 CPUs, 4 GB RAM. Uses its **own test database `marquee_load`** inside the Docker Postgres
+  (`APP_DB=marquee_load`), rebuilt fresh before every Docker test. The normal database `marquee` is not touched.
+- As in the normal Docker setup, api1 runs the background jobs (hold cleanup, payment reconciliation, show
+  scheduler); in Setup A the jobs are off. With fresh data and holds released at once, they have almost nothing to do.
 - The one-server API is stopped during Setup B runs. (The laptop's own Postgres/Redis stay on but idle.)
 
 **Changed only for testing:** rate limits raised (`RATE_LIMIT_API/AUTH/HOLDS=10000000`); otherwise every VU,
@@ -93,6 +101,8 @@ noted, and stopped only if you want.
 | Postgres connections (active / total) | `pg_stat_activity`, every 1 s (Setup B: every 2 s) | `pg.csv` |
 | Cache hit ratio | The API's own cache counters (Redis's hit counters can't be used: the rate limiter also reads Redis) | `api-metrics.jsonl` |
 | Correctness | `check-double-bookings.sql` after every run that holds seats | `sql-proof.txt` |
+| Power source (charger / battery) and Low Power Mode | `pmset`, every 2 s | `power.csv` |
+| The fresh database each test started from | drop + create + migrate + seed output, row counts | `db-reset.txt` |
 
 Every run has its own folder `raw/<test>/<run>/` with the files above plus `result.json` (the numbers the
 report uses, the measured time window, and the pass/fail verdict with reasons). The runner is
@@ -100,7 +110,8 @@ report uses, the measured time window, and the pass/fail verdict with reasons). 
 
 **Which part ran out first (the bottleneck):** read from the step where targets fail: API CPU near 100% of one
 core (Node runs JavaScript on one core), event-loop delay rising, DB pool *waiting* > 0 / Postgres CPU high, or
-k6 CPU high / dropped iterations (then the result is k6's limit, not the server's).
+the whole machine busy (k6 and the system share the same 8 cores). Dropped iterations are a symptom (slow
+answers), not a cause by themselves.
 
 ---
 
@@ -131,11 +142,22 @@ k6 CPU high / dropped iterations (then the result is k6's limit, not the server'
   4. The Docker image is now rebuilt on start (`--build`) so it always matches the code; `compose up --wait`
      replaced by an explicit health check of api1–3.
   5. Failover: the failed-request count is read exactly from k6 (not computed from a rounded rate).
-- **Checks of the measuring itself:** forcing k6 to run out of VUs marks the step *inconclusive (k6 limit)*, not a
-  server failure; cache-off runs show 0 cache lookups (cache really off); API CPU from `top` matched the API's own
+- **Checks of the measuring itself:** forcing k6 to run out of VUs shows up as dropped iterations (now a fail, see
+  item 6); cache-off runs show 0 cache lookups (cache really off); API CPU from `top` matched the API's own
   reading (6.0% vs 6.2%).
 - Smoke runs added a few test users/bookings to the Docker database (30 race users, 1 duplicate-test user, 20
   booking users). Docker was restored to normal settings afterwards (rate limit 300, metrics off).
+- **6. Decisions added before the runs (2026-12-14, your OK; they came out of a first attempt that was rolled back
+  completely: its results deleted, the rows it wrote removed from the Docker database):**
+  1. A step with **dropped iterations ≥ 1% fails**. (It had been marked "inconclusive: k6's limit". But k6 runs out
+     of VUs when answers get slow, so that is the system's limit, not k6's.)
+  2. **No gaps:** refining continues until the safe limit and the breaking point are ≤ 500 (browse) / 250 (mixed)
+     apart; a failed confirm run reopens the search below it (§6 Part 3). Checked by `tools/ladder_selftest.py`.
+  3. **Fresh database before every test**; Docker uses its own test database `marquee_load` (`APP_DB`,
+     `docker-compose.yml`), so its normal data is never touched.
+  4. **Charger enforced:** runs start only on the charger with Low Power Mode off; power recorded every 2 s; a step
+     or test during which it changed is run again.
+  All four were smoke-run (every test T02–T16, tiny loads, never used as results).
 
 ### Part 1 — Correctness (Jest)
 | # | Test | Pass |
@@ -151,8 +173,11 @@ k6 CPU high / dropped iterations (then the result is k6's limit, not the server'
 ### Part 3 — Capacity tests, Setup A (one server)
 How every capacity test runs:
 - Each **step** is its own short k6 run at a **fixed requests/s**: 15 s warm-up (not counted), then **60 s measured**.
-- Steps go up until a target fails. Then one **refining** step halfway between the last pass and the first fail,
-  and the **safe limit step is run a second time** to confirm it.
+- Steps go up until a target fails. Then **refining steps** halve the gap between the highest pass and the lowest
+  fail until it is at most **500 req/s (browse) / 250 actions/s (mixed)**. The highest pass is then **run a second
+  time** to confirm it; if that confirm run fails, that rate counts as a fail and the gap below it is closed the
+  same way. A step that misses any target (including dropped ≥ 1%) is a fail. This search is checked by
+  `loadtest/tools/ladder_selftest.py` (simulated servers with known limits).
 - Cache-on runs start with an empty cache (warm-up fills it). Between steps: 15 s rest.
 - Request mix, **browse**: each request is one of movies / showtimes / show / seat map (25% each), shows picked at random.
 - Request mix, **mixed**: 90% of requests as browse; 10% are booking requests on **one popular show**
@@ -205,11 +230,11 @@ are expected to be **lower** than one server. They show how the architecture beh
 
 ### Part 8 — Wrap-up
 - Restore normal rate limits; restart the dev servers if you want them.
-- Offer to delete the test users/bookings that tests 12–16 add to the Docker database (only with your yes).
+- Tests 12–16 write only to the test database `marquee_load`; offer to delete it (only with your yes).
 - Fill in this report from `raw/`, generate `REPORT.pdf`, update README / interview notes / doubts to quote
   Stage 5 numbers, commit.
 
-**Estimated time:** preparation ~30 min; runs about **2.5–3 hours** (capacity tests ~15 min each, soak 30 min);
+**Estimated time:** preparation ~30 min; runs about **3.5–4 hours** (capacity tests ~15–25 min each, soak 30 min);
 writing the report afterwards. The laptop should not be used for anything else during the runs.
 
 ---

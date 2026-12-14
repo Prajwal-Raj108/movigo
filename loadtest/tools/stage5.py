@@ -16,7 +16,7 @@ What is recorded per run (folder raw/<test>/<run>/):
   api-metrics.jsonl (the API's own CPU / event-loop delay / DB pool / memory, 1 s), docker-stats.txt (Docker),
   result.json (the numbers used in the report, with pass/fail).
 """
-import argparse, datetime as dt, json, os, re, signal, subprocess, sys, threading, time, urllib.request
+import argparse, datetime as dt, json, os, re, shutil, signal, subprocess, sys, threading, time, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,6 +28,7 @@ REDIS_CLI = "redis-cli"
 LOCAL = "http://localhost:3100"
 DOCKER = "http://localhost:8080"
 LOCAL_DB = "ticketing_load"
+DOCKER_DB = "marquee_load"  # its own database inside the Docker Postgres; the demo database "marquee" is not touched
 ENV_PATH = "/usr/local/bin:/Applications/Docker.app/Contents/Resources/bin:/opt/homebrew/bin:" + os.environ.get("PATH", "")
 
 TARGET_READ_P95 = 200.0  # ms
@@ -52,6 +53,37 @@ def http_ok(url, timeout=2):
             return r.status == 200
     except Exception:
         return False
+
+
+# ---------------------------------------------------------------- power (laptop on charger, Low Power Mode off)
+class PowerChanged(Exception):
+    pass
+
+
+def power_now():
+    b = run(["pmset", "-g", "batt"]).stdout
+    src = "AC" if "AC Power" in b else ("Battery" if "Battery Power" in b else "unknown")
+    lp = re.search(r"lowpowermode\s+(\d)", run(["pmset", "-g"]).stdout)
+    return src, (lp.group(1) if lp else "?")
+
+
+def require_ac(max_wait_s=1800):
+    """Every run starts on the charger with Low Power Mode off; otherwise wait (and say so), then give up."""
+    waited = 0
+    while power_now() != ("AC", "0"):
+        if waited == 0:
+            log(f"  WAITING: power is {power_now()} — needs charger connected and Low Power Mode off")
+        if waited >= max_wait_s:
+            raise SystemExit("STOPPED: not on charger (or Low Power Mode on) for 30 min")
+        time.sleep(5)
+        waited += 5
+    if waited:
+        log(f"  power OK again after {waited} s; waiting 60 s more so the machine settles")
+        time.sleep(60)
+
+
+def power_ok(pw):
+    return pw["sources"] == ["AC"] and pw["lowpowermode"] == ["0"]
 
 
 # ---------------------------------------------------------------- systems under test
@@ -94,6 +126,23 @@ class LocalApi:
     def flush_cache(self):
         run([REDIS_CLI, "-n", "2", "FLUSHDB"])
 
+    def reset_db(self):
+        """Fresh database for every test: drop, create, migrate, seed (same seed as Docker). API must be stopped."""
+        env = {**os.environ, "PATH": ENV_PATH, "NODE_ENV": "development",
+               "DATABASE_URL": f"postgres://{os.environ['USER']}@localhost:5432/{LOCAL_DB}", "REDIS_URL": "redis://localhost:6379/2"}
+        log_lines = []
+        for cmd in (["/opt/homebrew/opt/postgresql@16/bin/dropdb", "--force", "--if-exists", LOCAL_DB],
+                    ["/opt/homebrew/opt/postgresql@16/bin/createdb", LOCAL_DB],
+                    ["node", "src/db/migrate.js", "up"], ["node", "src/db/seed.js"]):
+            r = subprocess.run(cmd, cwd=ROOT / "backend", env=env, capture_output=True, text=True)
+            log_lines.append(f"$ {' '.join(cmd)}\n{r.stdout}{r.stderr}")
+            if r.returncode != 0:
+                raise SystemExit(f"reset of {LOCAL_DB} failed at {cmd}: {r.stderr[-500:]}")
+        run([REDIS_CLI, "-n", "2", "FLUSHDB"])
+        self.outdir.mkdir(parents=True, exist_ok=True)
+        (self.outdir / "db-reset.txt").write_text("\n".join(log_lines))
+        log(f"  {LOCAL_DB} rebuilt fresh: {row_counts(self)}")
+
     def sql(self, query):
         return run([PSQL, LOCAL_DB, "-At", "-c", query]).stdout.strip()
 
@@ -108,8 +157,24 @@ class DockerStack:
         self.cache, self.outdir = cache, outdir
         self.started_at = None
 
-    def start(self):
-        env = {**RAISED_LIMITS, "LOG_LEVEL": "warn", "METRICS_LOG_MS": "1000", "CACHE_ENABLED": "true" if self.cache else "false"}
+    def start(self, reset=True):
+        env = {**RAISED_LIMITS, "LOG_LEVEL": "warn", "METRICS_LOG_MS": "1000", "CACHE_ENABLED": "true" if self.cache else "false",
+               "APP_DB": DOCKER_DB}
+        if reset:  # fresh test database: stop the APIs, drop + create it; the setup service migrates + seeds it on `up`
+            self.outdir.mkdir(parents=True, exist_ok=True)
+            steps = [run(["docker", "compose", "up", "-d", "postgres", "redis"]),
+                     run(["docker", "compose", "stop", "nginx", "api1", "api2", "api3", "setup"])]
+            for _ in range(60):
+                if run(["docker", "compose", "exec", "-T", "postgres", "pg_isready", "-U", "marquee", "-d", "marquee"]).returncode == 0:
+                    break
+                time.sleep(1)
+            for q in (f"DROP DATABASE IF EXISTS {DOCKER_DB} WITH (FORCE)", f"CREATE DATABASE {DOCKER_DB} OWNER marquee"):
+                rr = run(["docker", "compose", "exec", "-T", "postgres", "psql", "-U", "marquee", "-d", "marquee", "-c", q])
+                steps.append(rr)
+                if rr.returncode != 0:
+                    raise SystemExit(f"Docker DB reset failed: {rr.stderr[-300:]}")
+            steps.append(run(["docker", "compose", "exec", "-T", "redis", "redis-cli", "FLUSHALL"]))
+            (self.outdir / "db-reset.txt").write_text("\n".join((x.stdout or "") + (x.stderr or "") for x in steps))
         r = run(["docker", "compose", "up", "-d", "--build"], env=env)  # --build: image always matches the current code
         (self.outdir / "compose-up.txt").write_text(r.stdout + r.stderr)
         if r.returncode != 0:
@@ -125,7 +190,10 @@ class DockerStack:
         if not healthy:
             raise SystemExit("Docker APIs did not become healthy")
         self.started_at = dt.datetime.now(dt.timezone.utc)
-        log(f"Docker stack up (cache {'on' if self.cache else 'off'})")
+        log(f"Docker stack up (cache {'on' if self.cache else 'off'}, database {DOCKER_DB}): {row_counts(self)}")
+        cfg = run(["docker", "compose", "exec", "-T", "api1", "printenv", "DATABASE_URL"]).stdout
+        if not cfg.strip().endswith("/" + DOCKER_DB):
+            raise SystemExit("Docker APIs are not using the test database")
         return self
 
     def stop(self):
@@ -150,10 +218,10 @@ class DockerStack:
         run(["docker", "compose", "exec", "-T", "redis", "redis-cli", "FLUSHALL"])
 
     def sql(self, query):
-        return run(["docker", "compose", "exec", "-T", "postgres", "psql", "-U", "marquee", "-d", "marquee", "-At", "-c", query]).stdout.strip()
+        return run(["docker", "compose", "exec", "-T", "postgres", "psql", "-U", "marquee", "-d", DOCKER_DB, "-At", "-c", query]).stdout.strip()
 
     def sql_file(self, path):
-        return run(["docker", "compose", "exec", "-T", "postgres", "psql", "-U", "marquee", "-d", "marquee"], input=Path(path).read_text()).stdout
+        return run(["docker", "compose", "exec", "-T", "postgres", "psql", "-U", "marquee", "-d", DOCKER_DB], input=Path(path).read_text()).stdout
 
 
 # ---------------------------------------------------------------- resource samplers
@@ -168,6 +236,7 @@ class Samplers:
         self.procs.append((subprocess.Popen(["top", "-l", "0", "-s", "1", "-n", "40", "-o", "cpu", "-stats", "pid,command,cpu,rsize"],
                                             stdout=top, stderr=subprocess.DEVNULL), top))
         self.threads.append(threading.Thread(target=self._pg, daemon=True))
+        self.threads.append(threading.Thread(target=self._power, daemon=True))
         if self.docker:
             self.threads.append(threading.Thread(target=self._docker_stats, daemon=True))
         for t in self.threads:
@@ -185,6 +254,19 @@ class Samplers:
                     f.write(f"{t:.1f},{a},{b}\n")
                     f.flush()
                 self.stop_flag.wait(max(0.0, (2.0 if self.docker else 1.0) - (time.time() - t)))
+
+    def _power(self):
+        """Power source every 2 s (AC / Battery) and Low Power Mode: a laptop's speed can change with them."""
+        with open(self.outdir / "power.csv", "w") as f:
+            f.write("epoch,source,lowpowermode\n")
+            while not self.stop_flag.is_set():
+                t = time.time()
+                b = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
+                src = "AC" if "AC Power" in b else ("Battery" if "Battery Power" in b else "unknown")
+                lp = re.search(r"lowpowermode\s+(\d)", subprocess.run(["pmset", "-g"], capture_output=True, text=True).stdout)
+                f.write(f"{t:.1f},{src},{lp.group(1) if lp else '?'}\n")
+                f.flush()
+                self.stop_flag.wait(max(0.0, 2.0 - (time.time() - t)))
 
     def _docker_stats(self):
         p = subprocess.Popen(["docker", "stats", "--format", "{{json .}}"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
@@ -297,6 +379,16 @@ def parse_top(path, start, end, api_pid=None):
     return out
 
 
+def parse_power(path, start, end):
+    """Which power sources / Low Power Mode values were seen inside [start, end]."""
+    src, lp = set(), set()
+    for line in path.read_text().splitlines()[1:]:
+        t, a, b = line.split(",")
+        if start <= float(t) <= end:
+            src.add(a); lp.add(b)
+    return {"sources": sorted(src), "lowpowermode": sorted(lp), "changed": len(src) > 1 or len(lp) > 1}
+
+
 def parse_pg(path, start, end):
     act, tot = [], []
     p = Path(path)
@@ -374,6 +466,7 @@ def t0_from(k6log):
 def fixed_rate_run(system, docker, outdir, mode, rate, warmup, measure, window=0, tokens=None, max_vus=1000, during=None):
     outdir.mkdir(parents=True, exist_ok=True)
     base = DOCKER if docker else LOCAL
+    require_ac()
     samplers = Samplers(outdir, system, docker)
     samplers.start()
     time.sleep(2)  # let top produce its (invalid) first sample before the load starts
@@ -430,6 +523,7 @@ def fixed_rate_run(system, docker, outdir, mode, rate, warmup, measure, window=0
     api_pid = system.proc.pid if isinstance(system, LocalApi) else None
     res["resources_top"] = parse_top(outdir / "top.txt", start, end, api_pid)
     res["resources_pg"] = parse_pg(outdir / "pg.csv", start, end)
+    res["power"] = parse_power(outdir / "power.csv", start, end)
     if docker:
         res["resources_docker"] = parse_docker_stats(outdir / "docker-stats.txt", start, end)
     lines = system.metrics_lines()
@@ -437,10 +531,16 @@ def fixed_rate_run(system, docker, outdir, mode, rate, warmup, measure, window=0
     res["resources_api"] = parse_api_metrics(lines, start, end)
     res["judgement"] = judge(res)
     (outdir / "result.json").write_text(json.dumps(res, indent=1))
+    if not power_ok(res["power"]):
+        raise PowerChanged(f"power during {outdir.name}: {res['power']}")
     return res
 
 
 def judge(r):
+    """Pass only if EVERY target in REPORT.md §3 holds, including dropped iterations < 1%.
+    Dropped iterations are a fail, not 'k6's limit': k6 skips a request when all its VUs are still waiting
+    for earlier answers, i.e. when responses got slow. Whether the server or the shared CPU caused it is
+    shown next to it by the recorded resources (API CPU, event-loop delay, k6 CPU), not guessed here."""
     reasons = []
     if r["read_ms"] is None or r["read_ms"]["p95"] is None:
         reasons.append("no read data")
@@ -452,12 +552,9 @@ def judge(r):
         reasons.append(f"errors {r['error_rate']} ≥ {TARGET_ERR}")
     if r["mode"] == "mixed" and r["hold_results"]["other"] > 0:
         reasons.append(f"{r['hold_results']['other']} unexpected hold answers")
-    server_ok = not reasons
     if r["dropped_ratio"] >= TARGET_DROPPED:
-        if server_ok:
-            return {"verdict": "inconclusive", "reasons": [f"k6 could not send the load: dropped {r['dropped_ratio']:.2%} (k6 limit, not the server's)"]}
-        reasons.append(f"dropped {r['dropped_ratio']:.2%}")
-    return {"verdict": "pass" if server_ok else "fail", "reasons": reasons}
+        reasons.append(f"dropped {r['dropped_ratio']:.2%} (k6 could not start these requests on time: its VUs were all busy waiting for answers)")
+    return {"verdict": "fail" if reasons else "pass", "reasons": reasons}
 
 
 # ---------------------------------------------------------------- capacity ladder
@@ -467,48 +564,68 @@ def capacity(system, docker, outdir, mode, ladder_start, step_inc, granularity, 
     def step(rate, label):
         tokens = tokens_fn() if mode == "mixed" else None
         log(f"  step {label}: {rate} /s")
-        r = fixed_rate_run(system, docker, outdir / f"{len(tested) + 1:02d}-{label}-{rate}", mode, rate, warmup, measure, tokens=tokens, max_vus=max_vus)
+        d = outdir / f"{len(tested) + 1:02d}-{label}-{rate}"
+        for attempt in range(3):
+            try:
+                r = fixed_rate_run(system, docker, d, mode, rate, warmup, measure, tokens=tokens, max_vus=max_vus)
+                break
+            except PowerChanged as e:
+                log(f"    POWER CHANGED during the step ({e}); step discarded and run again")
+                shutil.rmtree(d, ignore_errors=True)
+                time.sleep(rest)
+        else:
+            raise SystemExit("STOPPED: power kept changing")
         r["label"] = label
         tested.append(r)
         v = r["judgement"]
         log(f"    → {v['verdict']} | {r['requests_per_s']} req/s | read p95 {r['read_ms'] and r['read_ms']['p95']} ms"
             + (f" | hold p95 {r['hold_ms'] and r['hold_ms']['p95']} ms" if mode == "mixed" else "")
-            + f" | err {r['error_rate']} | dropped {r['dropped_ratio']} {'; '.join(v['reasons'])}")
+            + f" | err {r['error_rate']} | dropped {r['dropped_ratio']} | power {'/'.join(r['power']['sources'])}"
+            + (" (POWER CHANGED DURING STEP)" if r["power"]["changed"] else "") + f" {'; '.join(v['reasons'])}")
         time.sleep(rest)
         return v["verdict"]
 
     system.flush_cache()  # each capacity test starts with an empty cache; warm-up fills it
+    passes, fails = set(), set()
     rates = list(ladder_start)
-    last_pass, first_fail, stop_reason = None, None, None
+    stop_reason = None
+    # 1) step up until a step fails
     while len(tested) < max_steps:
         rate = rates.pop(0) if rates else (tested[-1]["target_rate"] + step_inc)
-        v = step(rate, "up")
-        if v == "pass":
-            last_pass = rate
-        elif v == "fail":
-            first_fail, stop_reason = rate, "target failed"
-            break
+        if step(rate, "up") == "pass":
+            passes.add(rate)
         else:
-            stop_reason = "k6 limit reached before the server failed"
+            fails.add(rate)
+            stop_reason = "target failed"
             break
     else:
-        stop_reason = f"step limit ({max_steps}) reached"
-    if last_pass is not None and first_fail is not None:
-        mid = round(((last_pass + first_fail) / 2) / granularity) * granularity
-        if last_pass < mid < first_fail:
-            if step(mid, "refine") == "pass":
-                last_pass = mid
-            else:
-                first_fail = mid
+        stop_reason = f"step limit ({max_steps}) reached without a fail"
+    # 2) close the gap between the highest pass and the lowest fail down to `granularity` (halving),
+    #    then run the highest pass again to confirm it; if the confirm fails, that rate counts as a fail
+    #    and the gap below it is closed the same way. No gap wider than `granularity` is left.
     safe, confirm_log = None, []
-    candidates = sorted({r["target_rate"] for r in tested if r["judgement"]["verdict"] == "pass"}, reverse=True)
-    for c in candidates:
-        v = step(c, "confirm")
-        confirm_log.append({"rate": c, "verdict": v})
+    while len(tested) < max_steps + 15:
+        lo = max((p for p in passes if not fails or p < min(fails)), default=None)
+        if lo is None:
+            break  # nothing passed
+        hi = min((f for f in fails if f > lo), default=None)
+        if hi is not None and hi - lo > granularity:
+            mid = round(((lo + hi) / 2) / granularity) * granularity
+            if lo < mid < hi:
+                (passes if step(mid, "refine") == "pass" else fails).add(mid)
+                continue
+        v = step(lo, "confirm")
+        confirm_log.append({"rate": lo, "verdict": v})
         if v == "pass":
-            safe = c
+            safe = lo
             break
-    summary = {"mode": mode, "stop_reason": stop_reason, "breaking_point": first_fail, "safe_limit": safe, "confirmations": confirm_log,
+        passes.discard(lo)
+        fails.add(lo)
+    else:
+        stop_reason = (stop_reason or "") + "; refine step limit reached"
+    first_fail = min((f for f in fails if safe is None or f > safe), default=None)
+    summary = {"mode": mode, "stop_reason": stop_reason, "breaking_point": first_fail, "safe_limit": safe,
+               "gap_left": (first_fail - safe) if (first_fail and safe) else None, "granularity": granularity, "confirmations": confirm_log,
                "steps": [{"label": r["label"], "target_rate": r["target_rate"], "requests_per_s": r["requests_per_s"],
                           "verdict": r["judgement"]["verdict"], "reasons": r["judgement"]["reasons"]} for r in tested]}
     (outdir / "capacity.json").write_text(json.dumps(summary, indent=1))
@@ -551,6 +668,9 @@ def main():
     a = ap.parse_args()
     t, smoke = a.test.upper(), a.smoke
     out = (SCRATCH if smoke else STAGE / "raw") / t
+    if out.exists():  # a test is always run as a whole: an older or broken attempt of the same test is replaced
+        log(f"removing earlier attempt {out}")
+        shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
     docker = t in ("T12", "T13", "T14", "T15", "T16")
     base = DOCKER if docker else LOCAL
@@ -560,6 +680,28 @@ def main():
     SCRATCH.mkdir(parents=True, exist_ok=True)
     W, MEAS, REST = (3, 5, 2) if smoke else (15, 60, 15)
     log(f"=== {t} {'(SMOKE)' if smoke else ''} → {out}")
+    require_ac()
+    meta["power_at_start"] = power_now()
+    try:
+        run_test(t, a, smoke, out, docker, base, meta, tok_count, tokens_path, W, MEAS, REST)
+    except PowerChanged as e:
+        log(f"STOPPED: {e}. The test is not valid and must be run again.")
+        sys.exit(3)
+    meta["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
+    (out / "test.json").write_text(json.dumps(meta, indent=1))
+    log(f"=== {t} done → {out / 'test.json'}")
+
+
+def short_k6(cmd):
+    """k6 runs without samplers (race, duplicate key): must start AND end on the charger."""
+    require_ac()
+    r = run(cmd)
+    if power_now() != ("AC", "0"):
+        raise PowerChanged(f"power after {cmd[-1]}: {power_now()}")
+    return r
+
+
+def run_test(t, a, smoke, out, docker, base, meta, tok_count, tokens_path, W, MEAS, REST):
 
     if t == "T01":
         r = run(["npm", "test"], cwd=ROOT / "backend")
@@ -568,12 +710,15 @@ def main():
         meta["result"] = {"exit_code": r.returncode, "tests_line": m.group(1) if m else None}
         log(f"  {meta['result']}")
     elif t in ("T02", "T12", "T03", "T13"):
-        system = (DockerStack(True, out) if docker else LocalApi(True, out)).start()
+        system = DockerStack(True, out) if docker else LocalApi(True, out)
+        if not docker:
+            system.reset_db()
+        system.start()
         try:
             meta["rows_before"] = row_counts(system)
             if t in ("T02", "T12"):
                 vus = 30 if smoke else 300
-                r = run(["k6", "run", "-e", f"BASE_URL={base}", "-e", f"VUS={vus}", str(LOADTEST / "race.js")])
+                r = short_k6(["k6", "run", "-e", f"BASE_URL={base}", "-e", f"VUS={vus}", str(LOADTEST / "race.js")])
                 (out / "k6.log").write_text(r.stdout + r.stderr)
                 txt = r.stdout + r.stderr
                 g = lambda p: (re.search(p, txt).group(1) if re.search(p, txt) else None)
@@ -582,7 +727,7 @@ def main():
                                   "hold_p95": g(r"\{ name:hold \}\.+:.*?p\(95\)=([\d.]+\w+)"), "race_line": g(r"(Race on show[^\"]*)")}
             else:
                 copies = 10 if smoke else 50
-                r = run(["k6", "run", "-e", f"BASE_URL={base}", "-e", f"COPIES={copies}", "-e", f"SUMMARY={out / 'summary.json'}", str(LOADTEST / "dup-key.js")])
+                r = short_k6(["k6", "run", "-e", f"BASE_URL={base}", "-e", f"COPIES={copies}", "-e", f"SUMMARY={out / 'summary.json'}", str(LOADTEST / "dup-key.js")])
                 txt = r.stdout + r.stderr
                 (out / "k6.log").write_text(txt)
                 results = re.findall(r"DUP_RESULT status=(\d+) result=(\w+) bookingId=([\w-]*) replayed=(\w+)", txt)
@@ -608,7 +753,10 @@ def main():
     elif t in ("T04", "T05", "T06", "T07", "T14", "T15"):
         mode = "browse" if t in ("T04", "T05", "T14") else "mixed"
         cache = t not in ("T05", "T07")
-        system = (DockerStack(cache, out) if docker else LocalApi(cache, out)).start()
+        system = DockerStack(cache, out) if docker else LocalApi(cache, out)
+        if not docker:
+            system.reset_db()
+        system.start()
         try:
             meta["rows_before"] = row_counts(system)
             if smoke:
@@ -632,6 +780,7 @@ def main():
         for cache in (True, False):
             system = LocalApi(cache, out / f"cache-{'on' if cache else 'off'}")
             (out / f"cache-{'on' if cache else 'off'}").mkdir(parents=True, exist_ok=True)
+            system.reset_db()  # both runs start from the same fresh database
             system.start()
             try:
                 system.flush_cache()
@@ -645,16 +794,22 @@ def main():
                 system.stop()
             time.sleep(REST)
     elif t == "T10":
-        system = LocalApi(True, out).start()
+        system = LocalApi(True, out)
+        system.reset_db()
+        system.start()
         try:
             samplers = Samplers(out, system, False)
             samplers.start()
             time.sleep(2)
             vus, pause, warm, meas = (20, 1, 5, 10) if smoke else (1000, 5, 30, 180)
+            require_ac()
             r = run(["k6", "run", "-q", "-e", f"BASE_URL={LOCAL}", "-e", f"VUS={vus}", "-e", f"PAUSE_SEC={pause}", "-e", f"WARMUP_SEC={warm}",
                      "-e", f"MEASURE_SEC={meas}", "-e", f"SUMMARY={out / 'summary.json'}", str(LOADTEST / "littles-law.js")])
             samplers.stop()
             (out / "k6.log").write_text(r.stdout + r.stderr)
+            meta["power"] = parse_power(out / "power.csv", 0, float("inf"))
+            if not power_ok(meta["power"]):
+                raise PowerChanged(f"power during T10: {meta['power']}")
             s = json.loads((out / "summary.json").read_text())
             count = metric(s, "http_reqs{phase:measure}", "count")
             avg_ms = metric(s, "http_req_duration{phase:measure}", "avg")
@@ -671,7 +826,9 @@ def main():
     elif t == "T11":
         if not a.rate:
             raise SystemExit("--rate is required (50% of the mixed cache-on safe limit)")
-        system = LocalApi(True, out).start()
+        system = LocalApi(True, out)
+        system.reset_db()
+        system.start()
         try:
             meta["rows_before"] = row_counts(system)
             system.flush_cache()
@@ -718,10 +875,6 @@ def main():
         log(f"  failover: {meta['result']['failed_requests']} failed of {r['requests_measured']}; nginx upstream errors {len(errs)}; {rel}")
     else:
         raise SystemExit(f"unknown test {t}")
-
-    meta["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
-    (out / "test.json").write_text(json.dumps(meta, indent=1))
-    log(f"=== {t} done → {out / 'test.json'}")
 
 
 if __name__ == "__main__":

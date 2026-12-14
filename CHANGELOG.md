@@ -4,6 +4,11 @@ All notable changes, newest first. One entry per stage / meaningful step.
 
 ## [Unreleased]
 
+### Stage 5 method decisions before the runs (2026-12-14)
+- A first attempt was rolled back completely (results deleted, the rows it wrote removed from the Docker database).
+  Added (D-070): dropped ≥ 1% = fail; capacity search with no gap > 500 / 250 (`tools/ladder_selftest.py`); fresh
+  database before every test, Docker test database `marquee_load` via `APP_DB`; charger enforced and recorded.
+
 ### Stage 5 preparation (2026-12-14)
 - Runtime metrics switch `METRICS_LOG_MS` (off by default; CPU, event-loop delay, memory, DB pool, cache hits per
   server) + 3 tests (63 total). New k6 scripts `capacity.js`, `littles-law.js`, `dup-key.js`; runner

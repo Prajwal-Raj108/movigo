@@ -648,7 +648,13 @@ fixed request rate for both runs (identical load). Real users are an **estimate*
 safe limit, with the formula checked by a 1,000-VU run with real 5 s pauses. Resource use (CPU, memory, event loop,
 DB pool, k6 itself) is recorded so the bottleneck is known. No stress or spike tests this time (user's choice).
 Trade-off: ~3 hours of runs on a laptop that also runs k6, so absolute numbers stay laptop numbers.
-Files: loadtest/stage5-2026-12-14/REPORT.md (plan + results), loadtest/ (scripts)
+Added 2026-12-14 before the runs (user's OK; from a first attempt that was rolled back completely), REPORT §6a item 6:
+(1) dropped iterations ≥ 1% = fail (k6 runs out of VUs because answers got slow, so it is not "k6's limit");
+(2) no gaps: refine until the safe limit and breaking point are ≤ 500 req/s (browse) / 250 actions/s (mixed) apart,
+a failed confirm reopens the search below it (checked by loadtest/tools/ladder_selftest.py);
+(3) fresh database before every test; Docker uses its own `marquee_load` via `APP_DB`, the normal data is untouched;
+(4) runs only on the charger with Low Power Mode off, power recorded every 2 s, a run during which it changed is redone.
+Files: loadtest/stage5-2026-12-14/REPORT.md (plan + results), loadtest/ (scripts), docker-compose.yml (APP_DB)
 
 ## D-071: Runtime metrics switch for load testing (off by default)
 Alternatives: only outside tools (top / docker stats); a /metrics endpoint (Prometheus style)

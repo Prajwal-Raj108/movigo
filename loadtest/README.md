@@ -13,6 +13,7 @@ What and why: `docs/concepts.md` §43. Results: Stage 5 (current) [stage5-2026-1
 | `littles-law.js` | **Stage 5.** 1,000 users, one request then a 5 s pause each: checks requests/s ≈ users ÷ (response time + pause). |
 | `dup-key.js` | **Stage 5.** One user sends the same hold with the same Idempotency-Key 50 times at once: exactly one booking. |
 | `tools/stage5.py` | **Stage 5 runner**: starts the system, runs a test (T01–T16), samples CPU/memory/DB/event loop, judges pass/fail, saves `stage5-*/raw/`. `--smoke` = tiny trial run, saved outside the repo. |
+| `tools/ladder_selftest.py` | Stage 5: checks the capacity search (no load needed) against simulated servers with known limits; must print ALL OK. |
 | `tools/tokens.mjs` | Stage 5 helper: creates the booking test users and writes fresh JWTs (kept outside the repo). |
 
 `race.js`, `browse.js`, `mixed.js` were the Stage 4 scripts; Stage 5 reuses `race.js` and the SQL proof.
@@ -22,6 +23,8 @@ What and why: `docs/concepts.md` §43. Results: Stage 5 (current) [stage5-2026-1
 python3 loadtest/tools/stage5.py T04            # e.g. browse capacity, cache on, one server
 python3 loadtest/tools/stage5.py T08 --rate N   # tests that need a rate from an earlier test
 ```
+Each test rebuilds its own fresh database first (`ticketing_load`, or `marquee_load` inside Docker) and only runs
+on the charger (it waits otherwise).
 The test list, order and rates are in [stage5-2026-12-14/REPORT.md](stage5-2026-12-14/REPORT.md) §6.
 Below: the Stage 4 way of running the old scripts by hand.
 
