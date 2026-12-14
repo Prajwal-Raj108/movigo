@@ -12,19 +12,19 @@
 # Secrets (JWT_SECRET, Razorpay keys) come from backend/.env at runtime; nothing secret is
 # baked into an image. Load-test knobs can be set from the shell, e.g.
 #   RATE_LIMIT_API=1000000 CACHE_ENABLED=false docker compose up -d
-name: marquee
+name: movigo
 
 x-api: &api
   build: ./backend
-  image: marquee-api
+  image: movigo-api
   env_file:
     - path: ./backend/.env
       required: false
   environment: &api-env
     NODE_ENV: production
     PORT: "3000"
-    # APP_DB: which database the APIs use. Default "marquee"; load tests use their own fresh "marquee_load".
-    DATABASE_URL: postgres://marquee:${POSTGRES_PASSWORD:-marquee}@postgres:5432/${APP_DB:-marquee}
+    # APP_DB: which database the APIs use. Default "movigo"; load tests use their own fresh "movigo_load".
+    DATABASE_URL: postgres://movigo:${POSTGRES_PASSWORD:-movigo}@postgres:5432/${APP_DB:-movigo}
     DB_POOL_MAX: ${DB_POOL_MAX:-10}
     REDIS_URL: redis://redis:6379
     CORS_ORIGIN: http://localhost:8080
@@ -46,13 +46,13 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: marquee
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-marquee} # local-only database, never exposed
-      POSTGRES_DB: marquee
+      POSTGRES_USER: movigo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-movigo} # local-only database, never exposed
+      POSTGRES_DB: movigo
     volumes:
       - pgdata:/var/lib/postgresql/data # data survives `docker compose down` (not `down -v`)
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U marquee -d marquee"]
+      test: ["CMD-SHELL", "pg_isready -U movigo -d movigo"]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -98,7 +98,7 @@ services:
     build:
       context: .
       dockerfile: docker/nginx.Dockerfile
-    image: marquee-nginx
+    image: movigo-nginx
     ports:
       - "8080:80"
     depends_on:

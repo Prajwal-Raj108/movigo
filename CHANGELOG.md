@@ -4,6 +4,11 @@ All notable changes, newest first. One entry per stage / meaningful step.
 
 ## [Unreleased]
 
+### Renamed to Movigo (2026-12-14)
+- Project, app brand, packages and Docker project/database/user renamed from the working names
+  "ticket-booking-system" / "marquee" to **Movigo** (D-072). Repo prepared for GitHub: raw Stage 5 logs committed,
+  test JWTs redacted, `.claude/` and `.impeccable/` ignored, README facts current.
+
 ### Stage 5 results (2026-12-14)
 - All 16 tests run (T01–T16), raw data in `loadtest/stage5-2026-12-14/raw/`; REPORT.md §1, §7–§13 filled from it,
   plus REPORT.pdf. One server: browse 12,500 req/s (cache on) / 6,500 (off), mixed 9,000 / 4,500 actions/s; Docker 3

@@ -1,6 +1,6 @@
-# Frontend — marquee.
+# Frontend — movigo.
 
-React (Vite) app for the ticket booking system. Plain JavaScript, plain CSS, no UI library.
+React (Vite) app for Movigo. Plain JavaScript, plain CSS, no UI library.
 Design: modern red/black cinematic theme with the popcorn bucket as the signature moment
 (approved from the prototype in `../prototype`).
 

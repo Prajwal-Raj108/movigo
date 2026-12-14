@@ -10,7 +10,7 @@
 
 export const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
-const TOKEN_KEY = "marquee.token";
+const TOKEN_KEY = "movigo.token";
 export const getToken = () => sessionStorage.getItem(TOKEN_KEY);
 export const setToken = (t) => (t ? sessionStorage.setItem(TOKEN_KEY, t) : sessionStorage.removeItem(TOKEN_KEY));
 

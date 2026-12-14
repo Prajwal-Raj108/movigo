@@ -79,7 +79,7 @@ export default function Checkout() {
         order_id: order.orderId,
         amount: order.amountPaise, // computed by the server from the held seats
         currency: order.currency,
-        name: "marquee.",
+        name: "movigo.",
         description: `${booking.show.movieTitle} · ${seatList(booking.seats)}`,
         prefill: { name: user.name, email: user.email },
         notes: { bookingId: booking.id },

@@ -668,3 +668,15 @@ Trade-off: one timer per second per server while on; stdout gets one extra line 
 Files: backend/src/utils/runtimeMetrics.js, src/server.js, src/config/index.js, docker-compose.yml,
 tests/runtimeMetrics.test.js, loadtest/tools/stage5.py (reads the lines)
 
+
+## D-072: Project name Movigo (was "ticket-booking-system" / "marquee.")
+Alternatives: keep the working names
+Why: the user chose the final name before publishing on GitHub (2026-12-14). Everything that said "marquee" (logo,
+page titles, Razorpay checkout name, browser storage keys, package names, Docker project / image / database / user)
+now says movigo; the repo and README are "Movigo".
+Trade-off: the Docker project name changes its volume (`marquee_pgdata` → `movigo_pgdata`), so Docker starts with a
+fresh demo database (the setup container migrates + seeds it); the old volume stays until deleted. Browser storage
+keys changed, so anyone logged in must log in again. Dated records (Stage 4/5 reports, raw data, older decisions and
+changelog entries) keep the names that were true at the time.
+Files: docker-compose.yml, frontend/ (index.html, Layout.jsx, Checkout.jsx, api.js, store.jsx, styles.css,
+package.json), prototype/, backend/package.json, loadtest/tools/stage5.py, loadtest/check-double-bookings.sql, docs

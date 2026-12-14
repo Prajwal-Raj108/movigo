@@ -64,4 +64,4 @@ Offers/coupons, reviews, food add-ons, full theatre admin panel, 24/7 monitoring
 - Payment failure: keep the hold until cancel/expiry; the user can retry (D-019).
 
 ## Still open
-- Project / repo name ("marquee." is the working name in the UI).
+- ~~Project / repo name~~: decided 2026-12-14, **Movigo** (D-072).

@@ -7,14 +7,14 @@ import { Icon, Poster } from "./Cinema.jsx";
 
 export function Logo() {
   return (
-    <Link to="/" className="logo" aria-label="Marquee home">
+    <Link to="/" className="logo" aria-label="Movigo home">
       <span className="logo-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20">
           <path d="M3 7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4z" fill="#fff" />
           <path d="M15 7.5v9" stroke="#e11d2e" strokeWidth="1.6" strokeDasharray="1.6 1.6" />
         </svg>
       </span>
-      <span>marquee<b>.</b></span>
+      <span>movigo<b>.</b></span>
     </Link>
   );
 }
@@ -187,7 +187,7 @@ export function LoginModal() {
           <button type="button" role="tab" aria-selected={!isRegister} className={!isRegister ? "on" : ""} onClick={() => { setMode("login"); setError(""); }}>Sign in</button>
           <button type="button" role="tab" aria-selected={isRegister} className={isRegister ? "on" : ""} onClick={() => { setMode("register"); setError(""); }}>Create account</button>
         </div>
-        <h3>{isRegister ? "Join marquee." : "Welcome back"}</h3>
+        <h3>{isRegister ? "Join movigo." : "Welcome back"}</h3>
         {login.reason && <p className="note warn">{login.reason}</p>}
         {isRegister && (
           <div className="field">
@@ -219,7 +219,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container" style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
-        <span>marquee<b style={{ color: "var(--red-hot)" }}>.</b> — movie tickets, held fairly.</span>
+        <span>movigo<b style={{ color: "var(--red-hot)" }}>.</b> — movie tickets, held fairly.</span>
         <span>Payments run in Razorpay test mode. No real money is charged.</span>
       </div>
     </footer>

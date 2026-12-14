@@ -120,6 +120,8 @@ counts are recorded for every test (`db-reset.txt`, `rows_before` / `rows_after`
   `METRICS_LOG_MS=1000`; requests to `http://localhost:8080`.
 - Docker VM: 8 CPUs, 4 GB RAM. Uses its **own test database `marquee_load`** inside the Docker Postgres
   (`APP_DB=marquee_load`), rebuilt fresh before every Docker test. The normal database `marquee` is not touched.
+  *(After the session the app was renamed **Movigo** (D-072): the Docker project, database and user are now
+  `movigo`, the test database `movigo_load`. This report and `raw/` keep the names that were used during the runs.)*
 - As in the normal Docker setup, api1 runs the background jobs (hold cleanup, payment reconciliation, show
   scheduler); in Setup A the jobs are off. With fresh data and holds released at once, they have almost nothing to do.
 - The one-server API is stopped during Setup B runs. (The laptop's own Postgres/Redis stay on but idle.)
@@ -653,7 +655,7 @@ for t in T12 T13 T14 T15; do python3 -I loadtest/tools/stage5.py $t || break; do
 python3 -I loadtest/tools/stage5.py T16 --rate 2000   # 50% of T14's safe limit
 ```
 Each test writes `loadtest/stage5-<date>/raw/<T>/`; the runner rebuilds the test database itself
-(`ticketing_load` locally, `marquee_load` in Docker). Afterwards: `docker compose up -d --force-recreate api1 api2
+(`ticketing_load` locally, `movigo_load` in Docker). Afterwards: `docker compose up -d --force-recreate api1 api2
 api3 nginx` restores the normal Docker settings. Leftover rate-limit counters in Docker's Redis (`rl:*` keys)
 make the API answer 429 for up to 15 minutes; delete them or wait.
 

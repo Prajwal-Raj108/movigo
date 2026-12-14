@@ -23,7 +23,7 @@ What and why: `docs/concepts.md` §43. Results: Stage 5 (current) [stage5-2026-1
 python3 loadtest/tools/stage5.py T04            # e.g. browse capacity, cache on, one server
 python3 loadtest/tools/stage5.py T08 --rate N   # tests that need a rate from an earlier test
 ```
-Each test rebuilds its own fresh database first (`ticketing_load`, or `marquee_load` inside Docker) and only runs
+Each test rebuilds its own fresh database first (`ticketing_load`, or `movigo_load` inside Docker) and only runs
 on the charger (it waits otherwise).
 The test list, order and rates are in [stage5-2026-12-14/REPORT.md](stage5-2026-12-14/REPORT.md) §6.
 Below: the Stage 4 way of running the old scripts by hand.
@@ -32,7 +32,7 @@ Below: the Stage 4 way of running the old scripts by hand.
 ```bash
 RATE_LIMIT_API=10000000 RATE_LIMIT_AUTH=10000000 RATE_LIMIT_HOLDS=10000000 docker compose up -d --build
 k6 run -e VUS=300 loadtest/race.js
-docker compose exec -T postgres psql -U marquee -d marquee < loadtest/check-double-bookings.sql
+docker compose exec -T postgres psql -U movigo -d movigo < loadtest/check-double-bookings.sql
 k6 run -e VUS=200 loadtest/browse.js
 k6 run -e VUS=300 loadtest/mixed.js
 ```

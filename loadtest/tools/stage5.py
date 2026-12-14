@@ -28,7 +28,7 @@ REDIS_CLI = "redis-cli"
 LOCAL = "http://localhost:3100"
 DOCKER = "http://localhost:8080"
 LOCAL_DB = "ticketing_load"
-DOCKER_DB = "marquee_load"  # its own database inside the Docker Postgres; the demo database "marquee" is not touched
+DOCKER_DB = "movigo_load"  # its own database inside the Docker Postgres; the demo database "movigo" is not touched
 ENV_PATH = "/usr/local/bin:/Applications/Docker.app/Contents/Resources/bin:/opt/homebrew/bin:" + os.environ.get("PATH", "")
 
 TARGET_READ_P95 = 200.0  # ms
@@ -165,11 +165,11 @@ class DockerStack:
             steps = [run(["docker", "compose", "up", "-d", "postgres", "redis"]),
                      run(["docker", "compose", "stop", "nginx", "api1", "api2", "api3", "setup"])]
             for _ in range(60):
-                if run(["docker", "compose", "exec", "-T", "postgres", "pg_isready", "-U", "marquee", "-d", "marquee"]).returncode == 0:
+                if run(["docker", "compose", "exec", "-T", "postgres", "pg_isready", "-U", "movigo", "-d", "movigo"]).returncode == 0:
                     break
                 time.sleep(1)
-            for q in (f"DROP DATABASE IF EXISTS {DOCKER_DB} WITH (FORCE)", f"CREATE DATABASE {DOCKER_DB} OWNER marquee"):
-                rr = run(["docker", "compose", "exec", "-T", "postgres", "psql", "-U", "marquee", "-d", "marquee", "-c", q])
+            for q in (f"DROP DATABASE IF EXISTS {DOCKER_DB} WITH (FORCE)", f"CREATE DATABASE {DOCKER_DB} OWNER movigo"):
+                rr = run(["docker", "compose", "exec", "-T", "postgres", "psql", "-U", "movigo", "-d", "movigo", "-c", q])
                 steps.append(rr)
                 if rr.returncode != 0:
                     raise SystemExit(f"Docker DB reset failed: {rr.stderr[-300:]}")
@@ -218,10 +218,10 @@ class DockerStack:
         run(["docker", "compose", "exec", "-T", "redis", "redis-cli", "FLUSHALL"])
 
     def sql(self, query):
-        return run(["docker", "compose", "exec", "-T", "postgres", "psql", "-U", "marquee", "-d", DOCKER_DB, "-At", "-c", query]).stdout.strip()
+        return run(["docker", "compose", "exec", "-T", "postgres", "psql", "-U", "movigo", "-d", DOCKER_DB, "-At", "-c", query]).stdout.strip()
 
     def sql_file(self, path):
-        return run(["docker", "compose", "exec", "-T", "postgres", "psql", "-U", "marquee", "-d", DOCKER_DB], input=Path(path).read_text()).stdout
+        return run(["docker", "compose", "exec", "-T", "postgres", "psql", "-U", "movigo", "-d", DOCKER_DB], input=Path(path).read_text()).stdout
 
 
 # ---------------------------------------------------------------- resource samplers
@@ -313,7 +313,7 @@ def parse_docker_stats(path, start, end):
             o = json.loads(js[: js.rindex("}") + 1])
         except ValueError:
             continue
-        name = o["Name"].replace("marquee-", "").replace("-1", "")
+        name = o["Name"].replace("movigo-", "").replace("-1", "")
         cpu = float(o["CPUPerc"].rstrip("%") or 0)
         m = re.match(r"([\d.]+)\s*([A-Za-z]+)", o["MemUsage"])
         mem = float(m.group(1)) * unit.get(m.group(2), 1) if m else 0.0

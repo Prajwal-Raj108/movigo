@@ -1,13 +1,13 @@
-# Ticket Booking System (working name)
+# Movigo
 
-A movie ticket booking system in the style of BookMyShow: browse movies and shows,
+**Movigo** is a movie ticket booking system in the style of BookMyShow: browse movies and shows,
 pick seats on a seat map, hold them for a few minutes, pay with Razorpay (test mode),
 and get a confirmed booking.
 
 The focus is **how it is built**, not feature count: correct behaviour when many people
 book the same seat at once, safe payments, and security against common attacks.
 
-> Status: **Stages 0–5 done** — React app ("marquee.") + booking API with atomic holds,
+> Status: **Stages 0–5 done** — React app ("movigo.") + booking API with atomic holds,
 > Razorpay test-mode payments, Redis cache, live seat map, Docker Compose with Nginx in front of
 > 3 API servers, and k6 load and capacity tests (Stage 5). 63 passing backend tests.
 > **300 users racing for the same seats → 0 double bookings (proven in SQL).** Results below.

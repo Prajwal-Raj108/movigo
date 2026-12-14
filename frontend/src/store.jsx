@@ -8,7 +8,7 @@ const StoreContext = createContext(null);
 export function StoreProvider({ children }) {
   const [user, setUser] = useState(null);
   const [authReady, setAuthReady] = useState(!getToken()); // true once we know who the user is
-  const [city, setCityState] = useState(() => localStorage.getItem("marquee.city") || "Pune");
+  const [city, setCityState] = useState(() => localStorage.getItem("movigo.city") || "Pune");
   const [cities, setCities] = useState([]);
   const [movies, setMovies] = useState(null); // null = loading
   const [catalogError, setCatalogError] = useState(null);
@@ -55,7 +55,7 @@ export function StoreProvider({ children }) {
 
   const setCity = (c) => {
     setCityState(c);
-    localStorage.setItem("marquee.city", c);
+    localStorage.setItem("movigo.city", c);
   };
 
   // Called after login/register succeeds.

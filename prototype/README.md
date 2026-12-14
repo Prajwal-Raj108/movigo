@@ -1,4 +1,4 @@
-# Marquee — UI prototype v2 (mock data, no backend)
+# Movigo — UI prototype v2 (mock data, no backend)
 
 A clickable prototype of the frontend look and flow, built to review the design before the
 real Stage 3 frontend. Everything is fake: movies, shows, seats, sign-in and payment.
@@ -18,4 +18,4 @@ sign in → checkout (5:00 hold timer, payment methods) → paying (popcorn) →
 → My tickets (cancel + refund).
 
 Demo of "seat taken by someone else": pick seat A1 and press Buy.
-"Marquee" is a placeholder name.
+The app was called "Marquee" while this prototype was made; it is now Movigo.

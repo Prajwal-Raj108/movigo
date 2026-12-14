@@ -1,5 +1,5 @@
 -- Proof step after the race test (k6 shows the HTTP side; the database proves the outcome).
---   Docker:  docker compose exec -T postgres psql -U marquee -d marquee < loadtest/check-double-bookings.sql
+--   Docker:  docker compose exec -T postgres psql -U movigo -d movigo < loadtest/check-double-bookings.sql
 --   Local:   psql ticketing_load < loadtest/check-double-bookings.sql
 --
 -- "Active" booking = CONFIRMED, or PAYMENT_PENDING with its hold still running.
