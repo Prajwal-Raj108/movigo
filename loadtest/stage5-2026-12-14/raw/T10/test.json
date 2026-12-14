@@ -1,0 +1,32 @@
+{
+ "test": "T10",
+ "smoke": false,
+ "started_utc": "2026-12-14T12:17:43.171935+00:00",
+ "base_url": "http://localhost:3100",
+ "power_at_start": [
+  "AC",
+  "0"
+ ],
+ "power": {
+  "sources": [
+   "AC"
+  ],
+  "lowpowermode": [
+   "0"
+  ],
+  "changed": false
+ },
+ "result": {
+  "vus": 1000,
+  "pause_s": 5,
+  "measure_s": 180,
+  "requests_measured": 35981,
+  "avg_response_ms": 2.114,
+  "measured_rps": 199.89,
+  "predicted_rps": 199.92,
+  "difference_pct": -0.01,
+  "error_rate": 0,
+  "pass": true
+ },
+ "finished_utc": "2026-12-14T12:21:17.474319+00:00"
+}

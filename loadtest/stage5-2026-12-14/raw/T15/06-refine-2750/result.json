@@ -1,0 +1,208 @@
+{
+ "mode": "mixed",
+ "target_rate": 2750,
+ "warmup_s": 15,
+ "measure_s": 60,
+ "window_utc": [
+  "2026-12-14T13:14:02.403000+00:00",
+  "2026-12-14T13:15:02.403000+00:00"
+ ],
+ "requests_measured": 148254,
+ "read_requests_measured": 136932,
+ "error_rate": 0.00027655240330783657,
+ "failed_requests": 41,
+ "read_ms": {
+  "avg": 261.38,
+  "p50": 94.54,
+  "p90": 476.45,
+  "p95": 974.69,
+  "p99": 3461.08,
+  "max": 10000.32
+ },
+ "per_endpoint_ms": {
+  "movies": {
+   "avg": 156.92,
+   "p50": 75.5,
+   "p90": 290.57,
+   "p95": 446.87,
+   "p99": 1737.69,
+   "max": 7629.68
+  },
+  "showtimes": {
+   "avg": 217.99,
+   "p50": 100.27,
+   "p90": 373.0,
+   "p95": 616.05,
+   "p99": 2689.26,
+   "max": 7889.04
+  },
+  "show": {
+   "avg": 155.36,
+   "p50": 75.76,
+   "p90": 289.1,
+   "p95": 444.8,
+   "p99": 1725.63,
+   "max": 7237.84
+  },
+  "seatmap": {
+   "avg": 514.4,
+   "p50": 162.83,
+   "p90": 1402.91,
+   "p95": 2834.36,
+   "p99": 4515.42,
+   "max": 10000.32
+  }
+ },
+ "vus_max": 1562,
+ "requests_per_s": 2470.9,
+ "hold_ms": {
+  "avg": 1265.58,
+  "p50": 485.92,
+  "p90": 3741.11,
+  "p95": 6330.22,
+  "p99": 8657.92,
+  "max": 10005.96
+ },
+ "release_ms": {
+  "avg": 658.28,
+  "p50": 218.86,
+  "p90": 1616.26,
+  "p95": 3877.51,
+  "p99": 5257.63,
+  "max": 6888.66
+ },
+ "hold_requests": 9192,
+ "release_requests": 2130,
+ "hold_results": {
+  "won": 2130,
+  "taken": 6695,
+  "active_hold": 327,
+  "other": 40
+ },
+ "dropped_iterations": 18878,
+ "dropped_ratio": 0.1144,
+ "resources_top": {
+  "k6_cpu_avg": 73.2,
+  "postgres_cpu_avg": 0.0,
+  "redis_cpu_avg": 0.1,
+  "api_node_cpu_avg": 0.0,
+  "docker_vm_cpu_avg": 58.9,
+  "machine_busy_pct_avg": 96.2,
+  "k6_cpu_max": 133.0,
+  "postgres_cpu_max": 0.2,
+  "redis_cpu_max": 0.1,
+  "api_node_cpu_max": 0.0,
+  "docker_vm_cpu_max": 83.6,
+  "api_node_mb": 0.0,
+  "postgres_mb": 17.2,
+  "samples": 57
+ },
+ "resources_pg": {
+  "pg_active_avg": 3.5,
+  "pg_active_max": 9,
+  "pg_conn_max": 35
+ },
+ "power": {
+  "sources": [
+   "AC"
+  ],
+  "lowpowermode": [
+   "0"
+  ],
+  "changed": false
+ },
+ "resources_docker": {
+  "api1": {
+   "cpu_pct_avg": 104.6,
+   "cpu_pct_max": 136.6,
+   "mem_mb_max": 151.9,
+   "samples": 120
+  },
+  "api3": {
+   "cpu_pct_avg": 112.0,
+   "cpu_pct_max": 170.8,
+   "mem_mb_max": 183.4,
+   "samples": 120
+  },
+  "api2": {
+   "cpu_pct_avg": 104.6,
+   "cpu_pct_max": 137.9,
+   "mem_mb_max": 152.9,
+   "samples": 120
+  },
+  "postgres": {
+   "cpu_pct_avg": 119.4,
+   "cpu_pct_max": 203.0,
+   "mem_mb_max": 424.7,
+   "samples": 120
+  },
+  "redis": {
+   "cpu_pct_avg": 10.0,
+   "cpu_pct_max": 17.9,
+   "mem_mb_max": 17.0,
+   "samples": 120
+  },
+  "nginx": {
+   "cpu_pct_avg": 49.4,
+   "cpu_pct_max": 78.0,
+   "mem_mb_max": 36.3,
+   "samples": 120
+  }
+ },
+ "resources_api": {
+  "api1": {
+   "samples": 59,
+   "cpu_pct_avg": 93.11,
+   "cpu_pct_max": 104.83,
+   "event_loop_p99_ms_avg": 71.49,
+   "event_loop_p99_ms_max": 239.82,
+   "pool_waiting_avg": 14.69,
+   "pool_waiting_max": 72,
+   "pool_total_max": 10,
+   "rss_mb_max": 177.73,
+   "heap_mb_max": 72.94,
+   "cache_hits": 48196,
+   "cache_misses": 8032,
+   "cache_hit_ratio": 0.8572
+  },
+  "api2": {
+   "samples": 59,
+   "cpu_pct_avg": 93.58,
+   "cpu_pct_max": 108.69,
+   "event_loop_p99_ms_avg": 71.73,
+   "event_loop_p99_ms_max": 218.59,
+   "pool_waiting_avg": 15.76,
+   "pool_waiting_max": 74,
+   "pool_total_max": 10,
+   "rss_mb_max": 170.09,
+   "heap_mb_max": 74.58,
+   "cache_hits": 48103,
+   "cache_misses": 7621,
+   "cache_hit_ratio": 0.8632
+  },
+  "api3": {
+   "samples": 57,
+   "cpu_pct_avg": 100.9,
+   "cpu_pct_max": 125.89,
+   "event_loop_p99_ms_avg": 149.59,
+   "event_loop_p99_ms_max": 943.68,
+   "pool_waiting_avg": 145.44,
+   "pool_waiting_max": 241,
+   "pool_total_max": 10,
+   "rss_mb_max": 192.57,
+   "heap_mb_max": 87.15,
+   "cache_hits": 46715,
+   "cache_misses": 9261,
+   "cache_hit_ratio": 0.8346
+  }
+ },
+ "judgement": {
+  "verdict": "fail",
+  "reasons": [
+   "read p95 974.69 ms \u2265 200.0",
+   "hold p95 6330.22 ms \u2265 500.0",
+   "40 unexpected hold answers",
+   "dropped 11.44% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+  ]
+ }
+}

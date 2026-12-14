@@ -1,0 +1,114 @@
+{
+ "mode": "browse",
+ "target_rate": 7000,
+ "warmup_s": 15,
+ "measure_s": 60,
+ "window_utc": [
+  "2026-12-14T11:15:18.710000+00:00",
+  "2026-12-14T11:16:18.710000+00:00"
+ ],
+ "requests_measured": 402105,
+ "read_requests_measured": 402105,
+ "error_rate": 0,
+ "failed_requests": 0,
+ "read_ms": {
+  "avg": 107.48,
+  "p50": 98.8,
+  "p90": 198.4,
+  "p95": 204.54,
+  "p99": 228.35,
+  "max": 277.33
+ },
+ "per_endpoint_ms": {
+  "movies": {
+   "avg": 71.86,
+   "p50": 94.31,
+   "p90": 104.18,
+   "p95": 109.12,
+   "p99": 130.27,
+   "max": 160.0
+  },
+  "showtimes": {
+   "avg": 143.15,
+   "p50": 191.4,
+   "p90": 204.82,
+   "p95": 219.73,
+   "p99": 232.73,
+   "max": 277.33
+  },
+  "show": {
+   "avg": 72.14,
+   "p50": 94.62,
+   "p90": 104.5,
+   "p95": 109.56,
+   "p99": 130.74,
+   "max": 160.57
+  },
+  "seatmap": {
+   "avg": 142.62,
+   "p50": 190.75,
+   "p90": 204.22,
+   "p95": 218.79,
+   "p99": 231.77,
+   "max": 276.58
+  }
+ },
+ "vus_max": 1169,
+ "requests_per_s": 6701.8,
+ "dropped_iterations": 17896,
+ "dropped_ratio": 0.0426,
+ "resources_top": {
+  "k6_cpu_avg": 72.9,
+  "postgres_cpu_avg": 304.2,
+  "redis_cpu_avg": 12.7,
+  "api_node_cpu_avg": 114.8,
+  "docker_vm_cpu_avg": 0.3,
+  "machine_busy_pct_avg": 70.1,
+  "k6_cpu_max": 91.0,
+  "postgres_cpu_max": 331.9,
+  "redis_cpu_max": 16.8,
+  "api_node_cpu_max": 129.5,
+  "docker_vm_cpu_max": 6.0,
+  "api_node_mb": 393.0,
+  "postgres_mb": 117.0,
+  "samples": 57
+ },
+ "resources_pg": {
+  "pg_active_avg": 3.8,
+  "pg_active_max": 7,
+  "pg_conn_max": 12
+ },
+ "power": {
+  "sources": [
+   "AC"
+  ],
+  "lowpowermode": [
+   "0"
+  ],
+  "changed": false
+ },
+ "resources_api": {
+  "api": {
+   "samples": 60,
+   "cpu_pct_avg": 114.92,
+   "cpu_pct_max": 128.6,
+   "event_loop_p99_ms_avg": 2.42,
+   "event_loop_p99_ms_max": 25.06,
+   "pool_waiting_avg": 702.8,
+   "pool_waiting_max": 989,
+   "pool_total_max": 10,
+   "rss_mb_max": 387.86,
+   "heap_mb_max": 206.3,
+   "cache_hits": 0,
+   "cache_misses": 0,
+   "cache_hit_ratio": null
+  }
+ },
+ "judgement": {
+  "verdict": "fail",
+  "reasons": [
+   "read p95 204.54 ms \u2265 200.0",
+   "dropped 4.26% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+  ]
+ }
+}

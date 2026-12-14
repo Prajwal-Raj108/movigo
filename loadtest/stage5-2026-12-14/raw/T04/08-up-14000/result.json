@@ -1,0 +1,113 @@
+{
+ "mode": "browse",
+ "target_rate": 14000,
+ "warmup_s": 15,
+ "measure_s": 60,
+ "window_utc": [
+  "2026-12-14T10:58:13.117000+00:00",
+  "2026-12-14T10:59:13.117000+00:00"
+ ],
+ "requests_measured": 741426,
+ "read_requests_measured": 741426,
+ "error_rate": 1.348752269275693e-05,
+ "failed_requests": 10,
+ "read_ms": {
+  "avg": 72.42,
+  "p50": 69.64,
+  "p90": 93.5,
+  "p95": 100.25,
+  "p99": 112.15,
+  "max": 2015.65
+ },
+ "per_endpoint_ms": {
+  "movies": {
+   "avg": 66.7,
+   "p50": 66.78,
+   "p90": 76.47,
+   "p95": 80.67,
+   "p99": 94.29,
+   "max": 2015.65
+  },
+  "showtimes": {
+   "avg": 89.35,
+   "p50": 89.59,
+   "p90": 104.04,
+   "p95": 108.27,
+   "p99": 124.6,
+   "max": 1978.1
+  },
+  "show": {
+   "avg": 66.73,
+   "p50": 66.77,
+   "p90": 76.44,
+   "p95": 80.49,
+   "p99": 94.52,
+   "max": 2010.81
+  },
+  "seatmap": {
+   "avg": 66.91,
+   "p50": 66.88,
+   "p90": 76.68,
+   "p95": 81.0,
+   "p99": 95.99,
+   "max": 1990.44
+  }
+ },
+ "vus_max": 2000,
+ "requests_per_s": 12357.1,
+ "dropped_iterations": 98581,
+ "dropped_ratio": 0.1174,
+ "resources_top": {
+  "k6_cpu_avg": 125.4,
+  "postgres_cpu_avg": 0.1,
+  "redis_cpu_avg": 19.8,
+  "api_node_cpu_avg": 105.8,
+  "docker_vm_cpu_avg": 0.2,
+  "machine_busy_pct_avg": 38.2,
+  "k6_cpu_max": 146.2,
+  "postgres_cpu_max": 0.9,
+  "redis_cpu_max": 22.3,
+  "api_node_cpu_max": 116.2,
+  "docker_vm_cpu_max": 2.9,
+  "api_node_mb": 390.0,
+  "postgres_mb": 34.0,
+  "samples": 58
+ },
+ "resources_pg": {
+  "pg_active_avg": 1.0,
+  "pg_active_max": 1,
+  "pg_conn_max": 12
+ },
+ "power": {
+  "sources": [
+   "AC"
+  ],
+  "lowpowermode": [
+   "0"
+  ],
+  "changed": false
+ },
+ "resources_api": {
+  "api": {
+   "samples": 59,
+   "cpu_pct_avg": 106.42,
+   "cpu_pct_max": 116.65,
+   "event_loop_p99_ms_avg": 25.12,
+   "event_loop_p99_ms_max": 39.28,
+   "pool_waiting_avg": 0.42,
+   "pool_waiting_max": 25,
+   "pool_total_max": 10,
+   "rss_mb_max": 356.55,
+   "heap_mb_max": 211.54,
+   "cache_hits": 902172,
+   "cache_misses": 987,
+   "cache_hit_ratio": 0.9989
+  }
+ },
+ "judgement": {
+  "verdict": "fail",
+  "reasons": [
+   "dropped 11.74% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+  ]
+ }
+}

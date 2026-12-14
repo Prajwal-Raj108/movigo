@@ -1,0 +1,851 @@
+{
+ "state": {
+  "isStdOutTTY": false,
+  "isStdErrTTY": false,
+  "testRunDurationMs": 75278.475
+ },
+ "metrics": {
+  "http_req_tls_handshaking": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 0,
+    "min": 0,
+    "med": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "max": 0
+   }
+  },
+  "dropped_iterations": {
+   "contains": "default",
+   "values": {
+    "count": 109348,
+    "rate": 1452.5799041492273
+   },
+   "type": "counter"
+  },
+  "http_req_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 3514.065319999997,
+    "max": 10012.071,
+    "avg": 201.7946575139791,
+    "min": 0.613,
+    "med": 101.979,
+    "p(90)": 249.233,
+    "p(95)": 325.1348
+   }
+  },
+  "http_req_duration{phase:measure,name:show}": {
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 209.85287005027212,
+    "min": 0.776,
+    "med": 108.129,
+    "p(90)": 240.83150000000003,
+    "p(95)": 304.7896999999994,
+    "p(99)": 3685.0803799999994,
+    "max": 10003.062
+   }
+  },
+  "http_req_duration{phase:measure,kind:read}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 3924.624729999999,
+    "max": 10012.071,
+    "avg": 223.5474862826687,
+    "min": 0.776,
+    "med": 115.63,
+    "p(90)": 265.51110000000006,
+    "p(95)": 342.90214999999995
+   },
+   "thresholds": {
+    "p(95)<200": {
+     "ok": false
+    }
+   }
+  },
+  "http_req_sending": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 0.017394909955528202,
+    "min": 0.001,
+    "med": 0.005,
+    "p(90)": 0.015,
+    "p(95)": 0.024,
+    "p(99)": 0.126,
+    "max": 34.334
+   }
+  },
+  "http_reqs": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 340665,
+    "rate": 4525.397200195674
+   }
+  },
+  "http_req_duration{expected_response:true}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 193.82070234849698,
+    "min": 0.613,
+    "med": 101.8845,
+    "p(90)": 248.5463,
+    "p(95)": 322.66874999999976,
+    "p(99)": 3222.932869999995,
+    "max": 9992.026
+   }
+  },
+  "iteration_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 102.034958,
+    "p(90)": 249.3326754,
+    "p(95)": 325.21000829999997,
+    "p(99)": 3514.297712779996,
+    "max": 10012.200167,
+    "avg": 201.8601107486698,
+    "min": 0.640292
+   }
+  },
+  "http_req_duration{phase:measure,name:seatmap}": {
+   "values": {
+    "avg": 215.70949285949615,
+    "min": 1.044,
+    "med": 108.256,
+    "p(90)": 244.616,
+    "p(95)": 312.4439999999999,
+    "p(99)": 4149.715099999997,
+    "max": 10012.071
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_waiting": {
+   "values": {
+    "med": 101.931,
+    "p(90)": 249.09660000000002,
+    "p(95)": 324.97519999999986,
+    "p(99)": 3514.030519999997,
+    "max": 10012.067,
+    "avg": 201.74319313988607,
+    "min": 0.599
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "vus": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 719,
+    "min": 347,
+    "max": 1125
+   }
+  },
+  "vus_max": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "min": 485,
+    "max": 2000,
+    "value": 2000
+   }
+  },
+  "http_req_duration{phase:measure,name:movies}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 10006.502,
+    "avg": 212.87457020110472,
+    "min": 0.878,
+    "med": 108.532,
+    "p(90)": 241.2142,
+    "p(95)": 306.0687999999998,
+    "p(99)": 3955.4822799999974
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "iterations{phase:measure}": {
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "rate": 3415.584601042994,
+    "count": 257120
+   }
+  },
+  "http_reqs{phase:measure}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 257120,
+    "rate": 3415.584601042994
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_receiving": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 0.03406946413634069,
+    "min": 0,
+    "med": 0.019,
+    "p(90)": 0.055,
+    "p(95)": 0.071,
+    "p(99)": 0.157,
+    "max": 108.551
+   }
+  },
+  "data_received": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "rate": 22930688.420561124,
+    "count": 1726187255
+   }
+  },
+  "dropped_iterations{scenario:measure_browse}": {
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 102882,
+    "rate": 1366.685496750565
+   }
+  },
+  "http_req_duration{phase:measure,name:showtimes}": {
+   "contains": "time",
+   "values": {
+    "avg": 255.77713619960065,
+    "min": 0.884,
+    "med": 142.815,
+    "p(90)": 318.1679,
+    "p(95)": 403.2304999999998,
+    "p(99)": 4049.180579999966,
+    "max": 10005.834
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend"
+  },
+  "http_reqs{phase:measure,kind:read}": {
+   "contains": "default",
+   "values": {
+    "count": 257120,
+    "rate": 3415.584601042994
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter"
+  },
+  "http_req_blocked": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 0.001,
+    "p(90)": 0.004,
+    "p(95)": 0.005,
+    "p(99)": 0.028,
+    "max": 11.246,
+    "avg": 0.005184348259992203,
+    "min": 0
+   }
+  },
+  "http_req_connecting": {
+   "contains": "time",
+   "values": {
+    "med": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "max": 11.136,
+    "avg": 0.0022925865586426587,
+    "min": 0
+   },
+   "type": "trend"
+  },
+  "http_req_failed": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "passes": 277,
+    "fails": 340388,
+    "rate": 0.000813115524048552
+   }
+  },
+  "http_req_failed{phase:measure}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0.0010773179838207841,
+    "passes": 277,
+    "fails": 256843
+   },
+   "thresholds": {
+    "rate<0.01": {
+     "ok": true
+    }
+   }
+  },
+  "iterations": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 340659,
+    "rate": 4525.317496136844
+   }
+  },
+  "data_sent": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "count": 28791311,
+    "rate": 382464.05762072094
+   }
+  },
+  "iterations{scenario:measure_browse}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 257120,
+    "rate": 3415.584601042994
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  }
+ },
+ "setup_data": {
+  "t0": 1797253108444,
+  "hot": null,
+  "movies": [
+   3,
+   2,
+   4,
+   5,
+   1
+  ],
+  "shows": [
+   {
+    "showId": 4,
+    "movieId": 3
+   },
+   {
+    "movieId": 3,
+    "showId": 9
+   },
+   {
+    "movieId": 3,
+    "showId": 14
+   },
+   {
+    "movieId": 3,
+    "showId": 19
+   },
+   {
+    "movieId": 3,
+    "showId": 24
+   },
+   {
+    "movieId": 3,
+    "showId": 29
+   },
+   {
+    "movieId": 3,
+    "showId": 34
+   },
+   {
+    "movieId": 3,
+    "showId": 39
+   },
+   {
+    "movieId": 3,
+    "showId": 44
+   },
+   {
+    "movieId": 3,
+    "showId": 49
+   },
+   {
+    "movieId": 3,
+    "showId": 54
+   },
+   {
+    "movieId": 3,
+    "showId": 59
+   },
+   {
+    "movieId": 3,
+    "showId": 64
+   },
+   {
+    "movieId": 3,
+    "showId": 69
+   },
+   {
+    "movieId": 3,
+    "showId": 74
+   },
+   {
+    "movieId": 3,
+    "showId": 79
+   },
+   {
+    "movieId": 3,
+    "showId": 84
+   },
+   {
+    "movieId": 3,
+    "showId": 89
+   },
+   {
+    "movieId": 3,
+    "showId": 94
+   },
+   {
+    "movieId": 3,
+    "showId": 99
+   },
+   {
+    "showId": 104,
+    "movieId": 3
+   },
+   {
+    "movieId": 3,
+    "showId": 109
+   },
+   {
+    "movieId": 3,
+    "showId": 114
+   },
+   {
+    "movieId": 2,
+    "showId": 3
+   },
+   {
+    "movieId": 2,
+    "showId": 8
+   },
+   {
+    "movieId": 2,
+    "showId": 13
+   },
+   {
+    "movieId": 2,
+    "showId": 18
+   },
+   {
+    "movieId": 2,
+    "showId": 23
+   },
+   {
+    "movieId": 2,
+    "showId": 28
+   },
+   {
+    "movieId": 2,
+    "showId": 33
+   },
+   {
+    "movieId": 2,
+    "showId": 38
+   },
+   {
+    "movieId": 2,
+    "showId": 43
+   },
+   {
+    "movieId": 2,
+    "showId": 48
+   },
+   {
+    "movieId": 2,
+    "showId": 53
+   },
+   {
+    "movieId": 2,
+    "showId": 58
+   },
+   {
+    "movieId": 2,
+    "showId": 63
+   },
+   {
+    "movieId": 2,
+    "showId": 68
+   },
+   {
+    "movieId": 2,
+    "showId": 73
+   },
+   {
+    "movieId": 2,
+    "showId": 78
+   },
+   {
+    "showId": 83,
+    "movieId": 2
+   },
+   {
+    "movieId": 2,
+    "showId": 88
+   },
+   {
+    "movieId": 2,
+    "showId": 93
+   },
+   {
+    "movieId": 2,
+    "showId": 98
+   },
+   {
+    "movieId": 2,
+    "showId": 103
+   },
+   {
+    "movieId": 2,
+    "showId": 108
+   },
+   {
+    "movieId": 2,
+    "showId": 113
+   },
+   {
+    "movieId": 4,
+    "showId": 5
+   },
+   {
+    "movieId": 4,
+    "showId": 10
+   },
+   {
+    "movieId": 4,
+    "showId": 15
+   },
+   {
+    "movieId": 4,
+    "showId": 20
+   },
+   {
+    "movieId": 4,
+    "showId": 25
+   },
+   {
+    "movieId": 4,
+    "showId": 30
+   },
+   {
+    "movieId": 4,
+    "showId": 35
+   },
+   {
+    "movieId": 4,
+    "showId": 40
+   },
+   {
+    "movieId": 4,
+    "showId": 45
+   },
+   {
+    "movieId": 4,
+    "showId": 50
+   },
+   {
+    "movieId": 4,
+    "showId": 55
+   },
+   {
+    "movieId": 4,
+    "showId": 60
+   },
+   {
+    "showId": 65,
+    "movieId": 4
+   },
+   {
+    "movieId": 4,
+    "showId": 70
+   },
+   {
+    "movieId": 4,
+    "showId": 75
+   },
+   {
+    "movieId": 4,
+    "showId": 80
+   },
+   {
+    "movieId": 4,
+    "showId": 85
+   },
+   {
+    "movieId": 4,
+    "showId": 90
+   },
+   {
+    "movieId": 4,
+    "showId": 95
+   },
+   {
+    "movieId": 4,
+    "showId": 100
+   },
+   {
+    "showId": 105,
+    "movieId": 4
+   },
+   {
+    "movieId": 4,
+    "showId": 110
+   },
+   {
+    "movieId": 5,
+    "showId": 1
+   },
+   {
+    "showId": 6,
+    "movieId": 5
+   },
+   {
+    "movieId": 5,
+    "showId": 11
+   },
+   {
+    "movieId": 5,
+    "showId": 16
+   },
+   {
+    "movieId": 5,
+    "showId": 21
+   },
+   {
+    "movieId": 5,
+    "showId": 26
+   },
+   {
+    "movieId": 5,
+    "showId": 31
+   },
+   {
+    "movieId": 5,
+    "showId": 36
+   },
+   {
+    "movieId": 5,
+    "showId": 41
+   },
+   {
+    "movieId": 5,
+    "showId": 46
+   },
+   {
+    "movieId": 5,
+    "showId": 51
+   },
+   {
+    "movieId": 5,
+    "showId": 56
+   },
+   {
+    "movieId": 5,
+    "showId": 61
+   },
+   {
+    "movieId": 5,
+    "showId": 66
+   },
+   {
+    "movieId": 5,
+    "showId": 71
+   },
+   {
+    "movieId": 5,
+    "showId": 76
+   },
+   {
+    "movieId": 5,
+    "showId": 81
+   },
+   {
+    "movieId": 5,
+    "showId": 86
+   },
+   {
+    "movieId": 5,
+    "showId": 91
+   },
+   {
+    "showId": 96,
+    "movieId": 5
+   },
+   {
+    "movieId": 5,
+    "showId": 101
+   },
+   {
+    "movieId": 5,
+    "showId": 106
+   },
+   {
+    "showId": 111,
+    "movieId": 5
+   },
+   {
+    "movieId": 1,
+    "showId": 2
+   },
+   {
+    "movieId": 1,
+    "showId": 7
+   },
+   {
+    "movieId": 1,
+    "showId": 12
+   },
+   {
+    "movieId": 1,
+    "showId": 17
+   },
+   {
+    "movieId": 1,
+    "showId": 22
+   },
+   {
+    "movieId": 1,
+    "showId": 27
+   },
+   {
+    "movieId": 1,
+    "showId": 32
+   },
+   {
+    "movieId": 1,
+    "showId": 37
+   },
+   {
+    "movieId": 1,
+    "showId": 42
+   },
+   {
+    "showId": 47,
+    "movieId": 1
+   },
+   {
+    "movieId": 1,
+    "showId": 52
+   },
+   {
+    "movieId": 1,
+    "showId": 57
+   },
+   {
+    "movieId": 1,
+    "showId": 62
+   },
+   {
+    "movieId": 1,
+    "showId": 67
+   },
+   {
+    "movieId": 1,
+    "showId": 72
+   },
+   {
+    "movieId": 1,
+    "showId": 77
+   },
+   {
+    "movieId": 1,
+    "showId": 82
+   },
+   {
+    "showId": 87,
+    "movieId": 1
+   },
+   {
+    "movieId": 1,
+    "showId": 92
+   },
+   {
+    "movieId": 1,
+    "showId": 97
+   },
+   {
+    "movieId": 1,
+    "showId": 102
+   },
+   {
+    "showId": 107,
+    "movieId": 1
+   },
+   {
+    "movieId": 1,
+    "showId": 112
+   }
+  ]
+ },
+ "root_group": {
+  "name": "",
+  "path": "",
+  "id": "d41d8cd98f00b204e9800998ecf8427e",
+  "groups": [],
+  "checks": []
+ },
+ "options": {
+  "summaryTrendStats": [
+   "avg",
+   "min",
+   "med",
+   "p(90)",
+   "p(95)",
+   "p(99)",
+   "max"
+  ],
+  "summaryTimeUnit": "",
+  "noColor": false
+ }
+}

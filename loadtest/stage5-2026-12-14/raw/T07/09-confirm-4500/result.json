@@ -1,0 +1,135 @@
+{
+ "mode": "mixed",
+ "target_rate": 4500,
+ "warmup_s": 15,
+ "measure_s": 60,
+ "window_utc": [
+  "2026-12-14T12:04:46.318000+00:00",
+  "2026-12-14T12:05:46.318000+00:00"
+ ],
+ "requests_measured": 280998,
+ "read_requests_measured": 241118,
+ "error_rate": 0,
+ "failed_requests": 0,
+ "read_ms": {
+  "avg": 46.47,
+  "p50": 26.62,
+  "p90": 104.54,
+  "p95": 173.15,
+  "p99": 303.84,
+  "max": 387.34
+ },
+ "per_endpoint_ms": {
+  "movies": {
+   "avg": 30.81,
+   "p50": 16.41,
+   "p90": 73.7,
+   "p95": 130.39,
+   "p99": 165.86,
+   "max": 237.65
+  },
+  "showtimes": {
+   "avg": 62.18,
+   "p50": 33.04,
+   "p90": 152.83,
+   "p95": 262.85,
+   "p99": 319.81,
+   "max": 387.34
+  },
+  "show": {
+   "avg": 31.23,
+   "p50": 16.64,
+   "p90": 76.37,
+   "p95": 131.73,
+   "p99": 166.8,
+   "max": 219.03
+  },
+  "seatmap": {
+   "avg": 61.6,
+   "p50": 32.43,
+   "p90": 147.42,
+   "p95": 263.52,
+   "p99": 319.48,
+   "max": 376.92
+  }
+ },
+ "vus_max": 2074,
+ "requests_per_s": 4683.3,
+ "hold_ms": {
+  "avg": 108.18,
+  "p50": 64.72,
+  "p90": 245.5,
+  "p95": 418.97,
+  "p99": 535.86,
+  "max": 697.66
+ },
+ "release_ms": {
+  "avg": 48.12,
+  "p50": 32.59,
+  "p90": 78.88,
+  "p95": 121.41,
+  "p99": 302.61,
+  "max": 379.26
+ },
+ "hold_requests": 26752,
+ "release_requests": 13128,
+ "hold_results": {
+  "won": 13128,
+  "taken": 13248,
+  "active_hold": 376,
+  "other": 0
+ },
+ "dropped_iterations": 2133,
+ "dropped_ratio": 0.0079,
+ "resources_top": {
+  "k6_cpu_avg": 62.1,
+  "postgres_cpu_avg": 350.8,
+  "redis_cpu_avg": 15.7,
+  "api_node_cpu_avg": 90.5,
+  "docker_vm_cpu_avg": 0.1,
+  "machine_busy_pct_avg": 73.4,
+  "k6_cpu_max": 95.4,
+  "postgres_cpu_max": 370.1,
+  "redis_cpu_max": 16.8,
+  "api_node_cpu_max": 112.6,
+  "docker_vm_cpu_max": 2.5,
+  "api_node_mb": 427.0,
+  "postgres_mb": 1530.0,
+  "samples": 58
+ },
+ "resources_pg": {
+  "pg_active_avg": 5.3,
+  "pg_active_max": 9,
+  "pg_conn_max": 13
+ },
+ "power": {
+  "sources": [
+   "AC"
+  ],
+  "lowpowermode": [
+   "0"
+  ],
+  "changed": false
+ },
+ "resources_api": {
+  "api": {
+   "samples": 60,
+   "cpu_pct_avg": 90.75,
+   "cpu_pct_max": 112.46,
+   "event_loop_p99_ms_avg": 0.75,
+   "event_loop_p99_ms_max": 3.57,
+   "pool_waiting_avg": 224.48,
+   "pool_waiting_max": 1124,
+   "pool_total_max": 10,
+   "rss_mb_max": 384.69,
+   "heap_mb_max": 195.93,
+   "cache_hits": 0,
+   "cache_misses": 0,
+   "cache_hit_ratio": null
+  }
+ },
+ "judgement": {
+  "verdict": "pass",
+  "reasons": []
+ }
+}

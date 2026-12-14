@@ -1,0 +1,41 @@
+{
+ "test": "T02",
+ "smoke": false,
+ "started_utc": "2026-12-14T10:45:22.028447+00:00",
+ "base_url": "http://localhost:3100",
+ "power_at_start": [
+  "AC",
+  "0"
+ ],
+ "rows_before": {
+  "users": 1,
+  "bookings": 0,
+  "idempotency_keys": 0,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "result": {
+  "k6_exit": 0,
+  "vus": 300,
+  "holds_won": "5",
+  "unexpected": "0",
+  "http_failed": "0.00%  0 out of 607",
+  "hold_p95": "130.04ms",
+  "race_line": "Race on show 4: single=[361] set=[362,363,364] overlap pool=[365,366,367,368,369,370]"
+ },
+ "sql_proof": {
+  "double_booked": 0,
+  "partial": 0,
+  "orphan": 0
+ },
+ "rows_after": {
+  "users": 301,
+  "bookings": 5,
+  "idempotency_keys": 300,
+  "show_seats_not_available": 10,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "finished_utc": "2026-12-14T10:45:30.249388+00:00"
+}

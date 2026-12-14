@@ -1,0 +1,1124 @@
+{
+ "root_group": {
+  "groups": [],
+  "checks": [],
+  "name": "",
+  "path": "",
+  "id": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ "options": {
+  "summaryTrendStats": [
+   "avg",
+   "min",
+   "med",
+   "p(90)",
+   "p(95)",
+   "p(99)",
+   "max"
+  ],
+  "summaryTimeUnit": "",
+  "noColor": false
+ },
+ "state": {
+  "isStdOutTTY": false,
+  "isStdErrTTY": false,
+  "testRunDurationMs": 75128.421
+ },
+ "metrics": {
+  "http_req_blocked": {
+   "values": {
+    "avg": 0.0038756606980955444,
+    "min": 0,
+    "med": 0.001,
+    "p(90)": 0.002,
+    "p(95)": 0.003,
+    "p(99)": 0.006,
+    "max": 31.066
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_duration{phase:measure,kind:release}": {
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 156.78783877298102,
+    "min": 6.903,
+    "med": 148.96550000000002,
+    "p(90)": 210.9726,
+    "p(95)": 230.08204999999998,
+    "p(99)": 275.79033,
+    "max": 391.275
+   }
+  },
+  "http_req_failed": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 745613
+   }
+  },
+  "http_req_duration{phase:measure,kind:hold}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 626.03,
+    "avg": 256.58226747560735,
+    "min": 75.826,
+    "med": 247.1255,
+    "p(90)": 354.99850000000004,
+    "p(95)": 389.94865,
+    "p(99)": 466.8206599999999
+   },
+   "thresholds": {
+    "p(95)<500": {
+     "ok": true
+    }
+   }
+  },
+  "iteration_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 225.8620397999999,
+    "p(99)": 439.9603449999999,
+    "max": 822.327666,
+    "avg": 49.94731410445684,
+    "min": 0.134041,
+    "med": 14.2944585,
+    "p(90)": 152.83352040000003
+   }
+  },
+  "vus_max": {
+   "values": {
+    "value": 1745,
+    "min": 624,
+    "max": 1745
+   },
+   "type": "gauge",
+   "contains": "default"
+  },
+  "http_req_duration{phase:measure,name:seatmap}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 224.17287999999996,
+    "max": 343.659,
+    "avg": 88.71589690584483,
+    "min": 6.861,
+    "med": 82.972,
+    "p(90)": 154.9343,
+    "p(95)": 176.90829999999997
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 745613,
+    "rate": 9924.51312133926
+   }
+  },
+  "http_req_receiving": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0.006,
+    "med": 0.012,
+    "p(90)": 0.028,
+    "p(95)": 0.037,
+    "p(99)": 0.058,
+    "max": 8.634,
+    "avg": 0.015555151264866516
+   }
+  },
+  "http_req_duration{phase:measure,name:show}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 34.41074999999999,
+    "p(99)": 48.18664999999997,
+    "max": 104.366,
+    "avg": 9.989684129039986,
+    "min": 0.121,
+    "med": 4.069,
+    "p(90)": 26.6765
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "iterations{scenario:measure_book}": {
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 47552,
+    "rate": 632.9428912129006
+   }
+  },
+  "dropped_iterations{scenario:measure_browse}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1680,
+    "rate": 22.361710490361563
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "iterations{phase:measure}": {
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 585873,
+    "rate": 7798.287148880714
+   }
+  },
+  "hold_result{phase:measure,result:taken}": {
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 36037,
+    "rate": 479.6720005602141
+   }
+  },
+  "hold_result{phase:measure,result:won}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 9682,
+    "rate": 128.87266724266706
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{phase:measure,kind:read}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 184.07559999999998,
+    "max": 343.659,
+    "avg": 30.53607368466028,
+    "min": 0.117,
+    "med": 11.492,
+    "p(90)": 96.845,
+    "p(95)": 127.994
+   },
+   "thresholds": {
+    "p(95)<200": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{phase:measure,name:showtimes}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 43.804,
+    "p(99)": 61.692569999999996,
+    "max": 137.27,
+    "avg": 13.147551184685573,
+    "min": 0.173,
+    "med": 5.67,
+    "p(90)": 34.380700000000004
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "vus": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 525,
+    "min": 321,
+    "max": 802
+   }
+  },
+  "hold_result{phase:measure,result:active_hold}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1833,
+    "rate": 24.39822341001949
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "hold_result{phase:measure,result:other}": {
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 0,
+    "rate": 0
+   }
+  },
+  "hold_result": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 60720,
+    "rate": 808.2161077230679
+   }
+  },
+  "http_reqs{phase:measure}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 595555,
+    "rate": 7927.1598161233815
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "dropped_iterations": {
+   "values": {
+    "count": 16809,
+    "rate": 223.73689978124256
+   },
+   "type": "counter",
+   "contains": "default"
+  },
+  "dropped_iterations{scenario:measure_book}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 12448,
+    "rate": 165.68962630001235
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{phase:measure,kind:read}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "rate": 7165.3442576678135,
+    "count": 538321
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 14.931,
+    "p(90)": 158.123,
+    "p(95)": 224.6293999999998,
+    "p(99)": 331.45451999999995,
+    "max": 626.03,
+    "avg": 49.08119634314458,
+    "min": 0.117
+   }
+  },
+  "http_req_duration{expected_response:true}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 14.931,
+    "p(90)": 158.123,
+    "p(95)": 224.6293999999998,
+    "p(99)": 331.45451999999995,
+    "max": 626.03,
+    "avg": 49.08119634314458,
+    "min": 0.117
+   }
+  },
+  "http_req_sending": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 0.008437182559840627,
+    "min": 0.001,
+    "med": 0.003,
+    "p(90)": 0.006,
+    "p(95)": 0.01,
+    "p(99)": 0.037,
+    "max": 9.47
+   }
+  },
+  "http_reqs{phase:measure,kind:release}": {
+   "contains": "default",
+   "values": {
+    "count": 9682,
+    "rate": 128.87266724266706
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter"
+  },
+  "http_reqs{phase:measure,kind:hold}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 47552,
+    "rate": 632.9428912129006
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "iterations{scenario:measure_browse}": {
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 538321,
+    "rate": 7165.3442576678135
+   }
+  },
+  "iterations": {
+   "contains": "default",
+   "values": {
+    "count": 733194,
+    "rate": 9759.209500756046
+   },
+   "type": "counter"
+  },
+  "data_received": {
+   "values": {
+    "count": 3463500977,
+    "rate": 46101075.07783239
+   },
+   "type": "counter",
+   "contains": "data"
+  },
+  "http_req_duration{phase:measure,name:movies}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 34.389,
+    "p(99)": 48.21291999999998,
+    "max": 100.965,
+    "avg": 9.965809717079894,
+    "min": 0.117,
+    "med": 4.067,
+    "p(90)": 26.669800000000006
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_waiting": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0.106,
+    "med": 14.906,
+    "p(90)": 158.09380000000002,
+    "p(95)": 224.60979999999992,
+    "p(99)": 331.4344,
+    "max": 625.993,
+    "avg": 49.05720400931795
+   }
+  },
+  "http_req_failed{phase:measure}": {
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 595555
+   },
+   "thresholds": {
+    "rate<0.01": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "http_req_connecting": {
+   "values": {
+    "max": 31.046,
+    "avg": 0.00252371940939871,
+    "min": 0,
+    "med": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_req_tls_handshaking": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 0,
+    "min": 0,
+    "med": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "max": 0
+   }
+  },
+  "data_sent": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "count": 86805662,
+    "rate": 1155430.4062905833
+   }
+  }
+ },
+ "setup_data": {
+  "hot": {
+   "movieId": 1,
+   "seatIds": [
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727,
+    728,
+    729,
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    736,
+    737,
+    738,
+    739,
+    740,
+    741,
+    742,
+    743,
+    744,
+    745,
+    746,
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760,
+    761,
+    762,
+    763,
+    764,
+    765,
+    766,
+    767,
+    768,
+    769,
+    770,
+    771,
+    772,
+    773,
+    774,
+    775,
+    776,
+    777,
+    778,
+    779,
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786,
+    787,
+    788,
+    789,
+    790,
+    791,
+    792,
+    793,
+    794,
+    795,
+    796,
+    797,
+    798,
+    799,
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810,
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818,
+    819,
+    820,
+    821,
+    822,
+    823,
+    824,
+    825,
+    826,
+    827,
+    828,
+    829,
+    830,
+    831,
+    832,
+    833,
+    834,
+    835,
+    836,
+    837,
+    838,
+    839,
+    840
+   ],
+   "showId": 7
+  },
+  "movies": [
+   3,
+   2,
+   4,
+   5,
+   1
+  ],
+  "shows": [
+   {
+    "movieId": 3,
+    "showId": 4
+   },
+   {
+    "movieId": 3,
+    "showId": 9
+   },
+   {
+    "movieId": 3,
+    "showId": 14
+   },
+   {
+    "showId": 19,
+    "movieId": 3
+   },
+   {
+    "movieId": 3,
+    "showId": 24
+   },
+   {
+    "movieId": 3,
+    "showId": 29
+   },
+   {
+    "movieId": 3,
+    "showId": 34
+   },
+   {
+    "movieId": 3,
+    "showId": 39
+   },
+   {
+    "movieId": 3,
+    "showId": 44
+   },
+   {
+    "movieId": 3,
+    "showId": 49
+   },
+   {
+    "movieId": 3,
+    "showId": 54
+   },
+   {
+    "showId": 59,
+    "movieId": 3
+   },
+   {
+    "movieId": 3,
+    "showId": 64
+   },
+   {
+    "movieId": 3,
+    "showId": 69
+   },
+   {
+    "movieId": 3,
+    "showId": 74
+   },
+   {
+    "movieId": 3,
+    "showId": 79
+   },
+   {
+    "movieId": 3,
+    "showId": 84
+   },
+   {
+    "movieId": 3,
+    "showId": 89
+   },
+   {
+    "movieId": 3,
+    "showId": 94
+   },
+   {
+    "movieId": 3,
+    "showId": 99
+   },
+   {
+    "movieId": 3,
+    "showId": 104
+   },
+   {
+    "movieId": 3,
+    "showId": 109
+   },
+   {
+    "movieId": 3,
+    "showId": 114
+   },
+   {
+    "showId": 3,
+    "movieId": 2
+   },
+   {
+    "movieId": 2,
+    "showId": 8
+   },
+   {
+    "movieId": 2,
+    "showId": 13
+   },
+   {
+    "movieId": 2,
+    "showId": 18
+   },
+   {
+    "showId": 23,
+    "movieId": 2
+   },
+   {
+    "movieId": 2,
+    "showId": 28
+   },
+   {
+    "movieId": 2,
+    "showId": 33
+   },
+   {
+    "movieId": 2,
+    "showId": 38
+   },
+   {
+    "movieId": 2,
+    "showId": 43
+   },
+   {
+    "movieId": 2,
+    "showId": 48
+   },
+   {
+    "movieId": 2,
+    "showId": 53
+   },
+   {
+    "movieId": 2,
+    "showId": 58
+   },
+   {
+    "showId": 63,
+    "movieId": 2
+   },
+   {
+    "movieId": 2,
+    "showId": 68
+   },
+   {
+    "movieId": 2,
+    "showId": 73
+   },
+   {
+    "movieId": 2,
+    "showId": 78
+   },
+   {
+    "movieId": 2,
+    "showId": 83
+   },
+   {
+    "movieId": 2,
+    "showId": 88
+   },
+   {
+    "movieId": 2,
+    "showId": 93
+   },
+   {
+    "movieId": 2,
+    "showId": 98
+   },
+   {
+    "movieId": 2,
+    "showId": 103
+   },
+   {
+    "movieId": 2,
+    "showId": 108
+   },
+   {
+    "movieId": 2,
+    "showId": 113
+   },
+   {
+    "movieId": 4,
+    "showId": 5
+   },
+   {
+    "movieId": 4,
+    "showId": 10
+   },
+   {
+    "movieId": 4,
+    "showId": 15
+   },
+   {
+    "movieId": 4,
+    "showId": 20
+   },
+   {
+    "movieId": 4,
+    "showId": 25
+   },
+   {
+    "movieId": 4,
+    "showId": 30
+   },
+   {
+    "movieId": 4,
+    "showId": 35
+   },
+   {
+    "movieId": 4,
+    "showId": 40
+   },
+   {
+    "movieId": 4,
+    "showId": 45
+   },
+   {
+    "movieId": 4,
+    "showId": 50
+   },
+   {
+    "movieId": 4,
+    "showId": 55
+   },
+   {
+    "movieId": 4,
+    "showId": 60
+   },
+   {
+    "movieId": 4,
+    "showId": 65
+   },
+   {
+    "movieId": 4,
+    "showId": 70
+   },
+   {
+    "movieId": 4,
+    "showId": 75
+   },
+   {
+    "movieId": 4,
+    "showId": 80
+   },
+   {
+    "movieId": 4,
+    "showId": 85
+   },
+   {
+    "movieId": 4,
+    "showId": 90
+   },
+   {
+    "movieId": 4,
+    "showId": 95
+   },
+   {
+    "movieId": 4,
+    "showId": 100
+   },
+   {
+    "movieId": 4,
+    "showId": 105
+   },
+   {
+    "movieId": 4,
+    "showId": 110
+   },
+   {
+    "movieId": 5,
+    "showId": 1
+   },
+   {
+    "movieId": 5,
+    "showId": 6
+   },
+   {
+    "movieId": 5,
+    "showId": 11
+   },
+   {
+    "movieId": 5,
+    "showId": 16
+   },
+   {
+    "movieId": 5,
+    "showId": 21
+   },
+   {
+    "movieId": 5,
+    "showId": 26
+   },
+   {
+    "movieId": 5,
+    "showId": 31
+   },
+   {
+    "movieId": 5,
+    "showId": 36
+   },
+   {
+    "movieId": 5,
+    "showId": 41
+   },
+   {
+    "movieId": 5,
+    "showId": 46
+   },
+   {
+    "movieId": 5,
+    "showId": 51
+   },
+   {
+    "movieId": 5,
+    "showId": 56
+   },
+   {
+    "movieId": 5,
+    "showId": 61
+   },
+   {
+    "showId": 66,
+    "movieId": 5
+   },
+   {
+    "movieId": 5,
+    "showId": 71
+   },
+   {
+    "movieId": 5,
+    "showId": 76
+   },
+   {
+    "movieId": 5,
+    "showId": 81
+   },
+   {
+    "movieId": 5,
+    "showId": 86
+   },
+   {
+    "movieId": 5,
+    "showId": 91
+   },
+   {
+    "movieId": 5,
+    "showId": 96
+   },
+   {
+    "movieId": 5,
+    "showId": 101
+   },
+   {
+    "movieId": 5,
+    "showId": 106
+   },
+   {
+    "movieId": 5,
+    "showId": 111
+   },
+   {
+    "movieId": 1,
+    "showId": 2
+   },
+   {
+    "showId": 7,
+    "movieId": 1
+   },
+   {
+    "movieId": 1,
+    "showId": 12
+   },
+   {
+    "showId": 17,
+    "movieId": 1
+   },
+   {
+    "showId": 22,
+    "movieId": 1
+   },
+   {
+    "movieId": 1,
+    "showId": 27
+   },
+   {
+    "showId": 32,
+    "movieId": 1
+   },
+   {
+    "movieId": 1,
+    "showId": 37
+   },
+   {
+    "movieId": 1,
+    "showId": 42
+   },
+   {
+    "movieId": 1,
+    "showId": 47
+   },
+   {
+    "movieId": 1,
+    "showId": 52
+   },
+   {
+    "movieId": 1,
+    "showId": 57
+   },
+   {
+    "movieId": 1,
+    "showId": 62
+   },
+   {
+    "movieId": 1,
+    "showId": 67
+   },
+   {
+    "movieId": 1,
+    "showId": 72
+   },
+   {
+    "movieId": 1,
+    "showId": 77
+   },
+   {
+    "movieId": 1,
+    "showId": 82
+   },
+   {
+    "movieId": 1,
+    "showId": 87
+   },
+   {
+    "movieId": 1,
+    "showId": 92
+   },
+   {
+    "movieId": 1,
+    "showId": 97
+   },
+   {
+    "movieId": 1,
+    "showId": 102
+   },
+   {
+    "movieId": 1,
+    "showId": 107
+   },
+   {
+    "movieId": 1,
+    "showId": 112
+   }
+  ],
+  "t0": 1797248315767
+ }
+}

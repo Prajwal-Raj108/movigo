@@ -1,0 +1,47 @@
+{
+ "test": "T08",
+ "smoke": false,
+ "started_utc": "2026-12-14T12:06:18.713139+00:00",
+ "base_url": "http://localhost:3100",
+ "power_at_start": [
+  "AC",
+  "0"
+ ],
+ "result": {
+  "cache_on": {
+   "requests_per_s": 3250.0,
+   "read_ms": {
+    "avg": 0.28,
+    "p50": 0.28,
+    "p90": 0.33,
+    "p95": 0.34,
+    "p99": 0.42,
+    "max": 9.17
+   },
+   "hold_ms": null,
+   "error_rate": 0,
+   "verdict": {
+    "verdict": "pass",
+    "reasons": []
+   }
+  },
+  "cache_off": {
+   "requests_per_s": 3250.0,
+   "read_ms": {
+    "avg": 0.67,
+    "p50": 0.62,
+    "p90": 1.1,
+    "p95": 1.36,
+    "p99": 1.6,
+    "max": 13.86
+   },
+   "hold_ms": null,
+   "error_rate": 0,
+   "verdict": {
+    "verdict": "pass",
+    "reasons": []
+   }
+  }
+ },
+ "finished_utc": "2026-12-14T12:11:27.387748+00:00"
+}

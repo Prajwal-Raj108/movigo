@@ -1,0 +1,100 @@
+{
+ "test": "T14",
+ "smoke": false,
+ "started_utc": "2026-12-14T12:53:36.023819+00:00",
+ "base_url": "http://localhost:8080",
+ "power_at_start": [
+  "AC",
+  "0"
+ ],
+ "rows_before": {
+  "users": 1,
+  "bookings": 0,
+  "idempotency_keys": 0,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "result": {
+  "mode": "browse",
+  "stop_reason": "target failed",
+  "breaking_point": 4500,
+  "safe_limit": 4000,
+  "gap_left": 500,
+  "granularity": 500,
+  "confirmations": [
+   {
+    "rate": 4000,
+    "verdict": "pass"
+   }
+  ],
+  "steps": [
+   {
+    "label": "up",
+    "target_rate": 1000,
+    "requests_per_s": 1000.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 2000,
+    "requests_per_s": 1999.8,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 4000,
+    "requests_per_s": 3997.1,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 6000,
+    "requests_per_s": 4285.3,
+    "verdict": "fail",
+    "reasons": [
+     "read p95 342.9 ms \u2265 200.0",
+     "dropped 28.58% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "refine",
+    "target_rate": 5000,
+    "requests_per_s": 4870.2,
+    "verdict": "fail",
+    "reasons": [
+     "dropped 2.60% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "refine",
+    "target_rate": 4500,
+    "requests_per_s": 4313.6,
+    "verdict": "fail",
+    "reasons": [
+     "read p95 223.82 ms \u2265 200.0",
+     "dropped 4.14% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "confirm",
+    "target_rate": 4000,
+    "requests_per_s": 3984.6,
+    "verdict": "pass",
+    "reasons": []
+   }
+  ]
+ },
+ "rows_after": {
+  "users": 1,
+  "bookings": 0,
+  "idempotency_keys": 0,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "finished_utc": "2026-12-14T13:04:39.874188+00:00"
+}

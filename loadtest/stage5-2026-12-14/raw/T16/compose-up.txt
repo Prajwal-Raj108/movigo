@@ -1,0 +1,178 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.45kB done
+#1 DONE 0.0s
+
+#2 [api3 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.02kB done
+#2 DONE 0.0s
+
+#3 [nginx internal] load build definition from nginx.Dockerfile
+#3 transferring dockerfile: 770B done
+#3 DONE 0.0s
+
+#4 [nginx internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 DONE 1.4s
+
+#5 [nginx internal] load metadata for docker.io/library/nginx:1.29-alpine
+#5 DONE 1.5s
+
+#6 [api1 internal] load .dockerignore
+#6 transferring context: 214B done
+#6 DONE 0.0s
+
+#7 [nginx internal] load .dockerignore
+#7 transferring context: 291B done
+#7 DONE 0.0s
+
+#8 [setup internal] load build context
+#8 transferring context: 2.68kB done
+#8 DONE 0.0s
+
+#9 [api2 1/5] FROM docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#9 resolve docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 0.0s done
+#9 DONE 0.0s
+
+#10 [nginx stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#10 resolve docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de done
+#10 DONE 0.0s
+
+#11 [setup 4/5] RUN npm ci --omit=dev && npm cache clean --force
+#11 CACHED
+
+#12 [setup 3/5] COPY package.json package-lock.json ./
+#12 CACHED
+
+#13 [api1 5/5] COPY src ./src
+#13 CACHED
+
+#14 [nginx internal] load build context
+#14 transferring context: 1.35kB done
+#14 DONE 0.0s
+
+#15 [nginx build 6/6] RUN npm run build
+#15 CACHED
+
+#16 [nginx build 4/6] RUN npm ci
+#16 CACHED
+
+#17 [nginx stage-1 2/3] COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+#17 CACHED
+
+#18 [nginx build 3/6] COPY frontend/package.json frontend/package-lock.json ./
+#18 CACHED
+
+#19 [nginx build 5/6] COPY frontend/ ./
+#19 CACHED
+
+#20 [nginx 2/5] WORKDIR /app
+#20 CACHED
+
+#21 [nginx stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#21 CACHED
+
+#22 [api1] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:0db047e551f958e87cd8ce9a9f46709b8245579a5be12744281eddc224f2af3b done
+#22 exporting config sha256:de847e76eb5106d9bbf8fa7641fcffccc5774b4fe47187e7c58ea8d96e068247 done
+#22 exporting attestation manifest sha256:f5859e36b429bca2f44dd0e37d8050fb0b748f748d5d10dd9bd2343f625fe6bd 0.0s done
+#22 exporting manifest list sha256:9be2a08a244730eac88376f621c84c41872c7d18963d9da61b7a8951e3662aa7 done
+#22 naming to docker.io/library/marquee-api:latest done
+#22 unpacking to docker.io/library/marquee-api:latest done
+#22 DONE 0.1s
+
+#23 [api3] exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:e78993977447d464571558a4457fa31c5520ae89c69ee8d6b5a461500a67fb62 done
+#23 exporting config sha256:5c7dfdec50aaccdaf3979e3aa7e943204f0795f8c49fe6b0865f2e32bcaeb71b done
+#23 exporting attestation manifest sha256:d20bf50adbd237640db3f138b25eaa3b7c6b9302a063a9d4c27cd1a600aa44bb 0.0s done
+#23 exporting manifest list sha256:2e69006f6b0286106f6b93106d005402a0240125808d428d93b8f261fe165fa7 done
+#23 naming to docker.io/library/marquee-api:latest done
+#23 unpacking to docker.io/library/marquee-api:latest done
+#23 DONE 0.1s
+
+#24 [nginx] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:50116c80de4157808178d05eb079a64a29d1bc5dd6e5ea40cee797041fe2dfc9 done
+#24 exporting config sha256:4a784984d223f47f2feea63115cd0aaca11f5504215058d4195bf843d44c7e4e done
+#24 exporting attestation manifest sha256:81cda731e6f533cd24d16b38a245688174be9651f23ffaf9dcf18ba02aac448a 0.0s done
+#24 exporting manifest list sha256:5405e486a9409a6d4bd43b901a2280587cd314970ed8d728255bcd6ead6466b6 done
+#24 naming to docker.io/library/marquee-nginx:latest done
+#24 unpacking to docker.io/library/marquee-nginx:latest done
+#24 DONE 0.1s
+
+#25 [api2] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:689d2f3ec2925b122bb7e04c494557207e25574295661b0c636b2c5529febc53 done
+#25 exporting config sha256:e690014a3200c87bd4756c101c3e578e9c8ba5d4d610463c3198088f6bb3b98a done
+#25 exporting attestation manifest sha256:0406f82afdf4f3b6e31182c97c1e0fa568a90103b0f2230cfe384018c39adb43 0.0s done
+#25 exporting manifest list sha256:e9efb8cac670f48c31c40d6ad362ecb9db436b0ee30f8be6e47956416c013d52 done
+#25 naming to docker.io/library/marquee-api:latest done
+#25 unpacking to docker.io/library/marquee-api:latest done
+#25 DONE 0.1s
+
+#26 [setup] exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:7009f534878afb4e5b030eb090046fe08bca599020cda23ee54909a0ad8ace7c done
+#26 exporting config sha256:67cb5da04de8aee91740c1b8fabfa4f6eae3fc36ab3e5e327329bc881ded534f done
+#26 exporting attestation manifest sha256:4a60e1aa3bdb1810d59b430e742538b55d777100036044a30691ead3b238e037 0.0s done
+#26 exporting manifest list sha256:ca9098a27f1fb950be42c28e6783aa35f125ffcf7071444659985303078f821e done
+#26 naming to docker.io/library/marquee-api:latest done
+#26 unpacking to docker.io/library/marquee-api:latest done
+#26 DONE 0.1s
+
+#27 [setup] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#28 [nginx] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#29 [api1] resolving provenance for metadata file
+#29 DONE 0.0s
+
+#30 [api3] resolving provenance for metadata file
+#30 DONE 0.0s
+
+#31 [api2] resolving provenance for metadata file
+#31 DONE 0.0s
+ Image marquee-api Building 
+ Image marquee-nginx Building 
+ Image marquee-api Building 
+ Image marquee-api Building 
+ Image marquee-api Building 
+ Image marquee-api Built 
+ Image marquee-api Built 
+ Image marquee-api Built 
+ Image marquee-nginx Built 
+ Image marquee-api Built 
+ Container marquee-postgres-1 Running 
+ Container marquee-redis-1 Running 
+ Container marquee-setup-1 Recreate 
+ Container marquee-setup-1 Recreated 
+ Container marquee-api1-1 Recreate 
+ Container marquee-api3-1 Recreate 
+ Container marquee-api2-1 Recreate 
+ Container marquee-api2-1 Recreated 
+ Container marquee-api1-1 Recreated 
+ Container marquee-api3-1 Recreated 
+ Container marquee-postgres-1 Waiting 
+ Container marquee-redis-1 Waiting 
+ Container marquee-redis-1 Healthy 
+ Container marquee-postgres-1 Healthy 
+ Container marquee-setup-1 Starting 
+ Container marquee-setup-1 Started 
+ Container marquee-setup-1 Waiting 
+ Container marquee-setup-1 Exited 
+ Container marquee-api2-1 Starting 
+ Container marquee-api3-1 Starting 
+ Container marquee-api1-1 Starting 
+ Container marquee-api2-1 Started 
+ Container marquee-api2-1 Waiting 
+ Container marquee-api3-1 Started 
+ Container marquee-api3-1 Waiting 
+ Container marquee-api1-1 Started 
+ Container marquee-api1-1 Waiting 
+ Container marquee-api2-1 Healthy 
+ Container marquee-api3-1 Healthy 
+ Container marquee-api1-1 Healthy 
+ Container marquee-nginx-1 Starting 
+ Container marquee-nginx-1 Started 

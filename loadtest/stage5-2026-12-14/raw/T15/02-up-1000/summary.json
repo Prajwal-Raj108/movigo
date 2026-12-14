@@ -1,0 +1,1124 @@
+{
+ "root_group": {
+  "checks": [],
+  "name": "",
+  "path": "",
+  "id": "d41d8cd98f00b204e9800998ecf8427e",
+  "groups": []
+ },
+ "options": {
+  "summaryTimeUnit": "",
+  "noColor": false,
+  "summaryTrendStats": [
+   "avg",
+   "min",
+   "med",
+   "p(90)",
+   "p(95)",
+   "p(99)",
+   "max"
+  ]
+ },
+ "state": {
+  "isStdOutTTY": false,
+  "isStdErrTTY": false,
+  "testRunDurationMs": 75045.838
+ },
+ "metrics": {
+  "data_sent": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "rate": 152379.90946280057,
+    "count": 11435478
+   }
+  },
+  "http_req_duration{phase:measure,name:showtimes}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 18.231,
+    "avg": 0.9567274344152976,
+    "min": 0.588,
+    "med": 0.752,
+    "p(90)": 1.344,
+    "p(95)": 1.9490499999999982,
+    "p(99)": 4.204
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 4.726,
+    "p(99)": 7.665119999999998,
+    "max": 53.011,
+    "avg": 1.5711462719856422,
+    "min": 0.48,
+    "med": 0.79,
+    "p(90)": 4.036
+   }
+  },
+  "dropped_iterations{scenario:measure_browse}": {
+   "contains": "default",
+   "values": {
+    "count": 0,
+    "rate": 0
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter"
+  },
+  "http_req_sending": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 0.007,
+    "p(90)": 0.015,
+    "p(95)": 0.017,
+    "p(99)": 0.024,
+    "max": 5.797,
+    "avg": 0.008322314750836609,
+    "min": 0.001
+   }
+  },
+  "http_req_failed": {
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 82497
+   },
+   "type": "rate",
+   "contains": "default"
+  },
+  "iteration_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0.517416,
+    "med": 0.810042,
+    "p(90)": 6.8093911000000045,
+    "p(95)": 7.789127699999998,
+    "p(99)": 11.669918759999998,
+    "max": 60.88625,
+    "avg": 1.7949052110954007
+   }
+  },
+  "http_req_duration{expected_response:true}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 53.011,
+    "avg": 1.5711462719856422,
+    "min": 0.48,
+    "med": 0.79,
+    "p(90)": 4.036,
+    "p(95)": 4.726,
+    "p(99)": 7.665119999999998
+   }
+  },
+  "http_reqs{phase:measure,kind:hold}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 6001,
+    "rate": 79.96446118704144
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_connecting": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 0,
+    "p(99)": 0,
+    "max": 2.322,
+    "avg": 0.00019394644653744994,
+    "min": 0,
+    "med": 0,
+    "p(90)": 0
+   }
+  },
+  "http_req_duration{phase:measure,kind:read}": {
+   "values": {
+    "min": 0.492,
+    "med": 0.738,
+    "p(90)": 1.659,
+    "p(95)": 2.042,
+    "p(99)": 4.196,
+    "max": 23.238,
+    "avg": 0.9693250124997734
+   },
+   "thresholds": {
+    "p(95)<200": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time"
+  },
+  "http_reqs{phase:measure,kind:release}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "rate": 79.81788410437898,
+    "count": 5990
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_receiving": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 0.026925573051136634,
+    "min": 0.008,
+    "med": 0.024,
+    "p(90)": 0.042,
+    "p(95)": 0.053,
+    "p(99)": 0.072,
+    "max": 0.918
+   }
+  },
+  "hold_result": {
+   "contains": "default",
+   "values": {
+    "count": 7502,
+    "rate": 99.96557037580152
+   },
+   "type": "counter"
+  },
+  "dropped_iterations{scenario:measure_book}": {
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "count": 0
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter"
+  },
+  "data_received": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "count": 367142801,
+    "rate": 4892247.335555105
+   }
+  },
+  "http_req_duration{phase:measure,kind:release}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 3.1883886477462444,
+    "min": 2.489,
+    "med": 2.8795,
+    "p(90)": 3.8254000000000006,
+    "p(95)": 4.917549999999999,
+    "p(99)": 8.368379999999997,
+    "max": 21.641
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{phase:measure}": {
+   "contains": "default",
+   "values": {
+    "count": 65992,
+    "rate": 879.3558944601298
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter"
+  },
+  "iterations{scenario:measure_book}": {
+   "values": {
+    "count": 6001,
+    "rate": 79.96446118704144
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default"
+  },
+  "http_reqs{phase:measure,kind:read}": {
+   "contains": "default",
+   "values": {
+    "count": 54001,
+    "rate": 719.5735491687094
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter"
+  },
+  "hold_result{phase:measure,result:other}": {
+   "contains": "default",
+   "values": {
+    "count": 0,
+    "rate": 0
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter"
+  },
+  "hold_result{phase:measure,result:active_hold}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 1,
+    "rate": 0.013325189332951416
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_waiting": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0.456,
+    "med": 0.754,
+    "p(90)": 3.996,
+    "p(95)": 4.685,
+    "p(99)": 7.606039999999999,
+    "max": 52.934,
+    "avg": 1.5358983841836682
+   }
+  },
+  "iterations{scenario:measure_browse}": {
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 54001,
+    "rate": 719.5735491687094
+   }
+  },
+  "http_reqs": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 82497,
+    "rate": 1099.288144400493
+   }
+  },
+  "http_req_duration{phase:measure,kind:hold}": {
+   "contains": "time",
+   "values": {
+    "avg": 5.137490918180295,
+    "min": 2.799,
+    "med": 4.587,
+    "p(90)": 6.675,
+    "p(95)": 8.71,
+    "p(99)": 13.608,
+    "max": 45.409
+   },
+   "thresholds": {
+    "p(95)<500": {
+     "ok": true
+    }
+   },
+   "type": "trend"
+  },
+  "dropped_iterations": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 0,
+    "rate": 0
+   }
+  },
+  "hold_result{phase:measure,result:won}": {
+   "values": {
+    "rate": 79.81788410437898,
+    "count": 5990
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default"
+  },
+  "iterations": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 75004,
+    "rate": 999.442500728688
+   }
+  },
+  "http_req_duration{phase:measure,name:show}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 3.6756099999999963,
+    "max": 13.552,
+    "avg": 0.8261960653303659,
+    "min": 0.492,
+    "med": 0.648,
+    "p(90)": 1.171,
+    "p(95)": 1.7196499999999983
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{phase:measure,name:seatmap}": {
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 0.892,
+    "p(90)": 1.968,
+    "p(95)": 2.5468999999999986,
+    "p(99)": 4.92078,
+    "max": 23.238,
+    "avg": 1.277962847838958,
+    "min": 0.616
+   }
+  },
+  "http_req_failed{phase:measure}": {
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 65992
+   },
+   "thresholds": {
+    "rate<0.01": {
+     "ok": true
+    }
+   },
+   "type": "rate"
+  },
+  "hold_result{phase:measure,result:taken}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 10,
+    "rate": 0.13325189332951415
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{phase:measure,name:movies}": {
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(90)": 1.1386000000000003,
+    "p(95)": 1.6797999999999993,
+    "p(99)": 3.616679999999998,
+    "max": 10.406,
+    "avg": 0.8160994454713475,
+    "min": 0.504,
+    "med": 0.645
+   }
+  },
+  "http_req_tls_handshaking": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "max": 0,
+    "avg": 0,
+    "min": 0
+   }
+  },
+  "http_req_blocked": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 0.002,
+    "p(90)": 0.004,
+    "p(95)": 0.004,
+    "p(99)": 0.006,
+    "max": 7.119,
+    "avg": 0.0026066159981587137,
+    "min": 0
+   }
+  },
+  "iterations{phase:measure}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "rate": 799.5380103557508,
+    "count": 60002
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "vus": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "min": 1,
+    "max": 6,
+    "value": 1
+   }
+  },
+  "vus_max": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 80,
+    "min": 80,
+    "max": 80
+   }
+  }
+ },
+ "setup_data": {
+  "movies": [
+   3,
+   2,
+   4,
+   5,
+   1
+  ],
+  "shows": [
+   {
+    "movieId": 3,
+    "showId": 4
+   },
+   {
+    "movieId": 3,
+    "showId": 9
+   },
+   {
+    "movieId": 3,
+    "showId": 14
+   },
+   {
+    "movieId": 3,
+    "showId": 19
+   },
+   {
+    "movieId": 3,
+    "showId": 24
+   },
+   {
+    "movieId": 3,
+    "showId": 29
+   },
+   {
+    "movieId": 3,
+    "showId": 34
+   },
+   {
+    "movieId": 3,
+    "showId": 39
+   },
+   {
+    "showId": 44,
+    "movieId": 3
+   },
+   {
+    "showId": 49,
+    "movieId": 3
+   },
+   {
+    "showId": 54,
+    "movieId": 3
+   },
+   {
+    "movieId": 3,
+    "showId": 59
+   },
+   {
+    "movieId": 3,
+    "showId": 64
+   },
+   {
+    "movieId": 3,
+    "showId": 69
+   },
+   {
+    "movieId": 3,
+    "showId": 74
+   },
+   {
+    "movieId": 3,
+    "showId": 79
+   },
+   {
+    "movieId": 3,
+    "showId": 84
+   },
+   {
+    "movieId": 3,
+    "showId": 89
+   },
+   {
+    "movieId": 3,
+    "showId": 94
+   },
+   {
+    "movieId": 3,
+    "showId": 99
+   },
+   {
+    "movieId": 3,
+    "showId": 104
+   },
+   {
+    "showId": 109,
+    "movieId": 3
+   },
+   {
+    "movieId": 3,
+    "showId": 114
+   },
+   {
+    "movieId": 2,
+    "showId": 3
+   },
+   {
+    "movieId": 2,
+    "showId": 8
+   },
+   {
+    "movieId": 2,
+    "showId": 13
+   },
+   {
+    "movieId": 2,
+    "showId": 18
+   },
+   {
+    "showId": 23,
+    "movieId": 2
+   },
+   {
+    "movieId": 2,
+    "showId": 28
+   },
+   {
+    "movieId": 2,
+    "showId": 33
+   },
+   {
+    "movieId": 2,
+    "showId": 38
+   },
+   {
+    "movieId": 2,
+    "showId": 43
+   },
+   {
+    "movieId": 2,
+    "showId": 48
+   },
+   {
+    "movieId": 2,
+    "showId": 53
+   },
+   {
+    "movieId": 2,
+    "showId": 58
+   },
+   {
+    "showId": 63,
+    "movieId": 2
+   },
+   {
+    "movieId": 2,
+    "showId": 68
+   },
+   {
+    "showId": 73,
+    "movieId": 2
+   },
+   {
+    "showId": 78,
+    "movieId": 2
+   },
+   {
+    "movieId": 2,
+    "showId": 83
+   },
+   {
+    "movieId": 2,
+    "showId": 88
+   },
+   {
+    "movieId": 2,
+    "showId": 93
+   },
+   {
+    "movieId": 2,
+    "showId": 98
+   },
+   {
+    "movieId": 2,
+    "showId": 103
+   },
+   {
+    "movieId": 2,
+    "showId": 108
+   },
+   {
+    "movieId": 2,
+    "showId": 113
+   },
+   {
+    "movieId": 4,
+    "showId": 5
+   },
+   {
+    "movieId": 4,
+    "showId": 10
+   },
+   {
+    "movieId": 4,
+    "showId": 15
+   },
+   {
+    "showId": 20,
+    "movieId": 4
+   },
+   {
+    "movieId": 4,
+    "showId": 25
+   },
+   {
+    "showId": 30,
+    "movieId": 4
+   },
+   {
+    "movieId": 4,
+    "showId": 35
+   },
+   {
+    "movieId": 4,
+    "showId": 40
+   },
+   {
+    "movieId": 4,
+    "showId": 45
+   },
+   {
+    "showId": 50,
+    "movieId": 4
+   },
+   {
+    "movieId": 4,
+    "showId": 55
+   },
+   {
+    "movieId": 4,
+    "showId": 60
+   },
+   {
+    "movieId": 4,
+    "showId": 65
+   },
+   {
+    "movieId": 4,
+    "showId": 70
+   },
+   {
+    "movieId": 4,
+    "showId": 75
+   },
+   {
+    "movieId": 4,
+    "showId": 80
+   },
+   {
+    "movieId": 4,
+    "showId": 85
+   },
+   {
+    "movieId": 4,
+    "showId": 90
+   },
+   {
+    "showId": 95,
+    "movieId": 4
+   },
+   {
+    "movieId": 4,
+    "showId": 100
+   },
+   {
+    "movieId": 4,
+    "showId": 105
+   },
+   {
+    "movieId": 4,
+    "showId": 110
+   },
+   {
+    "showId": 1,
+    "movieId": 5
+   },
+   {
+    "movieId": 5,
+    "showId": 6
+   },
+   {
+    "movieId": 5,
+    "showId": 11
+   },
+   {
+    "movieId": 5,
+    "showId": 16
+   },
+   {
+    "movieId": 5,
+    "showId": 21
+   },
+   {
+    "movieId": 5,
+    "showId": 26
+   },
+   {
+    "movieId": 5,
+    "showId": 31
+   },
+   {
+    "movieId": 5,
+    "showId": 36
+   },
+   {
+    "showId": 41,
+    "movieId": 5
+   },
+   {
+    "movieId": 5,
+    "showId": 46
+   },
+   {
+    "movieId": 5,
+    "showId": 51
+   },
+   {
+    "movieId": 5,
+    "showId": 56
+   },
+   {
+    "movieId": 5,
+    "showId": 61
+   },
+   {
+    "movieId": 5,
+    "showId": 66
+   },
+   {
+    "movieId": 5,
+    "showId": 71
+   },
+   {
+    "movieId": 5,
+    "showId": 76
+   },
+   {
+    "movieId": 5,
+    "showId": 81
+   },
+   {
+    "movieId": 5,
+    "showId": 86
+   },
+   {
+    "movieId": 5,
+    "showId": 91
+   },
+   {
+    "movieId": 5,
+    "showId": 96
+   },
+   {
+    "movieId": 5,
+    "showId": 101
+   },
+   {
+    "movieId": 5,
+    "showId": 106
+   },
+   {
+    "movieId": 5,
+    "showId": 111
+   },
+   {
+    "movieId": 1,
+    "showId": 2
+   },
+   {
+    "movieId": 1,
+    "showId": 7
+   },
+   {
+    "movieId": 1,
+    "showId": 12
+   },
+   {
+    "showId": 17,
+    "movieId": 1
+   },
+   {
+    "movieId": 1,
+    "showId": 22
+   },
+   {
+    "movieId": 1,
+    "showId": 27
+   },
+   {
+    "movieId": 1,
+    "showId": 32
+   },
+   {
+    "movieId": 1,
+    "showId": 37
+   },
+   {
+    "movieId": 1,
+    "showId": 42
+   },
+   {
+    "movieId": 1,
+    "showId": 47
+   },
+   {
+    "movieId": 1,
+    "showId": 52
+   },
+   {
+    "movieId": 1,
+    "showId": 57
+   },
+   {
+    "movieId": 1,
+    "showId": 62
+   },
+   {
+    "movieId": 1,
+    "showId": 67
+   },
+   {
+    "movieId": 1,
+    "showId": 72
+   },
+   {
+    "movieId": 1,
+    "showId": 77
+   },
+   {
+    "movieId": 1,
+    "showId": 82
+   },
+   {
+    "movieId": 1,
+    "showId": 87
+   },
+   {
+    "movieId": 1,
+    "showId": 92
+   },
+   {
+    "movieId": 1,
+    "showId": 97
+   },
+   {
+    "movieId": 1,
+    "showId": 102
+   },
+   {
+    "movieId": 1,
+    "showId": 107
+   },
+   {
+    "movieId": 1,
+    "showId": 112
+   }
+  ],
+  "t0": 1797253616569,
+  "hot": {
+   "movieId": 1,
+   "seatIds": [
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727,
+    728,
+    729,
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    736,
+    737,
+    738,
+    739,
+    740,
+    741,
+    742,
+    743,
+    744,
+    745,
+    746,
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760,
+    761,
+    762,
+    763,
+    764,
+    765,
+    766,
+    767,
+    768,
+    769,
+    770,
+    771,
+    772,
+    773,
+    774,
+    775,
+    776,
+    777,
+    778,
+    779,
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786,
+    787,
+    788,
+    789,
+    790,
+    791,
+    792,
+    793,
+    794,
+    795,
+    796,
+    797,
+    798,
+    799,
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810,
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818,
+    819,
+    820,
+    821,
+    822,
+    823,
+    824,
+    825,
+    826,
+    827,
+    828,
+    829,
+    830,
+    831,
+    832,
+    833,
+    834,
+    835,
+    836,
+    837,
+    838,
+    839,
+    840
+   ],
+   "showId": 7
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "test": "T11",
+ "smoke": false,
+ "started_utc": "2026-12-14T12:21:17.579296+00:00",
+ "base_url": "http://localhost:3100",
+ "power_at_start": [
+  "AC",
+  "0"
+ ],
+ "rows_before": {
+  "users": 1,
+  "bookings": 0,
+  "idempotency_keys": 0,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "result": {
+  "requests_per_s": 4899.9,
+  "verdict": {
+   "verdict": "pass",
+   "reasons": []
+  },
+  "windows": [
+   {
+    "window": 0,
+    "from_s": 0,
+    "requests": 1476501,
+    "error_rate": 0,
+    "read_ms": {
+     "avg": 0.35,
+     "p50": 0.28,
+     "p90": 0.46,
+     "p95": 0.57,
+     "p99": 1.32,
+     "max": 161.91
+    },
+    "hold_ms": {
+     "avg": 4.02,
+     "p50": 3.68,
+     "p90": 5.21,
+     "p95": 5.67,
+     "p99": 9.8,
+     "max": 235.92
+    }
+   },
+   {
+    "window": 1,
+    "from_s": 300,
+    "requests": 1475926,
+    "error_rate": 0,
+    "read_ms": {
+     "avg": 0.35,
+     "p50": 0.3,
+     "p90": 0.47,
+     "p95": 0.57,
+     "p99": 1.18,
+     "max": 49.82
+    },
+    "hold_ms": {
+     "avg": 4.59,
+     "p50": 4.46,
+     "p90": 5.51,
+     "p95": 6.09,
+     "p99": 11.07,
+     "max": 150.71
+    }
+   },
+   {
+    "window": 2,
+    "from_s": 600,
+    "requests": 1472139,
+    "error_rate": 0,
+    "read_ms": {
+     "avg": 0.86,
+     "p50": 0.3,
+     "p90": 0.52,
+     "p95": 0.77,
+     "p99": 4.34,
+     "max": 488.35
+    },
+    "hold_ms": {
+     "avg": 8.5,
+     "p50": 4.67,
+     "p90": 6.48,
+     "p95": 10.16,
+     "p99": 88.34,
+     "max": 837.61
+    }
+   },
+   {
+    "window": 3,
+    "from_s": 900,
+    "requests": 1474179,
+    "error_rate": 0,
+    "read_ms": {
+     "avg": 0.42,
+     "p50": 0.32,
+     "p90": 0.56,
+     "p95": 0.82,
+     "p99": 2.24,
+     "max": 51.24
+    },
+    "hold_ms": {
+     "avg": 5.6,
+     "p50": 4.85,
+     "p90": 6.96,
+     "p95": 9.74,
+     "p99": 26.25,
+     "max": 122.58
+    }
+   },
+   {
+    "window": 4,
+    "from_s": 1200,
+    "requests": 1451299,
+    "error_rate": 0,
+    "read_ms": {
+     "avg": 5.87,
+     "p50": 0.45,
+     "p90": 1.99,
+     "p95": 6.14,
+     "p99": 90.79,
+     "max": 2954.27
+    },
+    "hold_ms": {
+     "avg": 28.42,
+     "p50": 5.8,
+     "p90": 24.31,
+     "p95": 83.06,
+     "p99": 591.31,
+     "max": 3242.28
+    }
+   },
+   {
+    "window": 5,
+    "from_s": 1500,
+    "requests": 1469803,
+    "error_rate": 0,
+    "read_ms": {
+     "avg": 1.06,
+     "p50": 0.4,
+     "p90": 1.12,
+     "p95": 2.39,
+     "p99": 13.27,
+     "max": 263.92
+    },
+    "hold_ms": {
+     "avg": 9.98,
+     "p50": 5.72,
+     "p90": 10.83,
+     "p95": 25.34,
+     "p99": 110.64,
+     "max": 436.97
+    }
+   }
+  ]
+ },
+ "sql_proof": {
+  "double_booked": 0,
+  "partial": 0,
+  "orphan": 0
+ },
+ "rows_after": {
+  "users": 1001,
+  "bookings": 740943,
+  "idempotency_keys": 814230,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "finished_utc": "2026-12-14T12:52:15.445863+00:00"
+}

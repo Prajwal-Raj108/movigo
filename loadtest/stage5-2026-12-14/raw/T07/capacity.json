@@ -1,0 +1,85 @@
+{
+ "mode": "mixed",
+ "stop_reason": "target failed",
+ "breaking_point": 4750,
+ "safe_limit": 4500,
+ "gap_left": 250,
+ "granularity": 250,
+ "confirmations": [
+  {
+   "rate": 4500,
+   "verdict": "pass"
+  }
+ ],
+ "steps": [
+  {
+   "label": "up",
+   "target_rate": 500,
+   "requests_per_s": 550.0,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 1000,
+   "requests_per_s": 1100.0,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 2000,
+   "requests_per_s": 2199.7,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 3000,
+   "requests_per_s": 3287.2,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 4000,
+   "requests_per_s": 4311.4,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 5000,
+   "requests_per_s": 4606.2,
+   "verdict": "fail",
+   "reasons": [
+    "read p95 357.23 ms \u2265 200.0",
+    "hold p95 686.43 ms \u2265 500.0",
+    "dropped 9.55% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+   ]
+  },
+  {
+   "label": "refine",
+   "target_rate": 4500,
+   "requests_per_s": 4738.1,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "refine",
+   "target_rate": 4750,
+   "requests_per_s": 4902.4,
+   "verdict": "fail",
+   "reasons": [
+    "read p95 200.28 ms \u2265 200.0"
+   ]
+  },
+  {
+   "label": "confirm",
+   "target_rate": 4500,
+   "requests_per_s": 4683.3,
+   "verdict": "pass",
+   "reasons": []
+  }
+ ]
+}

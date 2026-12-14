@@ -1,0 +1,111 @@
+{
+ "mode": "browse",
+ "target_rate": 8000,
+ "warmup_s": 15,
+ "measure_s": 60,
+ "window_utc": [
+  "2026-12-14T10:53:34.989000+00:00",
+  "2026-12-14T10:54:34.989000+00:00"
+ ],
+ "requests_measured": 480001,
+ "read_requests_measured": 480001,
+ "error_rate": 0,
+ "failed_requests": 0,
+ "read_ms": {
+  "avg": 0.3,
+  "p50": 0.24,
+  "p90": 0.35,
+  "p95": 0.43,
+  "p99": 2.42,
+  "max": 11.7
+ },
+ "per_endpoint_ms": {
+  "movies": {
+   "avg": 0.25,
+   "p50": 0.2,
+   "p90": 0.28,
+   "p95": 0.36,
+   "p99": 2.23,
+   "max": 8.91
+  },
+  "showtimes": {
+   "avg": 0.35,
+   "p50": 0.27,
+   "p90": 0.4,
+   "p95": 0.48,
+   "p99": 3.04,
+   "max": 11.7
+  },
+  "show": {
+   "avg": 0.25,
+   "p50": 0.2,
+   "p90": 0.28,
+   "p95": 0.36,
+   "p99": 2.28,
+   "max": 8.92
+  },
+  "seatmap": {
+   "avg": 0.33,
+   "p50": 0.27,
+   "p90": 0.37,
+   "p95": 0.44,
+   "p99": 2.31,
+   "max": 10.47
+  }
+ },
+ "vus_max": 320,
+ "requests_per_s": 8000.0,
+ "dropped_iterations": 0,
+ "dropped_ratio": 0.0,
+ "resources_top": {
+  "k6_cpu_avg": 73.5,
+  "postgres_cpu_avg": 0.0,
+  "redis_cpu_avg": 20.4,
+  "api_node_cpu_avg": 85.8,
+  "docker_vm_cpu_avg": 0.3,
+  "machine_busy_pct_avg": 29.3,
+  "k6_cpu_max": 79.7,
+  "postgres_cpu_max": 0.8,
+  "redis_cpu_max": 20.9,
+  "api_node_cpu_max": 89.1,
+  "docker_vm_cpu_max": 4.6,
+  "api_node_mb": 200.0,
+  "postgres_mb": 44.0,
+  "samples": 57
+ },
+ "resources_pg": {
+  "pg_active_avg": 1.0,
+  "pg_active_max": 1,
+  "pg_conn_max": 7
+ },
+ "power": {
+  "sources": [
+   "AC"
+  ],
+  "lowpowermode": [
+   "0"
+  ],
+  "changed": false
+ },
+ "resources_api": {
+  "api": {
+   "samples": 60,
+   "cpu_pct_avg": 85.86,
+   "cpu_pct_max": 90.25,
+   "event_loop_p99_ms_avg": 0.18,
+   "event_loop_p99_ms_max": 0.43,
+   "pool_waiting_avg": 0.0,
+   "pool_waiting_max": 0,
+   "pool_total_max": 5,
+   "rss_mb_max": 189.13,
+   "heap_mb_max": 79.2,
+   "cache_hits": 590044,
+   "cache_misses": 143,
+   "cache_hit_ratio": 0.9998
+  }
+ },
+ "judgement": {
+  "verdict": "pass",
+  "reasons": []
+ }
+}

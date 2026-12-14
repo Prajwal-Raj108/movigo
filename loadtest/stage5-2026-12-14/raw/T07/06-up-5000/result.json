@@ -1,0 +1,139 @@
+{
+ "mode": "mixed",
+ "target_rate": 5000,
+ "warmup_s": 15,
+ "measure_s": 60,
+ "window_utc": [
+  "2026-12-14T11:59:17.318000+00:00",
+  "2026-12-14T12:00:17.318000+00:00"
+ ],
+ "requests_measured": 276373,
+ "read_requests_measured": 245384,
+ "error_rate": 0,
+ "failed_requests": 0,
+ "read_ms": {
+  "avg": 233.12,
+  "p50": 214.22,
+  "p90": 343.19,
+  "p95": 357.23,
+  "p99": 420.39,
+  "max": 619.61
+ },
+ "per_endpoint_ms": {
+  "movies": {
+   "avg": 155.54,
+   "p50": 154.6,
+   "p90": 181.38,
+   "p95": 189.53,
+   "p99": 243.42,
+   "max": 429.58
+  },
+  "showtimes": {
+   "avg": 311.3,
+   "p50": 311.23,
+   "p90": 357.22,
+   "p95": 371.75,
+   "p99": 452.09,
+   "max": 619.61
+  },
+  "show": {
+   "avg": 155.79,
+   "p50": 154.88,
+   "p90": 181.55,
+   "p95": 189.77,
+   "p99": 243.89,
+   "max": 429.97
+  },
+  "seatmap": {
+   "avg": 310.05,
+   "p50": 309.34,
+   "p90": 356.37,
+   "p95": 370.09,
+   "p99": 451.16,
+   "max": 612.66
+  }
+ },
+ "vus_max": 2379,
+ "requests_per_s": 4606.2,
+ "hold_ms": {
+  "avg": 499.31,
+  "p50": 490.07,
+  "p90": 632.84,
+  "p95": 686.43,
+  "p99": 768.46,
+  "max": 989.04
+ },
+ "release_ms": {
+  "avg": 310.77,
+  "p50": 312.04,
+  "p90": 359.15,
+  "p95": 372.19,
+  "p99": 457.33,
+  "max": 599.9
+ },
+ "hold_requests": 25974,
+ "release_requests": 5015,
+ "hold_results": {
+  "won": 5015,
+  "taken": 19991,
+  "active_hold": 968,
+  "other": 0
+ },
+ "dropped_iterations": 28644,
+ "dropped_ratio": 0.0955,
+ "resources_top": {
+  "k6_cpu_avg": 62.2,
+  "postgres_cpu_avg": 328.1,
+  "redis_cpu_avg": 13.6,
+  "api_node_cpu_avg": 109.8,
+  "docker_vm_cpu_avg": 0.4,
+  "machine_busy_pct_avg": 71.6,
+  "k6_cpu_max": 112.4,
+  "postgres_cpu_max": 359.3,
+  "redis_cpu_max": 14.9,
+  "api_node_cpu_max": 121.4,
+  "docker_vm_cpu_max": 7.5,
+  "api_node_mb": 426.0,
+  "postgres_mb": 1320.9,
+  "samples": 58
+ },
+ "resources_pg": {
+  "pg_active_avg": 4.9,
+  "pg_active_max": 9,
+  "pg_conn_max": 13
+ },
+ "power": {
+  "sources": [
+   "AC"
+  ],
+  "lowpowermode": [
+   "0"
+  ],
+  "changed": false
+ },
+ "resources_api": {
+  "api": {
+   "samples": 60,
+   "cpu_pct_avg": 110.26,
+   "cpu_pct_max": 121.72,
+   "event_loop_p99_ms_avg": 3.09,
+   "event_loop_p99_ms_max": 11.79,
+   "pool_waiting_avg": 1180.43,
+   "pool_waiting_max": 1239,
+   "pool_total_max": 10,
+   "rss_mb_max": 419.08,
+   "heap_mb_max": 211.61,
+   "cache_hits": 0,
+   "cache_misses": 0,
+   "cache_hit_ratio": null
+  }
+ },
+ "judgement": {
+  "verdict": "fail",
+  "reasons": [
+   "read p95 357.23 ms \u2265 200.0",
+   "hold p95 686.43 ms \u2265 500.0",
+   "dropped 9.55% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+  ]
+ }
+}

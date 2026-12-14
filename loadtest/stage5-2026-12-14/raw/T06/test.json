@@ -1,0 +1,172 @@
+{
+ "test": "T06",
+ "smoke": false,
+ "started_utc": "2026-12-14T11:19:40.116308+00:00",
+ "base_url": "http://localhost:3100",
+ "power_at_start": [
+  "AC",
+  "0"
+ ],
+ "rows_before": {
+  "users": 1,
+  "bookings": 0,
+  "idempotency_keys": 0,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "result": {
+  "mode": "mixed",
+  "stop_reason": "target failed",
+  "breaking_point": 9250,
+  "safe_limit": 9000,
+  "gap_left": 250,
+  "granularity": 250,
+  "confirmations": [
+   {
+    "rate": 9500,
+    "verdict": "fail"
+   },
+   {
+    "rate": 9000,
+    "verdict": "pass"
+   }
+  ],
+  "steps": [
+   {
+    "label": "up",
+    "target_rate": 500,
+    "requests_per_s": 550.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 1000,
+    "requests_per_s": 1100.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 2000,
+    "requests_per_s": 2200.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 3000,
+    "requests_per_s": 3298.8,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 4000,
+    "requests_per_s": 4379.2,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 5000,
+    "requests_per_s": 5457.3,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 6000,
+    "requests_per_s": 6514.8,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 7000,
+    "requests_per_s": 7526.1,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 8000,
+    "requests_per_s": 8473.6,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 9000,
+    "requests_per_s": 9242.5,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 10000,
+    "requests_per_s": 9925.9,
+    "verdict": "fail",
+    "reasons": [
+     "dropped 2.35% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "refine",
+    "target_rate": 9500,
+    "requests_per_s": 9611.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "refine",
+    "target_rate": 9750,
+    "requests_per_s": 9768.6,
+    "verdict": "fail",
+    "reasons": [
+     "dropped 1.63% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "confirm",
+    "target_rate": 9500,
+    "requests_per_s": 9580.0,
+    "verdict": "fail",
+    "reasons": [
+     "dropped 1.40% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "refine",
+    "target_rate": 9250,
+    "requests_per_s": 9299.6,
+    "verdict": "fail",
+    "reasons": [
+     "dropped 1.78% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "confirm",
+    "target_rate": 9000,
+    "requests_per_s": 9201.4,
+    "verdict": "pass",
+    "reasons": []
+   }
+  ]
+ },
+ "sql_proof": {
+  "double_booked": 0,
+  "partial": 0,
+  "orphan": 0
+ },
+ "rows_after": {
+  "users": 1001,
+  "bookings": 340109,
+  "idempotency_keys": 730430,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "finished_utc": "2026-12-14T11:49:17.847527+00:00"
+}

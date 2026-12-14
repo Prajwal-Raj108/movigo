@@ -1,0 +1,77 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/race.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 2m30s max duration (incl. graceful stop):
+              * race: 1 iterations for each of 300 VUs (maxDuration: 2m0s, gracefulStop: 30s)
+
+
+Run    [ 100% ] setup()
+race   [   0% ]
+
+Run    [ 100% ] setup()
+race   [   0% ]
+
+Run    [ 100% ] setup()
+race   [   0% ]
+
+Run    [ 100% ] setup()
+race   [   0% ]
+
+Run    [ 100% ] setup()
+race   [   0% ]
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{name:hold}
+    ✓ 'p(95)<2000' p(95)=130.04ms
+
+    unexpected_responses
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 300     51.839893/s
+    checks_succeeded...: 100.00% 300 out of 300
+    checks_failed......: 0.00%   0 out of 300
+
+    ✓ 201 won or 409 taken
+
+    CUSTOM
+    seat_holds_won.................: 5      0.863998/s
+    unexpected_responses...........: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=108.51ms min=3.47ms   med=119.7ms  max=144.72ms p(90)=132.6ms  p(95)=134.57ms
+      { expected_response:true }...: avg=108.51ms min=3.47ms   med=119.7ms  max=144.72ms p(90)=132.6ms  p(95)=134.57ms
+      { name:hold }................: avg=122.36ms min=111.68ms med=121.4ms  max=144.72ms p(90)=129.64ms p(95)=130.04ms
+    http_req_failed................: 0.00%  0 out of 607
+    http_reqs......................: 607    104.889383/s
+
+    EXECUTION
+    iteration_duration.............: avg=124.13ms min=116.09ms med=124.05ms max=148.37ms p(90)=130.87ms p(95)=133.28ms
+    iterations.....................: 300    51.839893/s
+    vus............................: 0      min=0        max=0  
+    vus_max........................: 300    min=300      max=300
+
+    NETWORK
+    data_received..................: 905 kB 156 kB/s
+    data_sent......................: 203 kB 35 kB/s
+
+
+
+
+running (0m05.8s), 000/300 VUs, 300 complete and 0 interrupted iterations
+race ✓ [ 100% ] 300 VUs  0m00.2s/2m0s  300/300 iters, 1 per VU
+time="2026-12-14T16:15:23+05:30" level=info msg="Race on show 4: single=[361] set=[362,363,364] overlap pool=[365,366,367,368,369,370]" source=console
+time="2026-12-14T16:15:29+05:30" level=info msg="Now prove it in the database: show_id = 4 (see loadtest/check-double-bookings.sql)" source=console

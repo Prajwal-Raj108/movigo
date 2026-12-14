@@ -1,0 +1,71 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/dup-key.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 1m30s max duration (incl. graceful stop):
+              * dup: 1 iterations for each of 50 VUs (maxDuration: 1m0s, gracefulStop: 30s)
+
+summary written to /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T03/summary.json
+
+running (0m00.1s), 00/50 VUs, 50 complete and 0 interrupted iterations
+dup  ✓ [ 100% ] 50 VUs  0m00.0s/1m0s  50/50 iters, 1 per VU
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_SETUP email=s5dup-1797245131797@loadtest.example show=7 seats=721,722 key=991c486c-8f89-4b05-b26e-76e77ad00cb3 copies=50" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=409 result=in_progress bookingId= replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_RESULT status=201 result=created_or_replayed bookingId=8566d5ed-6af1-448c-9f1f-6964d975bfe6 replayed=false" source=console
+time="2026-12-14T16:15:31+05:30" level=info msg="DUP_BOOKINGS count=1 ids=8566d5ed-6af1-448c-9f1f-6964d975bfe6" source=console

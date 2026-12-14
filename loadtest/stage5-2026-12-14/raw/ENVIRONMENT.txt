@@ -1,0 +1,56 @@
+# Stage 5 session environment, recorded 2026-12-14 16:14:54 IST
+git commit: b53e04d (working tree: 1 changed files in backend/loadtest/compose)
+--- machine
+Apple M2
+Mac14,2
+8
+8 GB RAM
+ProductName:		macOS ProductVersion:		26.5 BuildVersion:		25F71 
+--- power
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=7143523)	100%; charged; 0:00 remaining present: true
+ lowpowermode         0
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+--- versions
+k6 v2.4.0 (commit/devel, go1.27.4, darwin/arm64)
+v24.15.0
+Docker version 29.10.1, build c48360f
+psql (PostgreSQL) 16.16 (Homebrew)
+Redis server v=8.12.2
+--- docker containers
+api1 exited
+api2 exited
+api3 exited
+nginx exited
+postgres exited
+redis exited
+setup exited
+--- other services
+port 3000: free
+port 3100: free
+port 5173: free
+port 5174: free
+port 4040: free
+port 27017: free
+port 8080: free
+--- apps open (GUI apps running)
+Safari
+Notes
+Finder
+Claude
+Calendar
+Electron
+Terminal
+Docker Desktop
+--- top CPU processes right now
+PID    COMMAND          %CPU MEM   
+98704  duetexpertd      81.2 17M-  
+167    WindowServer     19.1 477M- 
+0      kernel_task      17.8 311M- 
+1836   Claude Helper    7.7  326M+ 
+419    BiomeAgent       6.9  7984K+
+31150  top              6.7  4400K+
+1856   Claude Helper (R 5.7  1314M+
+605    Spotlight        3.8  101M+ 

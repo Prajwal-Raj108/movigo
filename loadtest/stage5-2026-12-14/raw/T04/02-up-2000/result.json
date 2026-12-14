@@ -1,0 +1,111 @@
+{
+ "mode": "browse",
+ "target_rate": 2000,
+ "warmup_s": 15,
+ "measure_s": 60,
+ "window_utc": [
+  "2026-12-14T10:47:23.799000+00:00",
+  "2026-12-14T10:48:23.799000+00:00"
+ ],
+ "requests_measured": 120001,
+ "read_requests_measured": 120001,
+ "error_rate": 0,
+ "failed_requests": 0,
+ "read_ms": {
+  "avg": 0.34,
+  "p50": 0.33,
+  "p90": 0.41,
+  "p95": 0.42,
+  "p99": 0.47,
+  "max": 10.43
+ },
+ "per_endpoint_ms": {
+  "movies": {
+   "avg": 0.29,
+   "p50": 0.29,
+   "p90": 0.31,
+   "p95": 0.33,
+   "p99": 0.37,
+   "max": 6.26
+  },
+  "showtimes": {
+   "avg": 0.4,
+   "p50": 0.4,
+   "p90": 0.42,
+   "p95": 0.44,
+   "p99": 0.51,
+   "max": 10.43
+  },
+  "show": {
+   "avg": 0.29,
+   "p50": 0.29,
+   "p90": 0.31,
+   "p95": 0.33,
+   "p99": 0.38,
+   "max": 5.28
+  },
+  "seatmap": {
+   "avg": 0.37,
+   "p50": 0.37,
+   "p90": 0.39,
+   "p95": 0.41,
+   "p99": 0.53,
+   "max": 10.39
+  }
+ },
+ "vus_max": 80,
+ "requests_per_s": 2000.0,
+ "dropped_iterations": 0,
+ "dropped_ratio": 0.0,
+ "resources_top": {
+  "k6_cpu_avg": 21.5,
+  "postgres_cpu_avg": 0.1,
+  "redis_cpu_avg": 17.3,
+  "api_node_cpu_avg": 26.6,
+  "docker_vm_cpu_avg": 0.3,
+  "machine_busy_pct_avg": 14.5,
+  "k6_cpu_max": 23.4,
+  "postgres_cpu_max": 3.3,
+  "redis_cpu_max": 29.4,
+  "api_node_cpu_max": 29.8,
+  "docker_vm_cpu_max": 2.9,
+  "api_node_mb": 189.0,
+  "postgres_mb": 24.0,
+  "samples": 58
+ },
+ "resources_pg": {
+  "pg_active_avg": 1.0,
+  "pg_active_max": 2,
+  "pg_conn_max": 5
+ },
+ "power": {
+  "sources": [
+   "AC"
+  ],
+  "lowpowermode": [
+   "0"
+  ],
+  "changed": false
+ },
+ "resources_api": {
+  "api": {
+   "samples": 60,
+   "cpu_pct_avg": 26.64,
+   "cpu_pct_max": 30.65,
+   "event_loop_p99_ms_avg": 0.07,
+   "event_loop_p99_ms_max": 0.5,
+   "pool_waiting_avg": 0.0,
+   "pool_waiting_max": 0,
+   "pool_total_max": 3,
+   "rss_mb_max": 205.3,
+   "heap_mb_max": 81.96,
+   "cache_hits": 147329,
+   "cache_misses": 131,
+   "cache_hit_ratio": 0.9991
+  }
+ },
+ "judgement": {
+  "verdict": "pass",
+  "reasons": []
+ }
+}

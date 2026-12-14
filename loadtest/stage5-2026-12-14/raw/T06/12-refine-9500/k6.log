@@ -1,0 +1,4 @@
+time="2026-12-14T17:10:25+05:30" level=info msg="T0=1797248425192 MODE=mixed RATE=9500 browseRate=8550 bookRate=950 hotShow=7" source=console
+time="2026-12-14T17:10:29+05:30" level=warning msg="Insufficient VUs, reached 250 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=warmup_book
+time="2026-12-14T17:10:47+05:30" level=warning msg="Insufficient VUs, reached 250 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=measure_book
+summary written to /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T06/12-refine-9500/summary.json

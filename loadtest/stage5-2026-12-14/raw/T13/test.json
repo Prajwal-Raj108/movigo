@@ -1,0 +1,49 @@
+{
+ "test": "T13",
+ "smoke": false,
+ "started_utc": "2026-12-14T12:53:24.773625+00:00",
+ "base_url": "http://localhost:8080",
+ "power_at_start": [
+  "AC",
+  "0"
+ ],
+ "rows_before": {
+  "users": 1,
+  "bookings": 0,
+  "idempotency_keys": 0,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "result": {
+  "k6_exit": 0,
+  "copies": 50,
+  "answers": {
+   "409 in_progress": 45,
+   "201 created_or_replayed": 5
+  },
+  "distinct_booking_ids_in_201s": [
+   "9f0edd8a-1bb4-4e5c-a898-c63916f23e0b"
+  ],
+  "replayed_201s": 4,
+  "db": {
+   "bookings_for_user": 1,
+   "idempotency_rows_for_key": 1
+  },
+  "pass": true
+ },
+ "sql_proof": {
+  "double_booked": 0,
+  "partial": 0,
+  "orphan": 0
+ },
+ "rows_after": {
+  "users": 2,
+  "bookings": 1,
+  "idempotency_keys": 1,
+  "show_seats_not_available": 2,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "finished_utc": "2026-12-14T12:53:35.949831+00:00"
+}

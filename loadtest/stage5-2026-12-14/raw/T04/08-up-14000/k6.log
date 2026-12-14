@@ -1,0 +1,14 @@
+time="2026-12-14T16:27:58+05:30" level=info msg="T0=1797245878117 MODE=browse RATE=14000 browseRate=14000 bookRate=0" source=console
+time="2026-12-14T16:28:00+05:30" level=warning msg="Insufficient VUs, reached 1000 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=warmup_browse
+time="2026-12-14T16:28:15+05:30" level=warning msg="Insufficient VUs, reached 1000 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=measure_browse
+time="2026-12-14T16:28:20+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:3100/api/shows/100\": dial: i/o timeout"
+time="2026-12-14T16:28:20+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:3100/api/shows/110\": dial: i/o timeout"
+time="2026-12-14T16:28:20+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:3100/api/movies/1/shows\": dial: i/o timeout"
+time="2026-12-14T16:28:20+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:3100/api/movies\": dial: i/o timeout"
+time="2026-12-14T16:28:20+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:3100/api/movies/4/shows\": dial: i/o timeout"
+time="2026-12-14T16:28:20+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:3100/api/movies\": dial: i/o timeout"
+time="2026-12-14T16:28:20+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:3100/api/movies\": dial: i/o timeout"
+time="2026-12-14T16:28:20+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:3100/api/shows/42\": dial: i/o timeout"
+time="2026-12-14T16:28:20+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:3100/api/movies\": dial: i/o timeout"
+time="2026-12-14T16:28:20+05:30" level=warning msg="Request Failed" error="Get \"http://localhost:3100/api/movies\": dial: i/o timeout"
+summary written to /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T04/08-up-14000/summary.json

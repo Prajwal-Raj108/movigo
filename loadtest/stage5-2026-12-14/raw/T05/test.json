@@ -1,0 +1,126 @@
+{
+ "test": "T05",
+ "smoke": false,
+ "started_utc": "2026-12-14T11:04:07.680478+00:00",
+ "base_url": "http://localhost:3100",
+ "power_at_start": [
+  "AC",
+  "0"
+ ],
+ "rows_before": {
+  "users": 1,
+  "bookings": 0,
+  "idempotency_keys": 0,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "result": {
+  "mode": "browse",
+  "stop_reason": "target failed",
+  "breaking_point": 7000,
+  "safe_limit": 6500,
+  "gap_left": 500,
+  "granularity": 500,
+  "confirmations": [
+   {
+    "rate": 7000,
+    "verdict": "fail"
+   },
+   {
+    "rate": 6500,
+    "verdict": "pass"
+   }
+  ],
+  "steps": [
+   {
+    "label": "up",
+    "target_rate": 1000,
+    "requests_per_s": 1000.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 2000,
+    "requests_per_s": 2000.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 4000,
+    "requests_per_s": 4000.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 6000,
+    "requests_per_s": 5971.6,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 8000,
+    "requests_per_s": 6666.3,
+    "verdict": "fail",
+    "reasons": [
+     "read p95 206.04 ms \u2265 200.0",
+     "dropped 16.67% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "refine",
+    "target_rate": 7000,
+    "requests_per_s": 7000.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "refine",
+    "target_rate": 7500,
+    "requests_per_s": 6637.6,
+    "verdict": "fail",
+    "reasons": [
+     "read p95 210.78 ms \u2265 200.0",
+     "dropped 11.50% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "confirm",
+    "target_rate": 7000,
+    "requests_per_s": 6701.8,
+    "verdict": "fail",
+    "reasons": [
+     "read p95 204.54 ms \u2265 200.0",
+     "dropped 4.26% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "refine",
+    "target_rate": 6500,
+    "requests_per_s": 6499.9,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "confirm",
+    "target_rate": 6500,
+    "requests_per_s": 6499.3,
+    "verdict": "pass",
+    "reasons": []
+   }
+  ]
+ },
+ "rows_after": {
+  "users": 1,
+  "bookings": 0,
+  "idempotency_keys": 0,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "finished_utc": "2026-12-14T11:19:39.998666+00:00"
+}

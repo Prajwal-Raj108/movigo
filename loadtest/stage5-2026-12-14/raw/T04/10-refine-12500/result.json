@@ -1,0 +1,111 @@
+{
+ "mode": "browse",
+ "target_rate": 12500,
+ "warmup_s": 15,
+ "measure_s": 60,
+ "window_utc": [
+  "2026-12-14T11:01:18.690000+00:00",
+  "2026-12-14T11:02:18.690000+00:00"
+ ],
+ "requests_measured": 746541,
+ "read_requests_measured": 746541,
+ "error_rate": 0,
+ "failed_requests": 0,
+ "read_ms": {
+  "avg": 5.5,
+  "p50": 1.21,
+  "p90": 11.86,
+  "p95": 27.37,
+  "p99": 69.51,
+  "max": 491.93
+ },
+ "per_endpoint_ms": {
+  "movies": {
+   "avg": 4.97,
+   "p50": 1.1,
+   "p90": 10.99,
+   "p95": 25.51,
+   "p99": 63.15,
+   "max": 315.28
+  },
+  "showtimes": {
+   "avg": 6.75,
+   "p50": 1.49,
+   "p90": 14.71,
+   "p95": 34.9,
+   "p99": 85.52,
+   "max": 491.93
+  },
+  "show": {
+   "avg": 5.04,
+   "p50": 1.09,
+   "p90": 11.09,
+   "p95": 26.02,
+   "p99": 63.5,
+   "max": 451.34
+  },
+  "seatmap": {
+   "avg": 5.24,
+   "p50": 1.17,
+   "p90": 10.99,
+   "p95": 25.66,
+   "p99": 64.9,
+   "max": 410.31
+  }
+ },
+ "vus_max": 1322,
+ "requests_per_s": 12442.4,
+ "dropped_iterations": 3459,
+ "dropped_ratio": 0.0046,
+ "resources_top": {
+  "k6_cpu_avg": 112.2,
+  "postgres_cpu_avg": 0.0,
+  "redis_cpu_avg": 22.0,
+  "api_node_cpu_avg": 98.9,
+  "docker_vm_cpu_avg": 0.3,
+  "machine_busy_pct_avg": 36.3,
+  "k6_cpu_max": 137.5,
+  "postgres_cpu_max": 0.7,
+  "redis_cpu_max": 26.2,
+  "api_node_cpu_max": 109.7,
+  "docker_vm_cpu_max": 6.7,
+  "api_node_mb": 392.0,
+  "postgres_mb": 14.0,
+  "samples": 58
+ },
+ "resources_pg": {
+  "pg_active_avg": 1.0,
+  "pg_active_max": 1,
+  "pg_conn_max": 12
+ },
+ "power": {
+  "sources": [
+   "AC"
+  ],
+  "lowpowermode": [
+   "0"
+  ],
+  "changed": false
+ },
+ "resources_api": {
+  "api": {
+   "samples": 60,
+   "cpu_pct_avg": 99.38,
+   "cpu_pct_max": 105.03,
+   "event_loop_p99_ms_avg": 2.92,
+   "event_loop_p99_ms_max": 25.95,
+   "pool_waiting_avg": 0.7,
+   "pool_waiting_max": 42,
+   "pool_total_max": 10,
+   "rss_mb_max": 353.66,
+   "heap_mb_max": 108.24,
+   "cache_hits": 918081,
+   "cache_misses": 527,
+   "cache_hit_ratio": 0.9994
+  }
+ },
+ "judgement": {
+  "verdict": "pass",
+  "reasons": []
+ }
+}

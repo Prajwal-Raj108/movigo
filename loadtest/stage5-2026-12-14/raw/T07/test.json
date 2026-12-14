@@ -1,0 +1,117 @@
+{
+ "test": "T07",
+ "smoke": false,
+ "started_utc": "2026-12-14T11:49:18.028744+00:00",
+ "base_url": "http://localhost:3100",
+ "power_at_start": [
+  "AC",
+  "0"
+ ],
+ "rows_before": {
+  "users": 1,
+  "bookings": 0,
+  "idempotency_keys": 0,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "result": {
+  "mode": "mixed",
+  "stop_reason": "target failed",
+  "breaking_point": 4750,
+  "safe_limit": 4500,
+  "gap_left": 250,
+  "granularity": 250,
+  "confirmations": [
+   {
+    "rate": 4500,
+    "verdict": "pass"
+   }
+  ],
+  "steps": [
+   {
+    "label": "up",
+    "target_rate": 500,
+    "requests_per_s": 550.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 1000,
+    "requests_per_s": 1100.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 2000,
+    "requests_per_s": 2199.7,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 3000,
+    "requests_per_s": 3287.2,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 4000,
+    "requests_per_s": 4311.4,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 5000,
+    "requests_per_s": 4606.2,
+    "verdict": "fail",
+    "reasons": [
+     "read p95 357.23 ms \u2265 200.0",
+     "hold p95 686.43 ms \u2265 500.0",
+     "dropped 9.55% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "refine",
+    "target_rate": 4500,
+    "requests_per_s": 4738.1,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "refine",
+    "target_rate": 4750,
+    "requests_per_s": 4902.4,
+    "verdict": "fail",
+    "reasons": [
+     "read p95 200.28 ms \u2265 200.0"
+    ]
+   },
+   {
+    "label": "confirm",
+    "target_rate": 4500,
+    "requests_per_s": 4683.3,
+    "verdict": "pass",
+    "reasons": []
+   }
+  ]
+ },
+ "sql_proof": {
+  "double_booked": 0,
+  "partial": 0,
+  "orphan": 0
+ },
+ "rows_after": {
+  "users": 1001,
+  "bookings": 131595,
+  "idempotency_keys": 214256,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "finished_utc": "2026-12-14T12:06:02.361379+00:00"
+}

@@ -1,0 +1,5 @@
+time="2026-12-14T18:45:30+05:30" level=info msg="T0=1797254130536 MODE=mixed RATE=2500 browseRate=2250 bookRate=250 hotShow=8" source=console
+time="2026-12-14T18:46:36+05:30" level=warning msg="Insufficient VUs, reached 250 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=measure_book
+time="2026-12-14T18:46:37+05:30" level=warning msg="Insufficient VUs, reached 1000 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=measure_browse
+summary written to /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T15/07-confirm-2500/summary.json
+time="2026-12-14T18:46:46+05:30" level=error msg="thresholds on metrics 'http_req_duration{phase:measure,kind:hold}, http_req_duration{phase:measure,kind:read}' have been crossed"

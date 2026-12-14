@@ -1,0 +1,28 @@
+$ /opt/homebrew/opt/postgresql@16/bin/dropdb --force --if-exists ticketing_load
+
+$ /opt/homebrew/opt/postgresql@16/bin/createdb ticketing_load
+
+$ node src/db/migrate.js up
+> Migrating files:
+> - 1765200000001_catalog
+> - 1765200000002_bookings
+> - 1765200000003_payments_idempotency
+> - 1765200000004_payments_stage2
+> - 1765200000005_seat_change_notify
+### MIGRATION 1765200000001_catalog (UP) ###
+### MIGRATION 1765200000002_bookings (UP) ###
+### MIGRATION 1765200000003_payments_idempotency (UP) ###
+### MIGRATION 1765200000004_payments_stage2 (UP) ###
+### MIGRATION 1765200000005_seat_change_notify (UP) ###
+
+$ node src/db/seed.js
+Seeded: {
+  movies: '5',
+  theatres: '3',
+  screens: '6',
+  seats: '720',
+  shows: '114',
+  show_seats: '13680'
+}
+Demo login: demo@example.com / demo12345
+Cleared 7 cached keys

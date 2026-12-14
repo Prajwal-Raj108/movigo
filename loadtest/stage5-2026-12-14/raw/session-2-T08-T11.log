@@ -1,0 +1,24 @@
+[17:36:18] === T08  → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T08
+[17:36:19]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[17:36:20] local API up (pid 45000, cache on)
+[17:38:54]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[17:38:54] local API up (pid 45498, cache off)
+[17:41:27] === T08 done → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T08/test.json
+[17:41:27] === T09  → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T09
+[17:41:28]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[17:41:29] local API up (pid 45977, cache on)
+[17:44:20]   SQL proof: {'double_booked': 0, 'partial': 0, 'orphan': 0}
+[17:44:36]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[17:44:36] local API up (pid 46479, cache off)
+[17:47:28]   SQL proof: {'double_booked': 0, 'partial': 0, 'orphan': 0}
+[17:47:43] === T09 done → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T09/test.json
+[17:47:43] === T10  → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T10
+[17:47:44]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[17:47:44] local API up (pid 47023, cache on)
+[17:51:17]   {'vus': 1000, 'pause_s': 5, 'measure_s': 180, 'requests_measured': 35981, 'avg_response_ms': 2.114, 'measured_rps': 199.89, 'predicted_rps': 199.92, 'difference_pct': -0.01, 'error_rate': 0, 'pass': True}
+[17:51:17] === T10 done → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T10/test.json
+[17:51:17] === T11  → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T11
+[17:51:18]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[17:51:19] local API up (pid 47732, cache on)
+[18:22:12]   SQL proof: {'double_booked': 0, 'partial': 0, 'orphan': 0}
+[18:22:15] === T11 done → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T11/test.json

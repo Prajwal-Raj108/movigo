@@ -1,0 +1,24 @@
+1. Seats that belong to MORE THAN ONE active booking (must be 0):
+ double_booked_seats 
+---------------------
+                   0
+(1 row)
+
+2. Active bookings that do NOT own all of their seats (partial holds, must be 0):
+ partial_bookings 
+------------------
+                0
+(1 row)
+
+3. Seats whose row says HELD/BOOKED but no active booking owns them (must be 0):
+ orphan_seats 
+--------------
+            0
+(1 row)
+
+4. Active bookings per show in the last 10 minutes (winners of the race):
+ show_id | active_bookings | seats_held 
+---------+-----------------+------------
+       7 |               1 |          2
+(1 row)
+

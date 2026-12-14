@@ -1,0 +1,97 @@
+{
+ "mode": "browse",
+ "stop_reason": "target failed",
+ "breaking_point": 13000,
+ "safe_limit": 12500,
+ "gap_left": 500,
+ "granularity": 500,
+ "confirmations": [
+  {
+   "rate": 12500,
+   "verdict": "pass"
+  }
+ ],
+ "steps": [
+  {
+   "label": "up",
+   "target_rate": 1000,
+   "requests_per_s": 1000.0,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 2000,
+   "requests_per_s": 2000.0,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 4000,
+   "requests_per_s": 4000.0,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 6000,
+   "requests_per_s": 5951.6,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 8000,
+   "requests_per_s": 8000.0,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 10000,
+   "requests_per_s": 10000.0,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 12000,
+   "requests_per_s": 11998.9,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "up",
+   "target_rate": 14000,
+   "requests_per_s": 12357.1,
+   "verdict": "fail",
+   "reasons": [
+    "dropped 11.74% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+   ]
+  },
+  {
+   "label": "refine",
+   "target_rate": 13000,
+   "requests_per_s": 12372.0,
+   "verdict": "fail",
+   "reasons": [
+    "dropped 4.83% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+   ]
+  },
+  {
+   "label": "refine",
+   "target_rate": 12500,
+   "requests_per_s": 12442.4,
+   "verdict": "pass",
+   "reasons": []
+  },
+  {
+   "label": "confirm",
+   "target_rate": 12500,
+   "requests_per_s": 12472.3,
+   "verdict": "pass",
+   "reasons": []
+  }
+ ]
+}

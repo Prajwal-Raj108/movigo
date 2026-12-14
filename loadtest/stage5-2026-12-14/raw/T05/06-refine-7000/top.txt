@@ -1,0 +1,3952 @@
+Processes: 496 total, 15 running, 481 sleeping, 2736 threads 
+2026/12/14 16:41:55
+Load Avg: 5.98, 4.65, 3.78 
+CPU usage: 24.57% user, 24.15% sys, 51.27% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 329400 total, 1888M resident, 90M private, 608M shared.
+PhysMem: 6908M used (1325M wired, 2084M compressor), 706M unused.
+VM: 223T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 483968493/366G in, 481851275/362G out.
+Disks: 75469804/1051G read, 14990419/261G written.
+
+PID    COMMAND          %CPU MEM  
+98704  duetexpertd      0.0  16M  
+98588  suggestd         0.0  13M  
+97138  linkd            0.0  6816K
+97129  usermanagerd     0.0  2368K
+96940  claude           0.0  157M 
+96939  disclaimer       0.0  960K 
+96805  AppleSpell       0.0  32M  
+96201  neagent          0.0  3920K
+96200  audioaccessoryd  0.0  6336K
+93633  CloudTelemetrySe 0.0  7824K
+91695  backupd          0.0  3408K
+86575  homed            0.0  19M  
+82994  cloudd           0.0  13M  
+77689  nsurlsessiond    0.0  7296K
+77215  com.apple.WebKit 0.0  8673K
+77162  com.apple.WebKit 0.0  722M 
+74874  FPCKService      0.0  8848K
+67396  tccd             0.0  6160K
+66878  com.apple.Safari 0.0  12M  
+59165  PasswordBreachAg 0.0  4832K
+54763  ssh-agent        0.0  1456K
+47823  Docker Desktop H 0.0  90M  
+47819  docker-agent     0.0  37M  
+47774  Docker Desktop H 0.0  7473K
+47773  Docker Desktop H 0.0  50M  
+47751  com.docker.build 0.0  23M  
+47750  Docker Desktop   0.0  89M  
+47718  com.docker.backe 0.0  33M  
+47717  com.docker.backe 0.0  138M 
+47714  com.docker.backe 0.0  36M  
+47614  Claude Helper    0.0  23M  
+41135  redis-server     0.0  9920K
+40772  ShipIt           0.0  3088K
+40320  DiskUnmountWatch 0.0  1504K
+36314  top              0.0  4288K
+36309  mdworker_shared  0.0  2864K
+36308  mdworker_shared  0.0  2896K
+36307  mdworker_shared  0.0  2944K
+36306  mdworker_shared  0.0  3024K
+36305  mdworker_shared  0.0  2944K
+Processes: 496 total, 2 running, 494 sleeping, 2804 threads 
+2026/12/14 16:41:56
+Load Avg: 5.66, 4.61, 3.77 
+CPU usage: 8.20% user, 5.31% sys, 86.47% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 90M private, 608M shared.
+PhysMem: 6859M used (1322M wired, 2077M compressor), 757M unused.
+VM: 223T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 483968533/366G in, 481851305/362G out.
+Disks: 75470027/1051G read, 14990886/261G written.
+
+PID    COMMAND          %CPU MEM   
+472    fileproviderd    19.1 43M-  
+10244  WebThumbnailExte 6.8  26M+  
+0      kernel_task      6.7  312M+ 
+82994  cloudd           6.3  13M-  
+36314  top              6.1  4528K+
+8795   bird             5.8  13M-  
+174    runningboardd    4.5  10M+  
+486    Finder           4.2  96M+  
+77689  nsurlsessiond    3.9  7312K+
+138    launchservicesd  3.3  7328K-
+47718  com.docker.backe 2.9  33M   
+443    trustd           2.7  8400K+
+1      launchd          2.7  22M+  
+606    com.apple.CloudD 2.1  6544K 
+9367   com.apple.quickl 2.0  10M-  
+124    mds              1.5  42M+  
+15877  com.apple.appkit 1.4  31M+  
+95     logd             1.3  22M-  
+509    gamepolicyd      1.3  5472K+
+324    mds_stores       1.3  25M+  
+169    loginwindow      1.2  116M  
+36307  mdworker_shared  1.1  3040K+
+99     fseventsd        0.9  6544K 
+36305  mdworker_shared  0.9  2976K+
+335    filecoordination 0.8  6528K+
+310    com.apple.Driver 0.7  30M   
+161    notifyd          0.7  4096K 
+10254  com.apple.WebKit 0.7  11M-  
+167    WindowServer     0.7  466M  
+93633  CloudTelemetrySe 0.7  7840K+
+420    lsd              0.6  6512K+
+401    secd             0.6  10M+  
+439    accountsd        0.5  13M+  
+109    powerd           0.5  5264K+
+3116   PerfPowerService 0.5  13M+  
+170    cfprefsd         0.5  4160K-
+147    dasd             0.5  11M+  
+1435   com.apple.WebKit 0.5  163M  
+136    opendirectoryd   0.4  12M+  
+97     UserEventAgent   0.4  7009K+
+Processes: 507 total, 10 running, 497 sleeping, 2829 threads 
+2026/12/14 16:41:57
+Load Avg: 5.66, 4.61, 3.77 
+CPU usage: 23.82% user, 9.62% sys, 66.54% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 1036 total, 121M resident, 90M private, 638M shared.
+PhysMem: 7058M used (1325M wired, 2046M compressor), 557M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 483994060/366G in, 481876835/362G out.
+Disks: 75470311/1051G read, 14991435/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             32.2 392M  
+472    fileproviderd    13.6 43M+  
+82994  cloudd           12.3 13M+  
+77689  nsurlsessiond    11.3 7264K-
+0      kernel_task      11.0 312M- 
+8795   bird             7.5  14M+  
+47717  com.docker.backe 6.6  138M  
+443    trustd           4.6  8400K 
+41135  redis-server     4.3  9920K 
+36314  top              3.4  4544K+
+486    Finder           3.2  96M+  
+15877  com.apple.appkit 1.3  31M+  
+310    com.apple.Driver 1.2  30M   
+174    runningboardd    1.2  10M   
+34897  python3.12       1.1  21M+  
+606    com.apple.CloudD 1.1  6592K+
+95     logd             0.9  22M+  
+147    dasd             0.9  11M+  
+398    distnoted        0.9  3728K+
+137    apsd             0.8  8945K+
+439    accountsd        0.8  13M   
+93633  CloudTelemetrySe 0.7  7872K+
+532    akd              0.6  9825K+
+2150   adid             0.6  2560K 
+124    mds              0.6  42M+  
+9823   postgres         0.6  14M   
+99     fseventsd        0.5  6544K 
+161    notifyd          0.4  4096K 
+167    WindowServer     0.4  466M  
+1      launchd          0.4  22M   
+1856   Claude Helper (R 0.4  1317M+
+1435   com.apple.WebKit 0.4  163M  
+324    mds_stores       0.3  25M-  
+335    filecoordination 0.3  6528K 
+210    symptomsd        0.3  7792K 
+109    powerd           0.3  5264K 
+1823   Claude           0.3  353M- 
+304    AdskLicensingSer 0.3  15M   
+302    mysqld           0.3  366M  
+3116   PerfPowerService 0.3  13M+  
+Processes: 507 total, 8 running, 499 sleeping, 2829 threads 
+2026/12/14 16:41:58
+Load Avg: 5.66, 4.61, 3.77 
+CPU usage: 44.41% user, 17.36% sys, 38.21% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 90M private, 638M shared.
+PhysMem: 7072M used (1326M wired, 2045M compressor), 544M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 484085312/366G in, 481968080/362G out.
+Disks: 75470333/1051G read, 14991694/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.2 392M  
+36325  k6               82.6 113M+ 
+36329  postgres         27.7 11M+  
+0      kernel_task      27.3 312M  
+36331  postgres         25.2 10M+  
+36330  postgres         24.4 10M+  
+36333  postgres         24.4 11M+  
+36335  postgres         23.9 10M+  
+36334  postgres         22.9 10M+  
+36332  postgres         22.8 10M+  
+36336  postgres         22.1 10M+  
+36338  postgres         22.0 10M+  
+36337  postgres         21.9 11M+  
+41135  redis-server     18.4 9920K 
+472    fileproviderd    7.0  45M+  
+36314  top              3.7  4608K+
+8795   bird             1.4  13M-  
+77689  nsurlsessiond    1.0  7264K 
+82994  cloudd           0.7  13M-  
+606    com.apple.CloudD 0.6  6592K 
+310    com.apple.Driver 0.5  30M   
+174    runningboardd    0.4  10M   
+1435   com.apple.WebKit 0.2  163M  
+206    airportd         0.2  18M-  
+99     fseventsd        0.2  6544K 
+398    distnoted        0.2  3728K 
+47717  com.docker.backe 0.2  138M- 
+95     logd             0.2  22M-  
+167    WindowServer     0.2  466M  
+5585   claude           0.2  214M- 
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+486    Finder           0.1  96M   
+34897  python3.12       0.1  21M   
+138    launchservicesd  0.1  7328K 
+93633  CloudTelemetrySe 0.1  7872K 
+324    mds_stores       0.1  25M   
+155    revisiond        0.1  3856K-
+1823   Claude           0.1  353M  
+15877  com.apple.appkit 0.0  31M   
+Processes: 507 total, 11 running, 496 sleeping, 2824 threads 
+2026/12/14 16:41:59
+Load Avg: 5.66, 4.61, 3.77 
+CPU usage: 44.52% user, 17.46% sys, 38.0% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 90M private, 638M shared.
+PhysMem: 7087M used (1326M wired, 2045M compressor), 527M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 484176669/366G in, 482059437/362G out.
+Disks: 75470345/1051G read, 14991904/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.8 392M+ 
+36325  k6               76.0 127M+ 
+0      kernel_task      27.2 312M+ 
+36332  postgres         25.1 10M   
+36331  postgres         24.9 10M   
+36337  postgres         24.8 11M   
+36329  postgres         24.5 11M   
+36334  postgres         24.0 10M   
+36336  postgres         24.0 10M   
+36338  postgres         23.2 10M   
+36330  postgres         21.5 10M   
+36333  postgres         20.9 11M   
+41135  redis-server     18.4 9920K 
+36335  postgres         18.4 10M   
+472    fileproviderd    8.1  42M-  
+486    Finder           6.7  96M   
+36314  top              3.6  4608K 
+15877  com.apple.appkit 1.8  31M   
+8795   bird             1.4  13M   
+77689  nsurlsessiond    1.0  7248K-
+124    mds              0.9  42M   
+82994  cloudd           0.7  13M   
+324    mds_stores       0.6  25M+  
+36307  mdworker_shared  0.5  3040K 
+310    com.apple.Driver 0.5  30M   
+606    com.apple.CloudD 0.5  6592K 
+174    runningboardd    0.3  10M   
+34897  python3.12       0.3  21M   
+95     logd             0.3  22M+  
+1435   com.apple.WebKit 0.2  163M  
+161    notifyd          0.2  4096K 
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+167    WindowServer     0.2  466M  
+147    dasd             0.1  11M   
+99     fseventsd        0.1  6544K 
+303    cer_service      0.1  16M   
+36309  mdworker_shared  0.1  2880K 
+1823   Claude           0.1  353M  
+138    launchservicesd  0.1  7328K 
+Processes: 507 total, 14 running, 493 sleeping, 2828 threads 
+2026/12/14 16:42:00
+Load Avg: 5.66, 4.61, 3.77 
+CPU usage: 42.27% user, 16.93% sys, 40.79% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 90M private, 638M shared.
+PhysMem: 7098M used (1337M wired, 2042M compressor), 517M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 484268622/366G in, 482151391/362G out.
+Disks: 75470346/1051G read, 14991904/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             93.4 392M  
+36325  k6               73.9 127M+ 
+0      kernel_task      27.1 312M- 
+36335  postgres         25.5 10M   
+36334  postgres         24.7 10M   
+36329  postgres         24.3 11M   
+36333  postgres         24.3 11M   
+36332  postgres         24.0 10M   
+36337  postgres         23.9 11M   
+36336  postgres         23.6 10M   
+36331  postgres         23.4 10M   
+36338  postgres         21.5 10M   
+36330  postgres         19.7 10M   
+41135  redis-server     18.8 9920K 
+36314  top              3.6  4608K 
+167    WindowServer     0.8  472M+ 
+1856   Claude Helper (R 0.8  1317M+
+310    com.apple.Driver 0.5  30M   
+206    airportd         0.3  18M   
+3116   PerfPowerService 0.2  13M-  
+483    ControlCenter    0.2  49M   
+1435   com.apple.WebKit 0.2  163M  
+77689  nsurlsessiond    0.2  7248K 
+304    AdskLicensingSer 0.2  15M   
+302    mysqld           0.1  366M  
+34897  python3.12       0.1  21M   
+1836   Claude Helper    0.1  242M- 
+1823   Claude           0.1  353M  
+131    syslogd          0.1  2096K+
+147    dasd             0.0  11M   
+163    corebrightnessd  0.0  4496K 
+47717  com.docker.backe 0.0  138M  
+77162  com.apple.WebKit 0.0  722M  
+5585   claude           0.0  214M  
+210    symptomsd        0.0  7792K 
+99     fseventsd        0.0  6544K 
+8795   bird             0.0  13M-  
+136    opendirectoryd   0.0  12M   
+400    cfprefsd         0.0  4224K 
+290    audioclocksyncd  0.0  2880K 
+Processes: 507 total, 5 running, 502 sleeping, 2762 threads 
+2026/12/14 16:42:01
+Load Avg: 5.61, 4.62, 3.77 
+CPU usage: 42.85% user, 16.87% sys, 40.27% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 90M private, 638M shared.
+PhysMem: 7097M used (1337M wired, 2042M compressor), 519M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 484360869/366G in, 482243639/362G out.
+Disks: 75470349/1051G read, 14991904/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.2 392M+ 
+36325  k6               75.5 127M+ 
+36336  postgres         27.0 10M   
+0      kernel_task      27.0 312M- 
+36329  postgres         25.7 11M   
+36335  postgres         25.6 10M   
+36338  postgres         24.7 10M   
+36332  postgres         24.0 10M   
+36333  postgres         23.9 11M   
+36337  postgres         23.6 11M   
+36330  postgres         23.6 10M   
+36334  postgres         23.2 10M   
+41135  redis-server     18.2 9920K 
+36331  postgres         17.8 10M   
+36314  top              3.8  4608K 
+34897  python3.12       0.3  21M   
+174    runningboardd    0.2  10M-  
+82994  cloudd           0.2  13M   
+310    com.apple.Driver 0.2  30M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  472M+ 
+161    notifyd          0.2  4096K 
+304    AdskLicensingSer 0.2  15M   
+302    mysqld           0.1  366M  
+95     logd             0.1  22M+  
+1823   Claude           0.1  352M- 
+77162  com.apple.WebKit 0.1  722M  
+206    airportd         0.1  18M   
+47717  com.docker.backe 0.1  138M- 
+170    cfprefsd         0.1  4160K 
+163    corebrightnessd  0.0  4496K 
+14041  Electron         0.0  220M- 
+1      launchd          0.0  22M-  
+486    Finder           0.0  96M   
+109    powerd           0.0  5264K 
+1856   Claude Helper (R 0.0  1317M 
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+150    distnoted        0.0  2176K 
+Processes: 507 total, 7 running, 500 sleeping, 2763 threads 
+2026/12/14 16:42:02
+Load Avg: 5.61, 4.62, 3.77 
+CPU usage: 42.39% user, 16.56% sys, 41.3% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 90M private, 638M shared.
+PhysMem: 7099M used (1337M wired, 2042M compressor), 517M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 484452747/366G in, 482335514/362G out.
+Disks: 75470359/1051G read, 14991904/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.2 392M  
+36325  k6               76.6 129M+ 
+0      kernel_task      27.0 312M+ 
+36333  postgres         26.4 11M   
+36335  postgres         26.2 10M   
+36331  postgres         26.2 10M   
+36337  postgres         25.9 11M   
+36332  postgres         23.4 10M   
+36330  postgres         23.2 10M   
+36329  postgres         21.4 11M   
+36338  postgres         21.2 10M   
+36336  postgres         19.7 10M   
+36334  postgres         18.7 10M   
+41135  redis-server     18.5 9920K 
+36314  top              3.6  4608K 
+174    runningboardd    0.2  10M   
+1435   com.apple.WebKit 0.2  163M  
+310    com.apple.Driver 0.2  30M   
+167    WindowServer     0.2  472M  
+304    AdskLicensingSer 0.2  15M   
+302    mysqld           0.1  366M  
+1856   Claude Helper (R 0.1  1317M 
+5585   claude           0.1  214M  
+137    apsd             0.1  8993K+
+34897  python3.12       0.1  21M   
+1823   Claude           0.1  352M  
+163    corebrightnessd  0.1  4496K 
+47717  com.docker.backe 0.1  138M  
+481    Notes            0.0  61M   
+77162  com.apple.WebKit 0.0  722M  
+206    airportd         0.0  18M   
+509    gamepolicyd      0.0  5472K 
+161    notifyd          0.0  4096K 
+3116   PerfPowerService 0.0  13M   
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+290    audioclocksyncd  0.0  2880K 
+1836   Claude Helper    0.0  242M+ 
+95     logd             0.0  22M   
+14041  Electron         0.0  220M  
+Processes: 507 total, 7 running, 500 sleeping, 2758 threads 
+2026/12/14 16:42:03
+Load Avg: 5.61, 4.62, 3.77 
+CPU usage: 50.24% user, 15.80% sys, 33.95% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 90M private, 638M shared.
+PhysMem: 7111M used (1337M wired, 2040M compressor), 504M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 484541232/367G in, 482423999/362G out.
+Disks: 75470645/1052G read, 14991935/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.5 392M  
+36325  k6               72.6 134M+ 
+36332  postgres         30.8 10M-  
+36334  postgres         30.1 10M-  
+36336  postgres         29.7 10M-  
+36333  postgres         29.6 11M-  
+36329  postgres         29.6 11M-  
+36330  postgres         29.4 10M-  
+36335  postgres         29.4 10M-  
+36331  postgres         29.3 10M-  
+36338  postgres         28.7 10M-  
+0      kernel_task      26.2 312M+ 
+36337  postgres         25.0 11M-  
+41135  redis-server     16.2 9920K 
+36314  top              3.6  4608K 
+47751  com.docker.build 1.0  23M   
+47717  com.docker.backe 0.4  138M  
+310    com.apple.Driver 0.4  30M   
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M-  
+167    WindowServer     0.2  472M  
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+161    notifyd          0.2  4096K 
+9823   postgres         0.1  14M   
+1      launchd          0.1  22M+  
+1823   Claude           0.1  352M  
+163    corebrightnessd  0.1  4496K 
+170    cfprefsd         0.0  4160K 
+95     logd             0.0  22M   
+1836   Claude Helper    0.0  242M- 
+77162  com.apple.WebKit 0.0  722M  
+25125  CommCenter       0.0  6305K+
+136    opendirectoryd   0.0  12M   
+400    cfprefsd         0.0  4224K 
+509    gamepolicyd      0.0  5472K 
+290    audioclocksyncd  0.0  2880K 
+99     fseventsd        0.0  6544K 
+47714  com.docker.backe 0.0  36M   
+Processes: 507 total, 14 running, 493 sleeping, 2745 threads 
+2026/12/14 16:42:04
+Load Avg: 5.61, 4.62, 3.77 
+CPU usage: 51.96% user, 15.47% sys, 32.55% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 90M private, 638M shared.
+PhysMem: 7111M used (1337M wired, 2040M compressor), 505M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 484630893/367G in, 482513660/362G out.
+Disks: 75470645/1052G read, 14991935/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.3 392M  
+36325  k6               69.1 134M+ 
+36334  postgres         32.3 10M   
+36337  postgres         32.1 11M   
+36338  postgres         31.9 10M   
+36331  postgres         31.8 10M   
+36336  postgres         31.4 10M   
+36329  postgres         31.0 11M   
+36332  postgres         30.8 10M   
+36335  postgres         30.7 10M   
+36333  postgres         29.8 11M   
+36330  postgres         29.0 10M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     16.7 9920K 
+36314  top              3.5  4608K 
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+1823   Claude           0.2  352M+ 
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+167    WindowServer     0.2  472M  
+34897  python3.12       0.1  21M   
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+290    audioclocksyncd  0.0  2880K 
+77162  com.apple.WebKit 0.0  722M  
+9823   postgres         0.0  14M   
+138    launchservicesd  0.0  7296K 
+400    cfprefsd         0.0  4224K 
+509    gamepolicyd      0.0  5472K 
+136    opendirectoryd   0.0  12M   
+95     logd             0.0  22M   
+1837   Claude Helper    0.0  54M   
+1856   Claude Helper (R 0.0  1317M 
+310    com.apple.Driver 0.0  30M   
+3116   PerfPowerService 0.0  13M+  
+31452  Claude Helper (R 0.0  75M+  
+161    notifyd          0.0  4096K 
+170    cfprefsd         0.0  4160K 
+5585   claude           0.0  214M  
+Processes: 507 total, 13 running, 494 sleeping, 2745 threads 
+2026/12/14 16:42:05
+Load Avg: 5.61, 4.62, 3.77 
+CPU usage: 53.7% user, 15.47% sys, 31.44% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7126M used (1337M wired, 2036M compressor), 488M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 484722177/367G in, 482604944/362G out.
+Disks: 75470645/1052G read, 14991935/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.1 392M  
+36325  k6               73.5 138M+ 
+36334  postgres         32.5 10M   
+36333  postgres         32.3 11M   
+36331  postgres         31.8 10M   
+36332  postgres         31.4 10M   
+36338  postgres         31.3 10M   
+36329  postgres         31.3 11M   
+36330  postgres         31.2 10M   
+36336  postgres         31.2 10M   
+36335  postgres         30.9 10M   
+36337  postgres         30.8 11M   
+0      kernel_task      25.9 312M+ 
+41135  redis-server     16.5 9920K 
+36314  top              3.6  4624K+
+47819  docker-agent     0.8  37M   
+1856   Claude Helper (R 0.3  1317M+
+5585   claude           0.3  214M+ 
+34897  python3.12       0.3  21M   
+206    airportd         0.2  18M   
+1435   com.apple.WebKit 0.2  163M  
+1823   Claude           0.2  352M- 
+310    com.apple.Driver 0.2  30M   
+3116   PerfPowerService 0.2  13M-  
+167    WindowServer     0.2  472M- 
+302    mysqld           0.2  366M  
+1836   Claude Helper    0.2  242M+ 
+304    AdskLicensingSer 0.2  15M   
+161    notifyd          0.1  4096K 
+95     logd             0.1  22M+  
+47717  com.docker.backe 0.1  138M  
+77162  com.apple.WebKit 0.1  722M  
+163    corebrightnessd  0.1  4496K 
+170    cfprefsd         0.0  4208K+
+1      launchd          0.0  22M   
+210    symptomsd        0.0  7792K 
+9823   postgres         0.0  14M   
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+Processes: 507 total, 15 running, 492 sleeping, 2735 threads 
+2026/12/14 16:42:06
+Load Avg: 6.36, 4.79, 3.84 
+CPU usage: 53.34% user, 15.43% sys, 31.22% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7126M used (1337M wired, 2036M compressor), 489M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 484811111/367G in, 482693878/363G out.
+Disks: 75470645/1052G read, 14991935/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.4 392M  
+36325  k6               71.1 138M+ 
+36336  postgres         34.6 10M   
+36335  postgres         32.9 10M   
+36333  postgres         32.9 11M   
+36337  postgres         32.3 11M   
+36330  postgres         32.0 10M   
+36329  postgres         31.9 11M   
+36334  postgres         31.7 10M   
+36331  postgres         30.9 10M   
+36332  postgres         29.2 10M   
+36338  postgres         28.7 10M   
+0      kernel_task      25.5 312M+ 
+41135  redis-server     16.3 9920K 
+36314  top              6.1  4624K 
+174    runningboardd    0.2  10M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  472M- 
+302    mysqld           0.2  366M  
+47717  com.docker.backe 0.2  138M  
+304    AdskLicensingSer 0.2  15M   
+14041  Electron         0.1  220M  
+34897  python3.12       0.1  21M   
+163    corebrightnessd  0.1  4496K 
+1823   Claude           0.0  352M+ 
+150    distnoted        0.0  2176K 
+77162  com.apple.WebKit 0.0  722M  
+398    distnoted        0.0  3728K 
+1856   Claude Helper (R 0.0  1317M 
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+310    com.apple.Driver 0.0  30M   
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+509    gamepolicyd      0.0  5424K-
+97     UserEventAgent   0.0  6993K 
+138    launchservicesd  0.0  7296K 
+161    notifyd          0.0  4096K 
+160    bluetoothd       0.0  10M   
+1836   Claude Helper    0.0  242M- 
+Processes: 507 total, 8 running, 499 sleeping, 2734 threads 
+2026/12/14 16:42:07
+Load Avg: 6.36, 4.79, 3.84 
+CPU usage: 52.34% user, 15.80% sys, 31.85% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7128M used (1337M wired, 2036M compressor), 487M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 484900236/367G in, 482783003/363G out.
+Disks: 75470646/1052G read, 14991935/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.9 392M  
+36325  k6               70.4 141M+ 
+36329  postgres         32.7 11M   
+36331  postgres         32.3 10M   
+36334  postgres         32.1 10M   
+36330  postgres         31.5 10M   
+36338  postgres         31.5 10M   
+36335  postgres         31.3 10M   
+36337  postgres         30.9 11M   
+36332  postgres         30.4 10M   
+36333  postgres         30.4 11M   
+36336  postgres         29.5 10M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     16.5 9920K 
+36314  top              3.5  4640K+
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  472M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+5585   claude           0.2  214M+ 
+161    notifyd          0.1  4096K 
+134    contextstored    0.1  6752K+
+163    corebrightnessd  0.1  4496K 
+95     logd             0.1  22M   
+77162  com.apple.WebKit 0.1  722M  
+47717  com.docker.backe 0.1  138M  
+1823   Claude           0.0  352M  
+170    cfprefsd         0.0  4208K 
+1      launchd          0.0  22M   
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+310    com.apple.Driver 0.0  30M   
+400    cfprefsd         0.0  4224K 
+138    launchservicesd  0.0  7296K 
+136    opendirectoryd   0.0  12M   
+509    gamepolicyd      0.0  5424K 
+109    powerd           0.0  5216K-
+1856   Claude Helper (R 0.0  1317M+
+Processes: 507 total, 12 running, 495 sleeping, 2732 threads 
+2026/12/14 16:42:08
+Load Avg: 6.36, 4.79, 3.84 
+CPU usage: 52.93% user, 14.91% sys, 32.15% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7129M used (1331M wired, 2036M compressor), 487M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 484989535/367G in, 482872302/363G out.
+Disks: 75470647/1052G read, 14991935/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.3 392M  
+36325  k6               70.7 141M+ 
+36334  postgres         33.8 10M   
+36333  postgres         33.2 11M   
+36335  postgres         32.2 10M   
+36331  postgres         32.2 10M   
+36338  postgres         32.1 10M   
+36336  postgres         32.1 10M   
+36329  postgres         31.4 11M   
+36337  postgres         30.3 11M   
+36332  postgres         29.6 10M   
+36330  postgres         27.5 10M   
+0      kernel_task      25.6 312M+ 
+41135  redis-server     16.7 9920K 
+36314  top              3.6  4640K 
+310    com.apple.Driver 0.6  30M   
+174    runningboardd    0.2  10M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  466M- 
+302    mysqld           0.2  366M  
+1856   Claude Helper (R 0.2  1317M 
+304    AdskLicensingSer 0.2  15M   
+1823   Claude           0.1  352M+ 
+34897  python3.12       0.1  21M   
+1836   Claude Helper    0.1  242M+ 
+206    airportd         0.1  18M   
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+5585   claude           0.0  214M  
+290    audioclocksyncd  0.0  2880K 
+77162  com.apple.WebKit 0.0  722M  
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+509    gamepolicyd      0.0  5424K 
+9823   postgres         0.0  14M   
+138    launchservicesd  0.0  7296K 
+161    notifyd          0.0  4096K 
+95     logd             0.0  22M   
+170    cfprefsd         0.0  4208K 
+1      launchd          0.0  22M   
+Processes: 507 total, 15 running, 492 sleeping, 2730 threads 
+2026/12/14 16:42:09
+Load Avg: 6.36, 4.79, 3.84 
+CPU usage: 52.90% user, 15.45% sys, 31.64% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7130M used (1331M wired, 2036M compressor), 486M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 485078031/367G in, 482960798/363G out.
+Disks: 75470652/1052G read, 14991940/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.3 392M  
+36325  k6               68.6 141M+ 
+36335  postgres         33.5 10M   
+36330  postgres         33.2 10M   
+36333  postgres         32.3 11M   
+36338  postgres         31.8 10M   
+36334  postgres         31.8 10M   
+36337  postgres         31.7 11M   
+36336  postgres         31.1 10M   
+36332  postgres         30.9 10M   
+36331  postgres         30.5 10M   
+36329  postgres         30.0 11M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     16.0 9920K 
+36314  top              3.6  4640K 
+310    com.apple.Driver 0.3  30M   
+34897  python3.12       0.3  21M   
+1837   Claude Helper    0.3  54M   
+1435   com.apple.WebKit 0.3  163M  
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+1823   Claude           0.2  352M+ 
+167    WindowServer     0.2  466M  
+1856   Claude Helper (R 0.2  1318M+
+210    symptomsd        0.2  7792K 
+303    cer_service      0.1  16M   
+161    notifyd          0.1  4096K 
+174    runningboardd    0.1  10M   
+95     logd             0.1  22M   
+163    corebrightnessd  0.1  4496K 
+47717  com.docker.backe 0.1  138M  
+170    cfprefsd         0.0  4208K 
+77162  com.apple.WebKit 0.0  722M  
+77689  nsurlsessiond    0.0  7152K-
+1      launchd          0.0  22M-  
+206    airportd         0.0  18M   
+9823   postgres         0.0  14M   
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+Processes: 507 total, 10 running, 497 sleeping, 2729 threads 
+2026/12/14 16:42:10
+Load Avg: 6.36, 4.79, 3.84 
+CPU usage: 53.38% user, 14.63% sys, 31.98% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7124M used (1331M wired, 2035M compressor), 492M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 485166197/367G in, 483048961/363G out.
+Disks: 75470652/1052G read, 14991942/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.3 392M  
+36325  k6               70.1 141M+ 
+36332  postgres         34.3 10M   
+36337  postgres         33.6 11M   
+36333  postgres         33.0 11M   
+36336  postgres         32.4 10M   
+36330  postgres         32.3 10M   
+36335  postgres         31.8 10M   
+36338  postgres         31.5 10M   
+36329  postgres         30.5 11M   
+36331  postgres         28.2 10M   
+36334  postgres         27.3 10M   
+0      kernel_task      25.6 312M- 
+41135  redis-server     15.9 9920K 
+36314  top              3.6  4640K 
+310    com.apple.Driver 0.3  30M   
+206    airportd         0.2  18M   
+1435   com.apple.WebKit 0.2  163M  
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+304    AdskLicensingSer 0.2  15M   
+1856   Claude Helper (R 0.2  1318M+
+1823   Claude           0.1  352M+ 
+34897  python3.12       0.1  21M   
+174    runningboardd    0.1  10M   
+1836   Claude Helper    0.1  242M  
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+95     logd             0.1  22M+  
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+99     fseventsd        0.0  6544K 
+210    symptomsd        0.0  7792K 
+400    cfprefsd         0.0  4224K 
+9823   postgres         0.0  14M   
+5585   claude           0.0  214M  
+136    opendirectoryd   0.0  12M   
+150    distnoted        0.0  2176K 
+1837   Claude Helper    0.0  54M   
+77689  nsurlsessiond    0.0  7088K-
+Processes: 507 total, 10 running, 497 sleeping, 2738 threads 
+2026/12/14 16:42:11
+Load Avg: 6.81, 4.91, 3.89 
+CPU usage: 53.57% user, 15.51% sys, 30.91% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7125M used (1331M wired, 2035M compressor), 490M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 485254648/367G in, 483137412/363G out.
+Disks: 75470652/1052G read, 14991942/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.7 392M  
+36325  k6               68.5 141M+ 
+36334  postgres         33.2 10M   
+36330  postgres         33.2 10M   
+36329  postgres         33.0 11M   
+36336  postgres         32.7 10M   
+36335  postgres         32.4 10M   
+36333  postgres         32.0 11M   
+36332  postgres         31.8 10M   
+36331  postgres         31.7 10M   
+36338  postgres         31.6 10M   
+36337  postgres         31.1 11M   
+0      kernel_task      25.6 312M+ 
+41135  redis-server     15.9 9920K 
+36314  top              3.5  4640K 
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+167    WindowServer     0.2  466M+ 
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+1856   Claude Helper (R 0.1  1318M 
+96940  claude           0.1  157M+ 
+124    mds              0.1  42M   
+161    notifyd          0.1  4096K 
+36309  mdworker_shared  0.1  2880K 
+1836   Claude Helper    0.1  242M  
+14041  Electron         0.1  220M  
+1823   Claude           0.1  352M+ 
+95     logd             0.1  22M   
+170    cfprefsd         0.1  4208K 
+324    mds_stores       0.1  25M+  
+163    corebrightnessd  0.1  4496K 
+77162  com.apple.WebKit 0.0  722M  
+47717  com.docker.backe 0.0  138M  
+1      launchd          0.0  22M   
+290    audioclocksyncd  0.0  2880K 
+310    com.apple.Driver 0.0  30M   
+479    Safari           0.0  238M+ 
+138    launchservicesd  0.0  7296K 
+Processes: 507 total, 9 running, 498 sleeping, 2734 threads 
+2026/12/14 16:42:13
+Load Avg: 6.81, 4.91, 3.89 
+CPU usage: 52.82% user, 15.72% sys, 31.44% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7156M used (1325M wired, 2035M compressor), 460M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 485343969/367G in, 483226733/363G out.
+Disks: 75470652/1052G read, 14991942/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.5 392M  
+36325  k6               77.8 153M+ 
+36333  postgres         32.8 11M   
+36332  postgres         31.9 10M   
+36337  postgres         31.4 11M   
+36336  postgres         31.2 10M   
+36331  postgres         31.1 10M   
+36329  postgres         30.7 11M   
+36338  postgres         30.5 10M   
+36334  postgres         30.2 10M   
+36335  postgres         30.2 10M   
+36330  postgres         28.6 10M   
+0      kernel_task      25.9 312M+ 
+41135  redis-server     16.6 9920K 
+36314  top              3.9  4640K 
+34897  python3.12       0.5  21M+  
+1836   Claude Helper    0.3  257M+ 
+1856   Claude Helper (R 0.3  1318M+
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+310    com.apple.Driver 0.2  30M   
+167    WindowServer     0.2  466M  
+304    AdskLicensingSer 0.2  15M   
+5585   claude           0.1  214M  
+210    symptomsd        0.1  7792K 
+47717  com.docker.backe 0.1  138M  
+1823   Claude           0.1  352M  
+163    corebrightnessd  0.1  4496K 
+206    airportd         0.0  18M   
+290    audioclocksyncd  0.0  2880K 
+77162  com.apple.WebKit 0.0  722M  
+509    gamepolicyd      0.0  5424K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+138    launchservicesd  0.0  7296K 
+95     logd             0.0  22M   
+161    notifyd          0.0  4096K 
+47750  Docker Desktop   0.0  89M   
+Processes: 507 total, 10 running, 497 sleeping, 2734 threads 
+2026/12/14 16:42:14
+Load Avg: 6.81, 4.91, 3.89 
+CPU usage: 53.56% user, 14.74% sys, 31.69% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7154M used (1325M wired, 2035M compressor), 461M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 485431916/367G in, 483314680/363G out.
+Disks: 75470652/1052G read, 14991942/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.1 392M  
+36325  k6               70.9 153M+ 
+36330  postgres         32.8 10M   
+36332  postgres         32.7 10M   
+36334  postgres         32.6 10M   
+36335  postgres         31.7 10M   
+36337  postgres         31.6 11M   
+36336  postgres         31.5 10M   
+36333  postgres         31.4 11M   
+36338  postgres         31.0 10M   
+36331  postgres         30.5 10M   
+36329  postgres         30.3 11M   
+0      kernel_task      25.4 312M+ 
+41135  redis-server     15.5 9920K 
+36314  top              3.5  4640K 
+167    WindowServer     0.2  466M+ 
+174    runningboardd    0.2  10M   
+1435   com.apple.WebKit 0.2  163M  
+302    mysqld           0.2  366M  
+161    notifyd          0.2  4096K 
+304    AdskLicensingSer 0.2  15M   
+34897  python3.12       0.1  21M   
+95     logd             0.1  22M   
+9823   postgres         0.1  14M   
+400    cfprefsd         0.1  4224K 
+170    cfprefsd         0.1  4208K 
+1823   Claude           0.1  352M  
+310    com.apple.Driver 0.1  30M   
+136    opendirectoryd   0.1  12M+  
+1      launchd          0.1  22M   
+163    corebrightnessd  0.1  4496K 
+47717  com.docker.backe 0.1  138M  
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+1856   Claude Helper (R 0.0  1318M+
+509    gamepolicyd      0.0  5424K 
+96940  claude           0.0  157M  
+138    launchservicesd  0.0  7296K 
+109    powerd           0.0  5216K 
+1836   Claude Helper    0.0  257M- 
+Processes: 507 total, 13 running, 494 sleeping, 2728 threads 
+2026/12/14 16:42:15
+Load Avg: 6.81, 4.91, 3.89 
+CPU usage: 52.83% user, 15.39% sys, 31.77% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7166M used (1325M wired, 2035M compressor), 448M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 485521073/367G in, 483403837/363G out.
+Disks: 75470652/1052G read, 14991942/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.0 392M  
+36325  k6               70.0 162M+ 
+36333  postgres         33.8 11M   
+36334  postgres         33.3 10M   
+36330  postgres         33.2 10M   
+36329  postgres         32.8 11M   
+36331  postgres         32.4 10M   
+36335  postgres         31.8 10M   
+36336  postgres         31.3 10M   
+36332  postgres         30.7 10M   
+36338  postgres         29.0 10M   
+36337  postgres         27.5 11M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     16.8 9920K 
+36314  top              3.6  4640K 
+304    AdskLicensingSer 0.5  15M   
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+302    mysqld           0.2  366M  
+1856   Claude Helper (R 0.2  1318M-
+167    WindowServer     0.2  466M  
+161    notifyd          0.1  4096K 
+1823   Claude           0.1  352M+ 
+1836   Claude Helper    0.1  257M  
+310    com.apple.Driver 0.1  30M   
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+170    cfprefsd         0.0  4208K 
+1      launchd          0.0  22M   
+77162  com.apple.WebKit 0.0  722M  
+95     logd             0.0  22M   
+206    airportd         0.0  18M   
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+5585   claude           0.0  214M- 
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+109    powerd           0.0  5216K 
+3116   PerfPowerService 0.0  13M   
+14175  Antigravity IDE  0.0  76M   
+Processes: 507 total, 9 running, 498 sleeping, 2731 threads 
+2026/12/14 16:42:16
+Load Avg: 6.81, 4.91, 3.89 
+CPU usage: 53.57% user, 16.13% sys, 30.29% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7169M used (1325M wired, 2035M compressor), 446M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 485611820/367G in, 483494584/363G out.
+Disks: 75470659/1052G read, 14992163/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.6 392M  
+36325  k6               71.1 163M+ 
+36335  postgres         34.4 10M   
+36331  postgres         33.1 10M   
+36336  postgres         33.1 10M   
+36338  postgres         33.0 10M   
+36333  postgres         32.9 11M   
+36330  postgres         32.8 10M   
+36332  postgres         32.5 10M   
+36337  postgres         31.3 11M   
+36329  postgres         31.3 11M   
+36334  postgres         29.2 10M   
+0      kernel_task      25.9 312M+ 
+41135  redis-server     16.0 9920K 
+36314  top              3.5  4640K 
+1      launchd          2.5  22M+  
+310    com.apple.Driver 0.5  30M   
+206    airportd         0.2  18M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+304    AdskLicensingSer 0.2  15M   
+1823   Claude           0.2  352M+ 
+34897  python3.12       0.1  21M   
+9823   postgres         0.1  14M   
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+14041  Electron         0.1  220M  
+1837   Claude Helper    0.0  54M   
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+95     logd             0.0  22M   
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+210    symptomsd        0.0  7792K 
+161    notifyd          0.0  4096K 
+150    distnoted        0.0  2176K 
+138    launchservicesd  0.0  7296K 
+509    gamepolicyd      0.0  5424K 
+Processes: 507 total, 9 running, 498 sleeping, 2727 threads 
+2026/12/14 16:42:17
+Load Avg: 7.23, 5.03, 3.93 
+CPU usage: 52.94% user, 15.28% sys, 31.76% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7161M used (1316M wired, 2035M compressor), 455M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 485700981/367G in, 483583745/363G out.
+Disks: 75470659/1052G read, 14992163/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.8 392M  
+36325  k6               68.2 169M+ 
+36333  postgres         33.4 11M   
+36335  postgres         33.1 10M   
+36336  postgres         31.4 10M   
+36329  postgres         31.4 11M   
+36331  postgres         31.3 10M   
+36337  postgres         31.2 11M   
+36338  postgres         31.1 10M   
+36334  postgres         30.9 10M   
+36332  postgres         30.6 10M   
+36330  postgres         30.5 10M   
+0      kernel_task      25.6 312M+ 
+41135  redis-server     16.5 9920K 
+36314  top              5.7  4640K 
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.3  163M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+47717  com.docker.backe 0.2  138M  
+304    AdskLicensingSer 0.2  15M   
+161    notifyd          0.1  4096K 
+170    cfprefsd         0.0  4208K 
+163    corebrightnessd  0.0  4496K 
+77162  com.apple.WebKit 0.0  722M  
+95     logd             0.0  22M   
+1823   Claude           0.0  352M  
+310    com.apple.Driver 0.0  30M   
+290    audioclocksyncd  0.0  2880K 
+1      launchd          0.0  22M   
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+509    gamepolicyd      0.0  5424K 
+1856   Claude Helper (R 0.0  1318M 
+136    opendirectoryd   0.0  12M   
+1836   Claude Helper    0.0  252M- 
+109    powerd           0.0  5216K 
+138    launchservicesd  0.0  7296K 
+14439  Antigravity IDE  0.0  38M   
+Processes: 507 total, 7 running, 500 sleeping, 2728 threads 
+2026/12/14 16:42:18
+Load Avg: 7.23, 5.03, 3.93 
+CPU usage: 53.56% user, 14.98% sys, 31.44% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7162M used (1316M wired, 2034M compressor), 453M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 485789364/367G in, 483672134/363G out.
+Disks: 75470659/1052G read, 14992163/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             96.3 392M  
+36325  k6               68.1 169M+ 
+36332  postgres         33.5 10M   
+36336  postgres         33.1 10M   
+36337  postgres         33.0 11M   
+36333  postgres         32.7 11M   
+36334  postgres         32.6 10M   
+36331  postgres         32.1 10M   
+36329  postgres         32.1 11M   
+36338  postgres         31.3 10M   
+36335  postgres         30.9 10M   
+36330  postgres         29.6 10M   
+0      kernel_task      25.5 312M+ 
+41135  redis-server     15.4 9920K 
+36314  top              3.6  4640K 
+1856   Claude Helper (R 0.5  1318M+
+206    airportd         0.3  18M+  
+310    com.apple.Driver 0.3  30M   
+174    runningboardd    0.2  10M   
+1435   com.apple.WebKit 0.2  163M  
+1823   Claude           0.2  352M+ 
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+5585   claude           0.2  214M  
+304    AdskLicensingSer 0.1  15M   
+14041  Electron         0.1  220M  
+34897  python3.12       0.1  21M   
+210    symptomsd        0.1  7792K 
+1836   Claude Helper    0.1  252M  
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+95     logd             0.0  22M   
+77162  com.apple.WebKit 0.0  722M  
+9823   postgres         0.0  14M   
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+509    gamepolicyd      0.0  5424K 
+136    opendirectoryd   0.0  12M   
+138    launchservicesd  0.0  7296K 
+1837   Claude Helper    0.0  54M+  
+Processes: 507 total, 12 running, 495 sleeping, 2727 threads 
+2026/12/14 16:42:19
+Load Avg: 7.23, 5.03, 3.93 
+CPU usage: 53.86% user, 15.21% sys, 30.92% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7163M used (1316M wired, 2034M compressor), 452M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 485877876/367G in, 483760646/363G out.
+Disks: 75470666/1052G read, 14992168/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.4 392M  
+36325  k6               69.8 169M  
+36336  postgres         34.7 10M   
+36334  postgres         33.9 10M   
+36329  postgres         32.8 11M   
+36335  postgres         32.8 10M   
+36338  postgres         32.1 10M   
+36331  postgres         31.9 10M   
+36333  postgres         31.8 11M   
+36332  postgres         31.6 10M   
+36330  postgres         31.2 10M   
+36337  postgres         30.9 11M   
+0      kernel_task      25.5 312M+ 
+41135  redis-server     16.1 9920K 
+36314  top              3.7  4640K 
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  466M- 
+302    mysqld           0.2  366M  
+174    runningboardd    0.2  10M   
+304    AdskLicensingSer 0.2  15M   
+303    cer_service      0.1  16M   
+1823   Claude           0.1  352M+ 
+161    notifyd          0.1  4096K 
+163    corebrightnessd  0.1  4496K 
+290    audioclocksyncd  0.1  2880K 
+1856   Claude Helper (R 0.1  1318M 
+47717  com.docker.backe 0.1  138M  
+95     logd             0.0  22M   
+77162  com.apple.WebKit 0.0  722M  
+170    cfprefsd         0.0  4208K 
+310    com.apple.Driver 0.0  30M   
+1      launchd          0.0  22M   
+1837   Claude Helper    0.0  54M+  
+3116   PerfPowerService 0.0  13M+  
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+138    launchservicesd  0.0  7296K 
+324    mds_stores       0.0  25M+  
+Processes: 507 total, 4 running, 503 sleeping, 2726 threads 
+2026/12/14 16:42:20
+Load Avg: 7.23, 5.03, 3.93 
+CPU usage: 52.63% user, 15.46% sys, 31.90% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7155M used (1306M wired, 2034M compressor), 460M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 485967115/368G in, 483849885/363G out.
+Disks: 75470667/1052G read, 14992168/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.1 392M  
+36325  k6               69.1 169M  
+36329  postgres         33.2 11M   
+36332  postgres         32.4 10M   
+36330  postgres         32.4 10M   
+36333  postgres         32.1 11M   
+36335  postgres         32.0 10M   
+36334  postgres         31.6 10M   
+36338  postgres         31.2 10M   
+36337  postgres         30.8 11M   
+36336  postgres         30.0 10M   
+36331  postgres         29.9 10M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     16.6 9920K 
+36314  top              3.6  4640K 
+310    com.apple.Driver 0.7  30M-  
+206    airportd         0.4  18M   
+1435   com.apple.WebKit 0.2  163M  
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+304    AdskLicensingSer 0.2  15M   
+34897  python3.12       0.1  21M   
+1823   Claude           0.1  352M  
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+124    mds              0.0  42M+  
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+9823   postgres         0.0  14M   
+136    opendirectoryd   0.0  12M   
+1856   Claude Helper (R 0.0  1318M 
+161    notifyd          0.0  4096K 
+95     logd             0.0  22M   
+97     UserEventAgent   0.0  6993K 
+210    symptomsd        0.0  7792K 
+281    WirelessRadioMan 0.0  3696K-
+1837   Claude Helper    0.0  54M-  
+174    runningboardd    0.0  10M   
+509    gamepolicyd      0.0  5424K 
+Processes: 507 total, 10 running, 497 sleeping, 2727 threads 
+2026/12/14 16:42:21
+Load Avg: 7.21, 5.06, 3.95 
+CPU usage: 54.44% user, 17.3% sys, 28.51% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7156M used (1306M wired, 2034M compressor), 458M unused.
+VM: 227T vsize, 6144M framework vsize, 695813(0) swapins, 971953(0) swapouts.
+Networks: packets: 486055736/368G in, 483938506/363G out.
+Disks: 75472379/1052G read, 14992168/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.4 392M  
+36325  k6               71.2 169M  
+36333  postgres         33.9 11M   
+36338  postgres         33.5 10M   
+36332  postgres         33.3 10M   
+36331  postgres         33.2 10M   
+36329  postgres         33.1 11M   
+36337  postgres         32.4 11M   
+36336  postgres         32.0 10M   
+36335  postgres         31.8 10M   
+36330  postgres         31.5 10M   
+36334  postgres         29.9 10M   
+0      kernel_task      27.6 312M+ 
+41135  redis-server     16.2 9920K 
+472    fileproviderd    9.4  44M+  
+36314  top              3.6  4640K 
+147    dasd             1.0  11M+  
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+1      launchd          0.2  22M   
+310    com.apple.Driver 0.2  30M   
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+304    AdskLicensingSer 0.2  15M   
+161    notifyd          0.2  4096K 
+1856   Claude Helper (R 0.2  1318M 
+1823   Claude           0.1  352M+ 
+15877  com.apple.appkit 0.1  31M   
+1836   Claude Helper    0.1  242M  
+5585   claude           0.1  214M  
+206    airportd         0.1  18M+  
+95     logd             0.1  22M   
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+14041  Electron         0.0  220M  
+170    cfprefsd         0.0  4208K 
+77162  com.apple.WebKit 0.0  722M  
+138    launchservicesd  0.0  7296K 
+290    audioclocksyncd  0.0  2880K 
+Processes: 507 total, 13 running, 494 sleeping, 2726 threads 
+2026/12/14 16:42:22
+Load Avg: 7.21, 5.06, 3.95 
+CPU usage: 54.19% user, 16.66% sys, 29.13% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7173M used (1306M wired, 2031M compressor), 442M unused.
+VM: 227T vsize, 6144M framework vsize, 695817(4) swapins, 971953(0) swapouts.
+Networks: packets: 486144619/368G in, 484027391/363G out.
+Disks: 75474384/1052G read, 14992168/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.6 392M  
+36325  k6               69.2 183M+ 
+36329  postgres         35.1 11M   
+36333  postgres         33.9 11M   
+36338  postgres         32.6 10M   
+36336  postgres         32.0 10M   
+36335  postgres         31.9 10M   
+36332  postgres         31.8 10M   
+36330  postgres         31.8 10M   
+36337  postgres         31.7 11M   
+36331  postgres         31.4 10M   
+36334  postgres         31.2 10M   
+0      kernel_task      28.1 312M- 
+41135  redis-server     16.8 9920K 
+472    fileproviderd    12.3 44M   
+36314  top              3.5  4640K 
+1856   Claude Helper (R 0.6  1318M+
+1823   Claude           0.5  352M+ 
+174    runningboardd    0.2  10M   
+1435   com.apple.WebKit 0.2  163M  
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+15877  com.apple.appkit 0.2  31M+  
+304    AdskLicensingSer 0.2  15M   
+310    com.apple.Driver 0.2  30M   
+1837   Claude Helper    0.1  54M+  
+34897  python3.12       0.1  21M   
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.0  4496K 
+95     logd             0.0  22M   
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+124    mds              0.0  42M   
+509    gamepolicyd      0.0  5424K 
+400    cfprefsd         0.0  4224K 
+9823   postgres         0.0  14M   
+136    opendirectoryd   0.0  12M   
+161    notifyd          0.0  4096K 
+14041  Electron         0.0  220M  
+335    filecoordination 0.0  6384K 
+Processes: 504 total, 14 running, 490 sleeping, 2721 threads 
+2026/12/14 16:42:23
+Load Avg: 7.21, 5.06, 3.95 
+CPU usage: 55.29% user, 17.36% sys, 27.33% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7166M used (1306M wired, 2028M compressor), 449M unused.
+VM: 226T vsize, 6144M framework vsize, 695817(0) swapins, 971953(0) swapouts.
+Networks: packets: 486231991/368G in, 484114763/364G out.
+Disks: 75476319/1052G read, 14992168/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.6 392M  
+36325  k6               70.6 183M  
+36336  postgres         34.6 10M   
+36330  postgres         34.1 10M   
+36333  postgres         32.9 11M   
+36338  postgres         32.8 10M   
+36335  postgres         32.6 10M   
+36334  postgres         32.5 10M   
+36337  postgres         32.2 11M   
+36329  postgres         31.6 11M   
+36332  postgres         31.2 10M   
+36331  postgres         29.3 10M   
+0      kernel_task      27.9 312M+ 
+41135  redis-server     15.7 9920K 
+472    fileproviderd    10.8 44M   
+206    airportd         5.6  18M   
+435    WiFiAgent        3.5  23M+  
+36314  top              3.5  4640K 
+483    ControlCenter    1.2  49M-  
+47717  com.docker.backe 0.4  138M  
+34897  python3.12       0.3  21M   
+47751  com.docker.build 0.3  23M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+310    com.apple.Driver 0.2  30M   
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+1      launchd          0.2  22M+  
+161    notifyd          0.2  4096K 
+304    AdskLicensingSer 0.1  15M   
+5585   claude           0.1  214M  
+95     logd             0.1  22M   
+1823   Claude           0.1  352M+ 
+392    trustd           0.1  9808K 
+170    cfprefsd         0.1  4208K 
+136    opendirectoryd   0.1  12M   
+77162  com.apple.WebKit 0.1  722M  
+163    corebrightnessd  0.0  4496K 
+400    cfprefsd         0.0  4224K 
+107    configd          0.0  6368K 
+Processes: 504 total, 15 running, 489 sleeping, 2722 threads 
+2026/12/14 16:42:24
+Load Avg: 7.21, 5.06, 3.95 
+CPU usage: 54.29% user, 17.7% sys, 28.62% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7167M used (1306M wired, 2028M compressor), 449M unused.
+VM: 226T vsize, 6144M framework vsize, 695817(0) swapins, 971953(0) swapouts.
+Networks: packets: 486321164/368G in, 484203936/364G out.
+Disks: 75478412/1052G read, 14992170/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.8 392M  
+36325  k6               71.5 183M+ 
+36332  postgres         34.1 10M   
+36338  postgres         33.8 10M   
+36331  postgres         33.5 10M   
+36334  postgres         33.0 10M   
+36329  postgres         32.8 11M   
+36335  postgres         32.5 10M   
+36330  postgres         32.2 10M   
+36336  postgres         32.1 10M   
+36337  postgres         31.9 11M   
+36333  postgres         30.2 11M   
+0      kernel_task      28.1 312M+ 
+41135  redis-server     16.7 9920K 
+472    fileproviderd    11.8 44M   
+36314  top              3.6  4640K 
+5585   claude           1.1  214M  
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  466M+ 
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+1856   Claude Helper (R 0.1  1318M 
+1823   Claude           0.1  352M  
+34897  python3.12       0.1  21M   
+1836   Claude Helper    0.1  242M  
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+310    com.apple.Driver 0.0  30M   
+77162  com.apple.WebKit 0.0  722M  
+136    opendirectoryd   0.0  12M   
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+99     fseventsd        0.0  6528K 
+324    mds_stores       0.0  25M-  
+1837   Claude Helper    0.0  54M-  
+161    notifyd          0.0  4096K 
+95     logd             0.0  22M   
+170    cfprefsd         0.0  4208K 
+3116   PerfPowerService 0.0  13M-  
+Processes: 504 total, 15 running, 489 sleeping, 2721 threads 
+2026/12/14 16:42:25
+Load Avg: 7.21, 5.06, 3.95 
+CPU usage: 54.73% user, 16.97% sys, 28.29% idle 
+SharedLibs: 400M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7167M used (1306M wired, 2028M compressor), 447M unused.
+VM: 226T vsize, 6144M framework vsize, 695821(4) swapins, 971953(0) swapouts.
+Networks: packets: 486409858/368G in, 484292631/364G out.
+Disks: 75480467/1052G read, 14992170/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.9 392M  
+36325  k6               69.7 183M  
+36332  postgres         35.4 10M   
+36330  postgres         34.5 10M   
+36335  postgres         32.9 10M   
+36336  postgres         32.7 10M   
+36338  postgres         32.5 10M   
+36333  postgres         32.1 11M   
+36329  postgres         31.8 11M   
+36331  postgres         31.3 10M   
+36334  postgres         31.0 10M   
+36337  postgres         30.9 11M   
+0      kernel_task      28.2 312M+ 
+41135  redis-server     16.7 9920K 
+472    fileproviderd    11.7 44M   
+36314  top              3.5  4640K 
+310    com.apple.Driver 0.5  30M   
+1856   Claude Helper (R 0.4  1317M-
+34897  python3.12       0.4  21M   
+206    airportd         0.4  18M-  
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+167    WindowServer     0.2  466M  
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+36309  mdworker_shared  0.1  2880K 
+161    notifyd          0.1  4096K 
+124    mds              0.1  42M   
+1823   Claude           0.1  352M  
+324    mds_stores       0.1  25M-  
+163    corebrightnessd  0.1  4496K 
+47717  com.docker.backe 0.1  138M  
+77162  com.apple.WebKit 0.1  722M  
+170    cfprefsd         0.0  4208K 
+95     logd             0.0  22M   
+1      launchd          0.0  22M   
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+138    launchservicesd  0.0  7296K 
+136    opendirectoryd   0.0  12M   
+Processes: 504 total, 10 running, 494 sleeping, 2723 threads 
+2026/12/14 16:42:26
+Load Avg: 7.11, 5.07, 3.96 
+CPU usage: 54.85% user, 16.97% sys, 28.16% idle 
+SharedLibs: 401M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7174M used (1306M wired, 2026M compressor), 441M unused.
+VM: 226T vsize, 6144M framework vsize, 695821(0) swapins, 971953(0) swapouts.
+Networks: packets: 486500095/368G in, 484382865/364G out.
+Disks: 75482046/1052G read, 14992171/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.5 392M  
+36325  k6               70.3 183M  
+36334  postgres         35.2 10M   
+36335  postgres         34.4 10M   
+36329  postgres         33.7 11M   
+36332  postgres         33.6 10M   
+36337  postgres         32.9 11M   
+36333  postgres         32.6 11M   
+36336  postgres         32.3 10M   
+36330  postgres         32.2 10M   
+36338  postgres         31.7 10M   
+36331  postgres         30.0 10M   
+0      kernel_task      27.4 312M+ 
+41135  redis-server     16.1 9920K 
+472    fileproviderd    11.8 44M   
+36314  top              3.6  4656K+
+595    passd            1.7  11M+  
+147    dasd             1.6  11M-  
+400    cfprefsd         0.3  4224K 
+404    UserEventAgent   0.3  8097K+
+1435   com.apple.WebKit 0.3  163M  
+1856   Claude Helper (R 0.2  1317M 
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+1823   Claude           0.2  352M+ 
+304    AdskLicensingSer 0.2  15M   
+47717  com.docker.backe 0.1  138M  
+486    Finder           0.1  96M   
+15877  com.apple.appkit 0.1  31M+  
+3116   PerfPowerService 0.1  13M+  
+34897  python3.12       0.1  21M   
+1836   Claude Helper    0.1  242M  
+14041  Electron         0.1  220M  
+163    corebrightnessd  0.1  4496K 
+77162  com.apple.WebKit 0.0  722M  
+310    com.apple.Driver 0.0  30M   
+290    audioclocksyncd  0.0  2880K 
+95     logd             0.0  22M   
+138    launchservicesd  0.0  7296K 
+Processes: 504 total, 13 running, 491 sleeping, 2726 threads 
+2026/12/14 16:42:27
+Load Avg: 7.11, 5.07, 3.96 
+CPU usage: 56.38% user, 16.62% sys, 26.98% idle 
+SharedLibs: 401M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7177M used (1306M wired, 2026M compressor), 439M unused.
+VM: 226T vsize, 6144M framework vsize, 695821(0) swapins, 971953(0) swapouts.
+Networks: packets: 486588316/368G in, 484471086/364G out.
+Disks: 75482053/1052G read, 14992171/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.6 392M  
+36325  k6               70.6 183M  
+36331  postgres         33.5 10M-  
+36332  postgres         33.4 10M-  
+36333  postgres         33.0 11M   
+36336  postgres         32.6 10M-  
+36329  postgres         32.4 11M   
+36337  postgres         32.1 11M-  
+36330  postgres         32.1 10M-  
+36338  postgres         31.9 10M   
+36335  postgres         31.0 10M-  
+36334  postgres         30.6 10M-  
+472    fileproviderd    26.0 44M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     16.0 9920K 
+36314  top              5.6  4656K 
+147    dasd             0.5  11M+  
+5585   claude           0.4  214M- 
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+161    notifyd          0.2  4096K 
+1      launchd          0.1  22M   
+304    AdskLicensingSer 0.1  15M   
+9823   postgres         0.1  14M   
+310    com.apple.Driver 0.1  30M   
+1823   Claude           0.1  352M  
+1836   Claude Helper    0.1  242M- 
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+170    cfprefsd         0.1  4208K 
+637    spotlightknowled 0.1  14M+  
+95     logd             0.0  22M   
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+509    gamepolicyd      0.0  5424K 
+400    cfprefsd         0.0  4224K 
+138    launchservicesd  0.0  7296K 
+Processes: 504 total, 8 running, 496 sleeping, 2715 threads 
+2026/12/14 16:42:28
+Load Avg: 7.11, 5.07, 3.96 
+CPU usage: 53.87% user, 15.25% sys, 30.87% idle 
+SharedLibs: 401M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7194M used (1306M wired, 2025M compressor), 423M unused.
+VM: 226T vsize, 6144M framework vsize, 695821(0) swapins, 971953(0) swapouts.
+Networks: packets: 486677755/368G in, 484560525/364G out.
+Disks: 75482079/1052G read, 14992172/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.7 392M  
+36325  k6               69.2 197M+ 
+36337  postgres         33.0 11M   
+36333  postgres         32.6 11M   
+36335  postgres         32.4 10M   
+36329  postgres         32.0 11M   
+36331  postgres         32.0 10M   
+36334  postgres         31.9 10M   
+36336  postgres         31.7 10M   
+36338  postgres         31.7 10M   
+36332  postgres         31.4 10M   
+36330  postgres         30.5 10M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     16.5 9920K 
+472    fileproviderd    4.9  42M-  
+36314  top              3.5  4656K 
+143    locationd        0.7  8833K+
+136    opendirectoryd   0.3  12M+  
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M- 
+134    contextstored    0.2  6720K+
+304    AdskLicensingSer 0.1  15M   
+15877  com.apple.appkit 0.1  31M   
+310    com.apple.Driver 0.1  30M   
+1823   Claude           0.1  352M+ 
+34897  python3.12       0.1  21M   
+77162  com.apple.WebKit 0.1  722M  
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+335    filecoordination 0.0  6368K-
+9823   postgres         0.0  14M   
+99     fseventsd        0.0  6528K 
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+509    gamepolicyd      0.0  5424K 
+1856   Claude Helper (R 0.0  1317M 
+138    launchservicesd  0.0  7296K 
+5585   claude           0.0  214M  
+Processes: 504 total, 11 running, 493 sleeping, 2719 threads 
+2026/12/14 16:42:29
+Load Avg: 7.11, 5.07, 3.96 
+CPU usage: 52.53% user, 15.82% sys, 31.64% idle 
+SharedLibs: 401M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7194M used (1306M wired, 2025M compressor), 420M unused.
+VM: 226T vsize, 6144M framework vsize, 695821(0) swapins, 971953(0) swapouts.
+Networks: packets: 486767725/368G in, 484650495/364G out.
+Disks: 75482080/1052G read, 14992177/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.0 392M+ 
+36325  k6               70.9 195M- 
+36334  postgres         33.2 10M   
+36336  postgres         32.7 10M   
+36331  postgres         32.4 10M   
+36332  postgres         31.8 10M   
+36333  postgres         31.5 11M   
+36337  postgres         31.3 11M   
+36335  postgres         31.2 10M   
+36338  postgres         30.6 10M   
+36330  postgres         30.2 10M   
+36329  postgres         29.0 11M   
+0      kernel_task      26.0 312M+ 
+41135  redis-server     17.2 9920K 
+36314  top              3.6  4656K 
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  466M+ 
+302    mysqld           0.2  366M  
+15877  com.apple.appkit 0.2  31M+  
+304    AdskLicensingSer 0.2  15M   
+303    cer_service      0.1  16M   
+1856   Claude Helper (R 0.1  1317M+
+1823   Claude           0.1  352M+ 
+161    notifyd          0.1  4096K 
+472    fileproviderd    0.1  42M   
+47717  com.docker.backe 0.1  138M  
+170    cfprefsd         0.1  4160K 
+163    corebrightnessd  0.1  4496K 
+124    mds              0.0  42M   
+95     logd             0.0  22M   
+1      launchd          0.0  22M   
+1836   Claude Helper    0.0  242M+ 
+290    audioclocksyncd  0.0  2880K 
+310    com.apple.Driver 0.0  30M   
+77162  com.apple.WebKit 0.0  722M  
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+335    filecoordination 0.0  6384K+
+Processes: 504 total, 12 running, 492 sleeping, 2717 threads 
+2026/12/14 16:42:30
+Load Avg: 7.11, 5.07, 3.96 
+CPU usage: 52.81% user, 15.93% sys, 31.25% idle 
+SharedLibs: 401M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7198M used (1306M wired, 2024M compressor), 417M unused.
+VM: 226T vsize, 6144M framework vsize, 695831(10) swapins, 971953(0) swapouts.
+Networks: packets: 486857201/368G in, 484739972/364G out.
+Disks: 75482197/1052G read, 14992177/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.9 392M  
+36325  k6               64.8 195M+ 
+36331  postgres         34.7 10M   
+36337  postgres         33.9 11M   
+36336  postgres         33.1 10M   
+36332  postgres         32.9 10M   
+36330  postgres         32.8 10M   
+36333  postgres         32.7 11M   
+36338  postgres         31.0 10M   
+36335  postgres         31.0 10M   
+36329  postgres         30.5 11M   
+36334  postgres         29.7 10M   
+0      kernel_task      25.9 312M- 
+41135  redis-server     16.7 9920K 
+36314  top              3.5  4656K 
+77162  com.apple.WebKit 1.5  722M+ 
+310    com.apple.Driver 1.2  30M   
+206    airportd         0.6  18M   
+47717  com.docker.backe 0.4  138M  
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+167    WindowServer     0.2  466M  
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+34897  python3.12       0.1  21M   
+95     logd             0.1  22M   
+163    corebrightnessd  0.1  4496K 
+210    symptomsd        0.1  7792K 
+1823   Claude           0.1  352M  
+5585   claude           0.0  214M  
+2420   wifip2pd         0.0  6625K+
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+9823   postgres         0.0  14M   
+136    opendirectoryd   0.0  12M   
+138    launchservicesd  0.0  7296K 
+509    gamepolicyd      0.0  5424K 
+1836   Claude Helper    0.0  242M- 
+161    notifyd          0.0  4096K 
+1856   Claude Helper (R 0.0  1317M 
+Processes: 504 total, 10 running, 494 sleeping, 2720 threads 
+2026/12/14 16:42:31
+Load Avg: 7.26, 5.14, 3.99 
+CPU usage: 53.77% user, 15.36% sys, 30.85% idle 
+SharedLibs: 401M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7198M used (1305M wired, 2024M compressor), 418M unused.
+VM: 226T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 486946273/368G in, 484829046/364G out.
+Disks: 75482197/1052G read, 14992177/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.4 392M  
+36325  k6               71.4 195M+ 
+36329  postgres         33.8 11M   
+36338  postgres         32.9 10M   
+36333  postgres         32.8 11M   
+36331  postgres         32.7 10M   
+36332  postgres         32.6 10M   
+36334  postgres         32.5 10M   
+36330  postgres         32.3 10M   
+36337  postgres         32.3 11M   
+36336  postgres         29.3 10M   
+36335  postgres         29.2 10M   
+0      kernel_task      25.9 312M+ 
+41135  redis-server     16.3 9920K 
+36314  top              3.5  4656K 
+310    com.apple.Driver 0.4  30M   
+174    runningboardd    0.4  10M   
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+3116   PerfPowerService 0.2  13M+  
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+304    AdskLicensingSer 0.2  15M   
+161    notifyd          0.1  4096K 
+95     logd             0.1  22M+  
+170    cfprefsd         0.1  4160K 
+1823   Claude           0.1  352M  
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+14041  Electron         0.0  220M  
+509    gamepolicyd      0.0  5424K 
+77162  com.apple.WebKit 0.0  722M  
+109    powerd           0.0  5184K 
+324    mds_stores       0.0  25M+  
+136    opendirectoryd   0.0  12M   
+1      launchd          0.0  22M   
+103    systemstats      0.0  4464K+
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+Processes: 504 total, 14 running, 490 sleeping, 2716 threads 
+2026/12/14 16:42:32
+Load Avg: 7.26, 5.14, 3.99 
+CPU usage: 52.70% user, 15.23% sys, 32.6% idle 
+SharedLibs: 401M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7200M used (1305M wired, 2024M compressor), 416M unused.
+VM: 226T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 487035086/368G in, 484917859/364G out.
+Disks: 75482200/1052G read, 14992177/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.4 392M  
+36325  k6               68.8 195M+ 
+36329  postgres         33.7 11M   
+36338  postgres         32.3 10M   
+36335  postgres         32.0 10M   
+36330  postgres         31.9 10M   
+36334  postgres         31.6 10M   
+36336  postgres         31.5 10M   
+36331  postgres         31.2 10M   
+36333  postgres         31.2 11M   
+36332  postgres         30.7 10M   
+36337  postgres         29.7 11M   
+0      kernel_task      25.6 312M+ 
+41135  redis-server     16.2 9920K 
+36314  top              3.5  4656K 
+47717  com.docker.backe 0.8  138M  
+1435   com.apple.WebKit 0.2  163M  
+310    com.apple.Driver 0.2  30M   
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+5585   claude           0.2  214M  
+1856   Claude Helper (R 0.2  1317M+
+304    AdskLicensingSer 0.2  15M   
+1823   Claude           0.1  352M  
+206    airportd         0.1  18M   
+34897  python3.12       0.1  21M   
+77162  com.apple.WebKit 0.1  722M- 
+163    corebrightnessd  0.1  4496K 
+1836   Claude Helper    0.1  242M+ 
+290    audioclocksyncd  0.0  2880K 
+401    secd             0.0  10M   
+95     logd             0.0  22M   
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+509    gamepolicyd      0.0  5424K 
+136    opendirectoryd   0.0  12M   
+161    notifyd          0.0  4096K 
+138    launchservicesd  0.0  7296K 
+14041  Electron         0.0  220M  
+Processes: 504 total, 12 running, 492 sleeping, 2715 threads 
+2026/12/14 16:42:33
+Load Avg: 7.26, 5.14, 3.99 
+CPU usage: 53.69% user, 15.51% sys, 30.78% idle 
+SharedLibs: 401M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7201M used (1305M wired, 2024M compressor), 414M unused.
+VM: 226T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 487123602/368G in, 485006375/364G out.
+Disks: 75482200/1052G read, 14992177/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.8 392M  
+36325  k6               70.6 195M  
+36333  postgres         33.9 11M   
+36332  postgres         33.1 10M   
+36336  postgres         33.0 10M   
+36330  postgres         32.6 10M   
+36338  postgres         32.2 10M   
+36335  postgres         31.9 10M   
+36334  postgres         31.8 10M   
+36331  postgres         31.5 10M   
+36329  postgres         31.0 11M   
+36337  postgres         29.9 11M   
+0      kernel_task      25.6 312M+ 
+41135  redis-server     16.0 9920K 
+36314  top              3.5  4656K 
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+167    WindowServer     0.2  466M+ 
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.1  15M   
+161    notifyd          0.1  4096K 
+310    com.apple.Driver 0.1  30M   
+1823   Claude           0.1  352M+ 
+170    cfprefsd         0.1  4160K 
+95     logd             0.1  22M   
+1      launchd          0.1  22M+  
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+109    powerd           0.0  5232K+
+77162  com.apple.WebKit 0.0  722M  
+136    opendirectoryd   0.0  12M   
+290    audioclocksyncd  0.0  2880K 
+509    gamepolicyd      0.0  5424K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+1856   Claude Helper (R 0.0  1317M 
+1836   Claude Helper    0.0  242M- 
+96940  claude           0.0  157M  
+107    configd          0.0  6400K+
+Processes: 504 total, 6 running, 498 sleeping, 2719 threads 
+2026/12/14 16:42:34
+Load Avg: 7.26, 5.14, 3.99 
+CPU usage: 52.59% user, 15.30% sys, 32.9% idle 
+SharedLibs: 401M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7201M used (1305M wired, 2024M compressor), 414M unused.
+VM: 226T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 487213324/368G in, 485096097/364G out.
+Disks: 75482202/1052G read, 14992177/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.2 392M  
+36325  k6               65.3 195M  
+36336  postgres         33.2 10M   
+36334  postgres         32.6 10M   
+36338  postgres         32.5 10M   
+36337  postgres         32.3 11M   
+36332  postgres         32.2 10M   
+36333  postgres         32.1 11M   
+36331  postgres         32.0 10M   
+36329  postgres         31.1 11M   
+36335  postgres         31.1 10M   
+36330  postgres         30.7 10M   
+0      kernel_task      25.7 312M+ 
+41135  redis-server     16.6 9920K 
+36314  top              3.6  4656K 
+5585   claude           0.4  214M+ 
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  466M- 
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+34897  python3.12       0.1  21M   
+174    runningboardd    0.1  10M   
+1823   Claude           0.1  352M  
+77162  com.apple.WebKit 0.1  722M  
+163    corebrightnessd  0.1  4496K 
+47717  com.docker.backe 0.0  138M  
+400    cfprefsd         0.0  4224K 
+290    audioclocksyncd  0.0  2880K 
+136    opendirectoryd   0.0  12M   
+9823   postgres         0.0  14M   
+1856   Claude Helper (R 0.0  1317M 
+161    notifyd          0.0  4096K 
+95     logd             0.0  22M   
+14041  Electron         0.0  220M  
+170    cfprefsd         0.0  4160K 
+310    com.apple.Driver 0.0  30M   
+509    gamepolicyd      0.0  5424K 
+138    launchservicesd  0.0  7296K 
+1      launchd          0.0  22M+  
+206    airportd         0.0  18M   
+Processes: 504 total, 12 running, 492 sleeping, 2719 threads 
+2026/12/14 16:42:35
+Load Avg: 7.26, 5.14, 3.99 
+CPU usage: 52.28% user, 15.41% sys, 32.30% idle 
+SharedLibs: 401M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7202M used (1305M wired, 2024M compressor), 414M unused.
+VM: 226T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 487303047/369G in, 485185821/364G out.
+Disks: 75482203/1052G read, 14992177/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.4 392M  
+36325  k6               69.8 195M  
+36335  postgres         32.6 10M   
+36329  postgres         32.2 11M   
+36330  postgres         31.5 10M   
+36332  postgres         31.3 10M   
+36333  postgres         31.3 11M   
+36336  postgres         30.7 10M   
+36337  postgres         30.0 11M   
+36331  postgres         29.9 10M   
+36334  postgres         29.9 10M   
+36338  postgres         29.6 10M   
+0      kernel_task      25.9 312M+ 
+41135  redis-server     17.2 9920K 
+36314  top              3.5  4656K 
+310    com.apple.Driver 0.5  30M   
+206    airportd         0.3  18M   
+1856   Claude Helper (R 0.3  1317M+
+34897  python3.12       0.3  21M   
+174    runningboardd    0.2  10M   
+1435   com.apple.WebKit 0.2  163M  
+1836   Claude Helper    0.2  242M  
+1823   Claude           0.2  352M+ 
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+304    AdskLicensingSer 0.2  15M   
+161    notifyd          0.1  4096K 
+95     logd             0.1  22M   
+47717  com.docker.backe 0.1  138M  
+170    cfprefsd         0.1  4208K+
+163    corebrightnessd  0.1  4496K 
+1      launchd          0.0  22M   
+5585   claude           0.0  214M- 
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+509    gamepolicyd      0.0  5424K 
+9823   postgres         0.0  14M   
+136    opendirectoryd   0.0  12M   
+138    launchservicesd  0.0  7296K 
+Processes: 504 total, 12 running, 492 sleeping, 2714 threads 
+2026/12/14 16:42:36
+Load Avg: 7.72, 5.27, 4.04 
+CPU usage: 52.45% user, 15.35% sys, 32.18% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7212M used (1306M wired, 2023M compressor), 403M unused.
+VM: 226T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 487394450/369G in, 485277222/364G out.
+Disks: 75482206/1052G read, 14992177/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.3 392M  
+36325  k6               68.2 208M+ 
+36333  postgres         33.5 11M   
+36334  postgres         32.2 10M   
+36332  postgres         32.1 10M   
+36336  postgres         31.7 10M   
+36335  postgres         31.5 10M   
+36329  postgres         31.4 11M   
+36331  postgres         31.3 10M   
+36337  postgres         31.1 11M   
+36338  postgres         30.9 10M   
+36330  postgres         29.8 10M   
+0      kernel_task      25.5 312M+ 
+41135  redis-server     16.9 9920K 
+36314  top              3.5  4656K 
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+1856   Claude Helper (R 0.2  1317M+
+167    WindowServer     0.2  466M  
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+47717  com.docker.backe 0.1  138M  
+34897  python3.12       0.1  21M   
+163    corebrightnessd  0.1  4496K 
+14041  Electron         0.1  220M  
+310    com.apple.Driver 0.1  30M   
+77162  com.apple.WebKit 0.1  722M  
+1823   Claude           0.0  352M  
+509    gamepolicyd      0.0  5424K 
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+150    distnoted        0.0  2176K 
+138    launchservicesd  0.0  7296K 
+398    distnoted        0.0  3712K-
+161    notifyd          0.0  4096K 
+160    bluetoothd       0.0  10M   
+1837   Claude Helper    0.0  54M-  
+3116   PerfPowerService 0.0  13M-  
+Processes: 504 total, 13 running, 491 sleeping, 2717 threads 
+2026/12/14 16:42:38
+Load Avg: 7.72, 5.27, 4.04 
+CPU usage: 53.50% user, 15.82% sys, 30.67% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7213M used (1306M wired, 2023M compressor), 403M unused.
+VM: 226T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 487483624/369G in, 485366396/364G out.
+Disks: 75482206/1052G read, 14992177/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.1 392M  
+36325  k6               71.9 208M+ 
+36335  postgres         34.8 10M   
+36330  postgres         33.1 10M   
+36331  postgres         32.7 10M   
+36333  postgres         32.7 11M   
+36338  postgres         32.5 10M-  
+36334  postgres         31.5 10M   
+36332  postgres         31.5 10M   
+36336  postgres         31.0 10M   
+36329  postgres         30.2 11M   
+36337  postgres         30.0 11M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     16.5 9920K 
+36314  top              5.6  4656K 
+310    com.apple.Driver 0.4  30M   
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+5585   claude           0.2  214M+ 
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+1823   Claude           0.2  352M+ 
+304    AdskLicensingSer 0.1  15M   
+161    notifyd          0.1  4096K 
+47717  com.docker.backe 0.1  138M+ 
+95     logd             0.1  22M   
+170    cfprefsd         0.1  4208K 
+163    corebrightnessd  0.1  4496K 
+147    dasd             0.0  11M   
+1      launchd          0.0  22M   
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+138    launchservicesd  0.0  7296K 
+9823   postgres         0.0  14M   
+136    opendirectoryd   0.0  12M   
+509    gamepolicyd      0.0  5424K 
+400    cfprefsd         0.0  4224K 
+1856   Claude Helper (R 0.0  1317M 
+1837   Claude Helper    0.0  54M   
+Processes: 502 total, 13 running, 489 sleeping, 2705 threads 
+2026/12/14 16:42:39
+Load Avg: 7.72, 5.27, 4.04 
+CPU usage: 52.76% user, 15.58% sys, 31.65% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7191M used (1305M wired, 2023M compressor), 425M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 487572731/369G in, 485455503/365G out.
+Disks: 75482206/1052G read, 14992179/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.5 392M  
+36325  k6               70.2 208M  
+36332  postgres         32.5 10M   
+36335  postgres         32.4 10M   
+36329  postgres         31.6 11M   
+36334  postgres         31.6 10M   
+36333  postgres         31.5 11M   
+36337  postgres         31.3 11M   
+36336  postgres         31.3 10M   
+36331  postgres         30.9 10M   
+36338  postgres         30.6 10M   
+36330  postgres         30.5 10M   
+0      kernel_task      25.7 312M+ 
+41135  redis-server     16.6 9920K 
+36314  top              3.8  4656K 
+34897  python3.12       0.5  21M   
+1856   Claude Helper (R 0.2  1317M 
+1435   com.apple.WebKit 0.2  163M  
+1823   Claude           0.2  352M+ 
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M- 
+304    AdskLicensingSer 0.1  15M   
+161    notifyd          0.1  4096K 
+1      launchd          0.1  22M   
+1836   Claude Helper    0.1  242M  
+310    com.apple.Driver 0.1  30M   
+47717  com.docker.backe 0.1  138M  
+95     logd             0.1  22M   
+163    corebrightnessd  0.1  4496K 
+136    opendirectoryd   0.0  12M   
+170    cfprefsd         0.0  4208K 
+400    cfprefsd         0.0  4224K 
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+14041  Electron         0.0  220M  
+1837   Claude Helper    0.0  54M   
+124    mds              0.0  42M-  
+99     fseventsd        0.0  6528K 
+5585   claude           0.0  214M  
+Processes: 502 total, 12 running, 490 sleeping, 2706 threads 
+2026/12/14 16:42:40
+Load Avg: 7.72, 5.27, 4.04 
+CPU usage: 51.72% user, 15.43% sys, 32.83% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7192M used (1305M wired, 2023M compressor), 423M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 487662790/369G in, 485545562/365G out.
+Disks: 75482214/1052G read, 14992184/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.1 392M  
+36325  k6               64.6 208M  
+36337  postgres         33.3 11M   
+36333  postgres         32.1 11M   
+36330  postgres         31.9 10M   
+36336  postgres         31.0 10M   
+36332  postgres         31.0 10M   
+36335  postgres         31.0 10M   
+36329  postgres         30.7 11M   
+36334  postgres         30.6 10M   
+36338  postgres         30.1 10M   
+36331  postgres         29.4 10M   
+0      kernel_task      25.9 312M+ 
+41135  redis-server     17.2 9920K 
+36314  top              3.5  4656K 
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+167    WindowServer     0.2  466M  
+302    mysqld           0.2  366M  
+303    cer_service      0.2  16M   
+9823   postgres         0.2  14M   
+304    AdskLicensingSer 0.1  15M   
+161    notifyd          0.1  4096K 
+1856   Claude Helper (R 0.1  1317M 
+34897  python3.12       0.1  21M   
+400    cfprefsd         0.1  4224K 
+136    opendirectoryd   0.1  12M   
+170    cfprefsd         0.1  4160K-
+95     logd             0.1  22M   
+1823   Claude           0.1  352M  
+163    corebrightnessd  0.1  4496K 
+47717  com.docker.backe 0.1  138M  
+1      launchd          0.1  22M   
+77162  com.apple.WebKit 0.0  722M  
+310    com.apple.Driver 0.0  30M   
+290    audioclocksyncd  0.0  2880K 
+138    launchservicesd  0.0  7296K 
+509    gamepolicyd      0.0  5424K 
+1836   Claude Helper    0.0  242M+ 
+99     fseventsd        0.0  6512K-
+Processes: 501 total, 11 running, 490 sleeping, 2701 threads 
+2026/12/14 16:42:41
+Load Avg: 7.72, 5.27, 4.04 
+CPU usage: 53.75% user, 15.49% sys, 30.75% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7181M used (1305M wired, 2023M compressor), 433M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 487750744/369G in, 485633516/365G out.
+Disks: 75482216/1052G read, 14992184/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.5 392M+ 
+36325  k6               70.6 208M+ 
+36336  postgres         33.1 10M   
+36334  postgres         32.9 10M   
+36335  postgres         32.9 10M   
+36333  postgres         32.4 11M   
+36332  postgres         32.0 10M   
+36337  postgres         31.8 11M   
+36329  postgres         31.7 11M   
+36338  postgres         31.7 10M   
+36331  postgres         31.5 10M   
+36330  postgres         30.7 10M   
+0      kernel_task      25.6 312M- 
+41135  redis-server     15.7 9920K 
+36314  top              3.5  4656K 
+34897  python3.12       0.4  21M   
+310    com.apple.Driver 0.3  30M   
+206    airportd         0.3  18M+  
+174    runningboardd    0.2  10M   
+1435   com.apple.WebKit 0.2  163M  
+161    notifyd          0.2  4096K 
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  466M  
+304    AdskLicensingSer 0.1  15M   
+124    mds              0.1  42M   
+95     logd             0.1  22M   
+36309  mdworker_shared  0.1  2880K 
+1      launchd          0.1  22M   
+47717  com.docker.backe 0.1  138M  
+1836   Claude Helper    0.1  242M- 
+1823   Claude           0.1  352M  
+170    cfprefsd         0.1  4160K 
+99     fseventsd        0.1  6544K+
+324    mds_stores       0.1  25M+  
+136    opendirectoryd   0.1  12M   
+15877  com.apple.appkit 0.1  31M   
+163    corebrightnessd  0.1  4496K 
+14041  Electron         0.1  220M  
+486    Finder           0.0  96M   
+1856   Claude Helper (R 0.0  1317M 
+Processes: 501 total, 11 running, 490 sleeping, 2708 threads 
+2026/12/14 16:42:42
+Load Avg: 7.58, 5.28, 4.06 
+CPU usage: 52.76% user, 15.37% sys, 31.85% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7182M used (1305M wired, 2023M compressor), 436M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 487840683/369G in, 485723455/365G out.
+Disks: 75482216/1052G read, 14992184/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.9 392M  
+36325  k6               69.5 208M+ 
+36335  postgres         32.8 10M   
+36333  postgres         32.5 11M   
+36334  postgres         32.5 10M   
+36332  postgres         31.8 10M   
+36329  postgres         31.7 11M   
+36338  postgres         31.6 10M   
+36330  postgres         31.4 10M   
+36337  postgres         31.1 11M   
+36331  postgres         30.6 10M   
+36336  postgres         29.3 10M   
+0      kernel_task      25.7 312M+ 
+41135  redis-server     16.9 9920K 
+36314  top              3.6  4656K 
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+96940  claude           0.2  157M+ 
+167    WindowServer     0.2  466M  
+304    AdskLicensingSer 0.1  15M   
+1856   Claude Helper (R 0.1  1317M 
+1823   Claude           0.1  352M  
+47717  com.docker.backe 0.1  138M  
+1836   Claude Helper    0.1  242M  
+34897  python3.12       0.1  21M   
+77162  com.apple.WebKit 0.1  722M  
+163    corebrightnessd  0.1  4496K 
+310    com.apple.Driver 0.0  30M   
+290    audioclocksyncd  0.0  2880K 
+479    Safari           0.0  238M+ 
+400    cfprefsd         0.0  4224K 
+509    gamepolicyd      0.0  5424K 
+9823   postgres         0.0  14M   
+136    opendirectoryd   0.0  12M   
+138    launchservicesd  0.0  7296K 
+97     UserEventAgent   0.0  6993K 
+161    notifyd          0.0  4096K 
+170    cfprefsd         0.0  4160K 
+95     logd             0.0  22M   
+Processes: 501 total, 8 running, 493 sleeping, 2714 threads 
+2026/12/14 16:42:43
+Load Avg: 7.58, 5.28, 4.06 
+CPU usage: 53.19% user, 15.72% sys, 31.8% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7184M used (1305M wired, 2022M compressor), 431M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 487929867/369G in, 485812639/365G out.
+Disks: 75482216/1052G read, 14992184/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.8 392M  
+36325  k6               66.6 208M  
+36338  postgres         33.5 10M   
+36331  postgres         33.2 10M   
+36336  postgres         32.9 10M   
+36330  postgres         32.8 10M   
+36332  postgres         32.6 10M   
+36333  postgres         32.6 11M   
+36329  postgres         32.5 11M   
+36334  postgres         32.3 10M   
+36335  postgres         31.2 10M   
+36337  postgres         29.5 11M   
+0      kernel_task      25.7 312M+ 
+41135  redis-server     16.4 9920K 
+36314  top              3.6  4656K 
+310    com.apple.Driver 1.0  30M   
+206    airportd         0.3  18M   
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  466M  
+302    mysqld           0.2  366M  
+5585   claude           0.2  214M  
+304    AdskLicensingSer 0.1  15M   
+161    notifyd          0.1  4096K 
+95     logd             0.1  22M+  
+1823   Claude           0.1  352M+ 
+174    runningboardd    0.1  10M   
+329    searchpartyd     0.1  7521K+
+163    corebrightnessd  0.1  4496K 
+47717  com.docker.backe 0.1  138M- 
+170    cfprefsd         0.1  4160K 
+77162  com.apple.WebKit 0.1  722M  
+143    locationd        0.0  8769K 
+160    bluetoothd       0.0  10M-  
+1      launchd          0.0  22M   
+210    symptomsd        0.0  7792K 
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+2420   wifip2pd         0.0  6657K+
+Processes: 501 total, 11 running, 490 sleeping, 2710 threads 
+2026/12/14 16:42:44
+Load Avg: 7.58, 5.28, 4.06 
+CPU usage: 52.91% user, 14.99% sys, 32.9% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7184M used (1305M wired, 2022M compressor), 432M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 488019345/369G in, 485902117/365G out.
+Disks: 75482216/1052G read, 14992184/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.7 392M  
+36325  k6               70.1 208M  
+36336  postgres         32.8 10M   
+36331  postgres         32.7 10M   
+36333  postgres         32.6 11M   
+36334  postgres         32.1 10M   
+36332  postgres         32.1 10M   
+36335  postgres         32.0 10M   
+36338  postgres         31.3 10M   
+36337  postgres         30.2 11M   
+36330  postgres         29.9 10M   
+36329  postgres         29.1 11M   
+0      kernel_task      25.5 312M+ 
+41135  redis-server     16.7 9920K 
+36314  top              3.5  4656K 
+310    com.apple.Driver 0.4  30M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  466M+ 
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.1  15M   
+174    runningboardd    0.1  10M   
+34897  python3.12       0.1  21M   
+1823   Claude           0.1  352M  
+163    corebrightnessd  0.1  4496K 
+47717  com.docker.backe 0.1  138M  
+77162  com.apple.WebKit 0.0  722M  
+136    opendirectoryd   0.0  12M   
+400    cfprefsd         0.0  4224K 
+9823   postgres         0.0  14M   
+290    audioclocksyncd  0.0  2880K 
+95     logd             0.0  22M   
+206    airportd         0.0  18M   
+161    notifyd          0.0  4096K 
+14054  Antigravity IDE  0.0  35M   
+138    launchservicesd  0.0  7296K 
+1856   Claude Helper (R 0.0  1317M 
+96940  claude           0.0  157M  
+170    cfprefsd         0.0  4160K 
+5585   claude           0.0  214M  
+1      launchd          0.0  22M   
+Processes: 501 total, 14 running, 487 sleeping, 2706 threads 
+2026/12/14 16:42:45
+Load Avg: 7.58, 5.28, 4.06 
+CPU usage: 53.18% user, 16.17% sys, 30.63% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7229M used (1355M wired, 2021M compressor), 387M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 488109346/369G in, 485992118/365G out.
+Disks: 75482218/1052G read, 14992184/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.9 392M  
+36325  k6               70.8 208M+ 
+36332  postgres         33.6 10M   
+36336  postgres         33.1 10M   
+36337  postgres         33.0 11M   
+36338  postgres         32.9 10M   
+36334  postgres         31.7 10M   
+36333  postgres         31.6 11M   
+36329  postgres         31.5 11M   
+36331  postgres         31.4 10M   
+36335  postgres         30.7 10M   
+36330  postgres         30.6 10M   
+0      kernel_task      26.1 312M+ 
+41135  redis-server     17.1 9920K 
+36314  top              3.8  4656K 
+206    airportd         0.8  18M+  
+167    WindowServer     0.7  472M+ 
+1836   Claude Helper    0.6  260M+ 
+1856   Claude Helper (R 0.6  1317M+
+310    com.apple.Driver 0.5  30M   
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+95     logd             0.2  22M-  
+304    AdskLicensingSer 0.2  15M   
+161    notifyd          0.1  4096K 
+1823   Claude           0.1  353M+ 
+170    cfprefsd         0.1  4160K 
+163    corebrightnessd  0.1  4496K 
+47717  com.docker.backe 0.1  138M  
+1      launchd          0.0  22M   
+5585   claude           0.0  214M- 
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+509    gamepolicyd      0.0  5424K 
+400    cfprefsd         0.0  4224K 
+138    launchservicesd  0.0  7296K 
+136    opendirectoryd   0.0  12M   
+Processes: 501 total, 13 running, 488 sleeping, 2700 threads 
+2026/12/14 16:42:46
+Load Avg: 8.02, 5.41, 4.11 
+CPU usage: 52.33% user, 15.35% sys, 32.30% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7228M used (1304M wired, 2021M compressor), 387M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 488199492/369G in, 486082264/365G out.
+Disks: 75482218/1052G read, 14992349/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.6 392M  
+36325  k6               63.4 208M+ 
+36335  postgres         33.5 10M   
+36329  postgres         33.3 11M   
+36333  postgres         32.1 11M   
+36337  postgres         32.1 11M   
+36331  postgres         32.0 10M   
+36332  postgres         31.3 10M   
+36336  postgres         31.1 10M   
+36338  postgres         30.8 10M   
+36334  postgres         30.2 10M   
+36330  postgres         30.1 10M   
+0      kernel_task      26.1 312M+ 
+41135  redis-server     16.9 9920K 
+36314  top              3.6  4656K 
+1      launchd          2.4  22M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+167    WindowServer     0.2  446M- 
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+1836   Claude Helper    0.1  260M- 
+34897  python3.12       0.1  21M   
+14041  Electron         0.1  220M  
+1823   Claude           0.1  352M- 
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+1856   Claude Helper (R 0.0  1317M-
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+509    gamepolicyd      0.0  5424K 
+136    opendirectoryd   0.0  12M   
+138    launchservicesd  0.0  7296K 
+150    distnoted        0.0  2176K 
+310    com.apple.Driver 0.0  30M   
+95     logd             0.0  22M   
+206    airportd         0.0  18M   
+161    notifyd          0.0  4096K 
+Processes: 501 total, 15 running, 486 sleeping, 2701 threads 
+2026/12/14 16:42:47
+Load Avg: 8.02, 5.41, 4.11 
+CPU usage: 53.15% user, 15.61% sys, 31.22% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7250M used (1304M wired, 2021M compressor), 364M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 488290863/369G in, 486173636/365G out.
+Disks: 75482218/1052G read, 14992355/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.3 392M  
+36325  k6               72.4 225M+ 
+36332  postgres         32.8 10M   
+36333  postgres         32.8 11M-  
+36330  postgres         32.5 10M   
+36338  postgres         32.2 10M   
+36334  postgres         32.0 10M   
+36335  postgres         31.9 10M   
+36331  postgres         31.4 10M   
+36336  postgres         30.8 10M   
+36329  postgres         29.8 11M-  
+36337  postgres         29.5 11M-  
+0      kernel_task      25.9 312M+ 
+41135  redis-server     16.9 9920K 
+36314  top              3.5  4656K 
+34897  python3.12       0.3  21M   
+1823   Claude           0.3  352M+ 
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+167    WindowServer     0.2  446M  
+302    mysqld           0.2  366M  
+161    notifyd          0.2  4096K 
+304    AdskLicensingSer 0.2  15M   
+47717  com.docker.backe 0.1  138M  
+1837   Claude Helper    0.1  54M+  
+170    cfprefsd         0.1  4160K 
+163    corebrightnessd  0.1  4496K 
+95     logd             0.1  22M   
+1      launchd          0.0  22M   
+310    com.apple.Driver 0.0  30M   
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+509    gamepolicyd      0.0  5424K 
+1856   Claude Helper (R 0.0  1317M 
+99     fseventsd        0.0  6544K 
+109    powerd           0.0  5184K 
+138    launchservicesd  0.0  7296K 
+Processes: 501 total, 12 running, 489 sleeping, 2704 threads 
+2026/12/14 16:42:48
+Load Avg: 8.02, 5.41, 4.11 
+CPU usage: 52.35% user, 15.84% sys, 31.80% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7252M used (1304M wired, 2020M compressor), 364M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 488380987/369G in, 486263762/365G out.
+Disks: 75482218/1052G read, 14992355/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.4 392M  
+36325  k6               65.6 225M+ 
+36332  postgres         33.4 10M   
+36338  postgres         33.1 10M   
+36336  postgres         32.8 10M   
+36330  postgres         32.5 10M   
+36335  postgres         32.3 10M   
+36331  postgres         32.2 10M   
+36337  postgres         32.0 11M   
+36333  postgres         31.6 11M   
+36334  postgres         31.2 10M   
+36329  postgres         28.2 11M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     17.0 9920K 
+36314  top              5.6  4656K 
+310    com.apple.Driver 0.5  30M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  446M  
+302    mysqld           0.2  366M  
+1856   Claude Helper (R 0.2  1317M 
+304    AdskLicensingSer 0.2  15M   
+5585   claude           0.1  214M  
+1823   Claude           0.1  352M+ 
+47717  com.docker.backe 0.1  138M  
+1836   Claude Helper    0.1  260M  
+34897  python3.12       0.1  21M   
+163    corebrightnessd  0.1  4496K 
+206    airportd         0.0  18M   
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+1837   Claude Helper    0.0  54M-  
+31452  Claude Helper (R 0.0  75M   
+95     logd             0.0  22M   
+161    notifyd          0.0  4096K 
+170    cfprefsd         0.0  4160K 
+1      launchd          0.0  22M   
+3116   PerfPowerService 0.0  13M   
+Processes: 501 total, 11 running, 490 sleeping, 2727 threads 
+2026/12/14 16:42:49
+Load Avg: 8.02, 5.41, 4.11 
+CPU usage: 53.37% user, 16.19% sys, 30.42% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7265M used (1304M wired, 2017M compressor), 350M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 488469998/369G in, 486352783/365G out.
+Disks: 75482479/1052G read, 14992361/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.9 392M  
+36325  k6               72.7 225M+ 
+36329  postgres         35.4 11M   
+36335  postgres         35.0 10M   
+36337  postgres         33.2 11M   
+36334  postgres         32.7 10M   
+36336  postgres         32.5 10M   
+36331  postgres         32.4 10M   
+36338  postgres         29.7 10M   
+36332  postgres         29.6 10M   
+36333  postgres         28.8 11M   
+36330  postgres         28.4 10M   
+0      kernel_task      26.0 312M+ 
+41135  redis-server     16.6 9920K 
+36314  top              3.5  4656K 
+1823   Claude           0.7  352M+ 
+585    avconferenced    0.6  6897K+
+8418   appstoreagent    0.5  14M+  
+34897  python3.12       0.3  21M   
+161    notifyd          0.3  4112K+
+310    com.apple.Driver 0.3  30M   
+47750  Docker Desktop   0.3  89M+  
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+124    mds              0.2  42M+  
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  446M  
+134    contextstored    0.2  6656K+
+1837   Claude Helper    0.2  54M+  
+324    mds_stores       0.1  25M+  
+304    AdskLicensingSer 0.1  15M   
+9707   netbiosd         0.1  2528K 
+25125  CommCenter       0.1  6225K+
+303    cer_service      0.1  16M   
+14041  Electron         0.1  220M+ 
+180    apfsd            0.1  3216K+
+1856   Claude Helper (R 0.1  1317M 
+1      launchd          0.1  22M   
+170    cfprefsd         0.1  4160K 
+163    corebrightnessd  0.1  4496K 
+Processes: 501 total, 12 running, 489 sleeping, 2719 threads 
+2026/12/14 16:42:50
+Load Avg: 8.02, 5.41, 4.11 
+CPU usage: 53.15% user, 15.57% sys, 31.27% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7262M used (1304M wired, 2017M compressor), 353M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 488559792/369G in, 486442577/365G out.
+Disks: 75482479/1052G read, 14992361/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.9 392M  
+36325  k6               65.7 225M+ 
+36334  postgres         36.5 10M   
+36335  postgres         35.2 10M   
+36337  postgres         32.8 11M   
+36338  postgres         32.5 10M   
+36332  postgres         32.2 10M   
+36329  postgres         31.8 11M   
+36331  postgres         31.4 10M   
+36336  postgres         31.1 10M   
+36333  postgres         30.5 11M   
+36330  postgres         30.4 10M   
+0      kernel_task      26.0 312M- 
+41135  redis-server     16.8 9920K 
+36314  top              3.5  4656K 
+206    airportd         0.3  18M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+310    com.apple.Driver 0.2  30M   
+167    WindowServer     0.2  446M- 
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+1823   Claude           0.1  352M+ 
+34897  python3.12       0.1  21M   
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+77162  com.apple.WebKit 0.1  722M  
+95     logd             0.0  22M   
+5585   claude           0.0  214M  
+1856   Claude Helper (R 0.0  1317M 
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+138    launchservicesd  0.0  7296K 
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+509    gamepolicyd      0.0  5424K 
+210    symptomsd        0.0  7792K 
+161    notifyd          0.0  4112K 
+170    cfprefsd         0.0  4160K 
+99     fseventsd        0.0  6544K 
+Processes: 501 total, 13 running, 1 stuck, 487 sleeping, 2723 threads 
+2026/12/14 16:42:51
+Load Avg: 7.93, 5.44, 4.12 
+CPU usage: 54.29% user, 15.84% sys, 29.85% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7264M used (1304M wired, 2017M compressor), 349M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 488648309/369G in, 486531096/365G out.
+Disks: 75482486/1052G read, 14992422/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.4 392M  
+36325  k6               72.2 225M+ 
+36337  postgres         34.9 11M   
+36333  postgres         34.4 11M   
+36329  postgres         33.8 11M   
+36335  postgres         32.9 10M   
+36332  postgres         32.7 10M   
+36338  postgres         32.1 10M   
+36330  postgres         32.0 10M   
+36336  postgres         31.8 10M   
+36334  postgres         31.1 10M   
+36331  postgres         28.9 10M   
+0      kernel_task      26.0 312M+ 
+41135  redis-server     16.2 9920K 
+36314  top              3.7  4656K 
+3116   PerfPowerService 2.1  13M+  
+34897  python3.12       0.3  21M   
+174    runningboardd    0.2  10M   
+1435   com.apple.WebKit 0.2  163M  
+1856   Claude Helper (R 0.2  1317M 
+302    mysqld           0.2  366M  
+310    com.apple.Driver 0.2  30M   
+167    WindowServer     0.2  446M  
+124    mds              0.2  42M   
+304    AdskLicensingSer 0.2  15M   
+161    notifyd          0.1  4112K 
+1823   Claude           0.1  352M  
+9823   postgres         0.1  14M   
+1836   Claude Helper    0.1  257M  
+36309  mdworker_shared  0.1  2880K 
+95     logd             0.1  22M   
+324    mds_stores       0.1  25M   
+170    cfprefsd         0.1  4160K 
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+14041  Electron         0.0  220M  
+1      launchd          0.0  22M   
+99     fseventsd        0.0  6544K 
+290    audioclocksyncd  0.0  2880K 
+138    launchservicesd  0.0  7296K 
+Processes: 501 total, 7 running, 494 sleeping, 2716 threads 
+2026/12/14 16:42:52
+Load Avg: 7.93, 5.44, 4.12 
+CPU usage: 51.97% user, 15.14% sys, 32.88% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7265M used (1304M wired, 2016M compressor), 349M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 488737487/370G in, 486620274/365G out.
+Disks: 75482486/1052G read, 14992422/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.6 392M  
+36325  k6               67.3 225M+ 
+36331  postgres         32.5 10M   
+36336  postgres         32.1 10M   
+36334  postgres         31.9 10M   
+36337  postgres         31.9 11M   
+36329  postgres         31.3 11M   
+36330  postgres         31.3 10M   
+36332  postgres         30.9 10M   
+36338  postgres         30.0 10M   
+36335  postgres         29.9 10M   
+36333  postgres         28.5 11M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     16.8 9920K 
+36314  top              3.6  4656K 
+3116   PerfPowerService 1.2  13M-  
+1823   Claude           0.3  353M+ 
+1435   com.apple.WebKit 0.2  163M  
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  446M  
+304    AdskLicensingSer 0.1  15M   
+5585   claude           0.1  214M  
+34897  python3.12       0.1  21M   
+47717  com.docker.backe 0.1  138M  
+1856   Claude Helper (R 0.1  1317M 
+163    corebrightnessd  0.1  4496K 
+310    com.apple.Driver 0.0  30M   
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+161    notifyd          0.0  4112K 
+95     logd             0.0  22M   
+1      launchd          0.0  22M   
+170    cfprefsd         0.0  4160K 
+99     fseventsd        0.0  6544K 
+14175  Antigravity IDE  0.0  76M   
+14041  Electron         0.0  220M+ 
+138    launchservicesd  0.0  7296K 
+Processes: 501 total, 9 running, 492 sleeping, 2715 threads 
+2026/12/14 16:42:53
+Load Avg: 7.93, 5.44, 4.12 
+CPU usage: 53.33% user, 15.92% sys, 30.74% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7257M used (1284M wired, 2016M compressor), 358M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 488827184/370G in, 486709971/365G out.
+Disks: 75482486/1052G read, 14992422/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.9 392M  
+36325  k6               66.9 225M  
+36333  postgres         33.5 11M   
+36332  postgres         33.4 10M   
+36329  postgres         33.0 11M   
+36335  postgres         32.9 10M   
+36338  postgres         32.0 10M   
+36336  postgres         31.9 10M   
+36337  postgres         31.8 11M   
+36334  postgres         31.6 10M   
+36330  postgres         31.3 10M   
+36331  postgres         30.0 10M   
+0      kernel_task      26.0 312M+ 
+41135  redis-server     16.7 9920K 
+36314  top              3.5  4656K 
+47717  com.docker.backe 2.1  138M+ 
+34897  python3.12       0.3  21M   
+310    com.apple.Driver 0.3  30M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  440M- 
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+36309  mdworker_shared  0.2  2880K 
+124    mds              0.2  42M   
+304    AdskLicensingSer 0.2  15M   
+1856   Claude Helper (R 0.1  1317M 
+1823   Claude           0.1  353M- 
+161    notifyd          0.1  4112K 
+95     logd             0.1  22M   
+324    mds_stores       0.1  25M+  
+206    airportd         0.1  18M   
+170    cfprefsd         0.1  4160K 
+163    corebrightnessd  0.0  4496K 
+1      launchd          0.0  22M   
+96940  claude           0.0  157M  
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+1836   Claude Helper    0.0  242M- 
+136    opendirectoryd   0.0  12M   
+5585   claude           0.0  214M  
+Processes: 501 total, 8 running, 493 sleeping, 2703 threads 
+2026/12/14 16:42:54
+Load Avg: 7.93, 5.44, 4.12 
+CPU usage: 53.18% user, 15.7% sys, 31.74% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7258M used (1284M wired, 2016M compressor), 358M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 488916150/370G in, 486798937/365G out.
+Disks: 75482486/1052G read, 14992423/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.1 392M  
+36325  k6               68.9 225M  
+36334  postgres         36.5 10M   
+36330  postgres         33.4 10M   
+36337  postgres         33.4 11M   
+36332  postgres         33.4 10M   
+36331  postgres         32.9 10M   
+36338  postgres         32.3 10M   
+36329  postgres         31.2 11M   
+36336  postgres         30.6 10M   
+36335  postgres         28.2 10M   
+36333  postgres         27.3 11M   
+0      kernel_task      25.5 312M+ 
+41135  redis-server     16.5 9920K 
+36314  top              3.7  4656K 
+310    com.apple.Driver 0.6  30M   
+1823   Claude           0.3  353M- 
+1435   com.apple.WebKit 0.2  163M  
+206    airportd         0.2  18M   
+174    runningboardd    0.2  10M   
+167    WindowServer     0.2  440M  
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+34897  python3.12       0.1  21M   
+163    corebrightnessd  0.1  4496K 
+95     logd             0.1  22M-  
+47717  com.docker.backe 0.0  138M  
+77162  com.apple.WebKit 0.0  722M  
+1856   Claude Helper (R 0.0  1317M 
+1836   Claude Helper    0.0  242M- 
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+160    bluetoothd       0.0  10M+  
+509    gamepolicyd      0.0  5472K 
+9823   postgres         0.0  14M   
+136    opendirectoryd   0.0  12M   
+210    symptomsd        0.0  7792K 
+99     fseventsd        0.0  6544K 
+138    launchservicesd  0.0  7296K 
+150    distnoted        0.0  2176K 
+Processes: 501 total, 9 running, 492 sleeping, 2720 threads 
+2026/12/14 16:42:55
+Load Avg: 7.93, 5.44, 4.12 
+CPU usage: 54.62% user, 15.78% sys, 29.59% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7253M used (1284M wired, 2016M compressor), 362M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489005059/370G in, 486887846/366G out.
+Disks: 75482486/1052G read, 14992423/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.2 392M  
+36325  k6               67.1 225M  
+36330  postgres         34.1 10M   
+36332  postgres         33.0 10M   
+36333  postgres         33.0 11M   
+36331  postgres         32.9 10M   
+36338  postgres         32.6 10M   
+36334  postgres         32.3 10M   
+36329  postgres         32.2 11M   
+36336  postgres         32.2 10M   
+36337  postgres         31.6 11M   
+36335  postgres         30.8 10M   
+0      kernel_task      25.7 312M- 
+41135  redis-server     16.1 9920K 
+36314  top              3.5  4656K 
+77689  nsurlsessiond    2.4  7136K+
+439    accountsd        2.1  14M+  
+401    secd             1.2  10M   
+82994  cloudd           1.2  13M+  
+443    trustd           0.9  8400K 
+310    com.apple.Driver 0.8  30M   
+147    dasd             0.4  11M+  
+174    runningboardd    0.3  10M   
+34897  python3.12       0.3  21M   
+206    airportd         0.3  18M   
+95     logd             0.2  22M-  
+2150   adid             0.2  2560K 
+1435   com.apple.WebKit 0.2  163M  
+302    mysqld           0.2  366M  
+161    notifyd          0.2  4096K 
+167    WindowServer     0.2  440M  
+304    AdskLicensingSer 0.1  15M   
+210    symptomsd        0.1  7792K 
+208    mDNSResponder    0.1  6865K+
+1      launchd          0.1  22M   
+8795   bird             0.1  13M+  
+532    akd              0.1  9777K+
+109    powerd           0.1  5200K 
+1823   Claude           0.1  353M  
+170    cfprefsd         0.1  4208K+
+Processes: 501 total, 11 running, 490 sleeping, 2725 threads 
+2026/12/14 16:42:56
+Load Avg: 8.42, 5.58, 4.18 
+CPU usage: 53.58% user, 15.92% sys, 30.49% idle 
+SharedLibs: 402M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7248M used (1284M wired, 2016M compressor), 367M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489095045/370G in, 486977830/366G out.
+Disks: 75482486/1052G read, 14992425/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.6 392M  
+36325  k6               70.3 225M  
+36329  postgres         33.6 11M   
+36333  postgres         33.6 11M   
+36336  postgres         33.5 10M   
+36330  postgres         33.3 10M   
+36332  postgres         32.8 10M   
+36337  postgres         31.9 11M   
+36338  postgres         31.6 10M   
+36331  postgres         30.5 10M   
+36334  postgres         29.8 10M   
+36335  postgres         28.1 10M   
+0      kernel_task      26.6 312M+ 
+41135  redis-server     17.2 9920K 
+36314  top              3.9  4656K 
+77689  nsurlsessiond    0.9  7136K 
+443    trustd           0.9  8400K 
+82994  cloudd           0.7  13M+  
+93633  CloudTelemetrySe 0.7  7872K+
+310    com.apple.Driver 0.5  30M   
+170    cfprefsd         0.3  4208K 
+174    runningboardd    0.3  10M   
+1435   com.apple.WebKit 0.2  163M  
+3116   PerfPowerService 0.2  13M+  
+109    powerd           0.2  5200K 
+302    mysqld           0.2  366M  
+97     UserEventAgent   0.2  7009K+
+167    WindowServer     0.2  440M  
+1856   Claude Helper (R 0.2  1317M 
+304    AdskLicensingSer 0.2  15M   
+1823   Claude           0.2  353M  
+47717  com.docker.backe 0.1  138M  
+176    analyticsd       0.1  6992K+
+14041  Electron         0.1  220M+ 
+34897  python3.12       0.1  21M   
+206    airportd         0.1  18M   
+124    mds              0.1  42M   
+163    corebrightnessd  0.1  4496K 
+8795   bird             0.1  13M+  
+95     logd             0.1  22M   
+Processes: 501 total, 6 running, 495 sleeping, 2724 threads 
+2026/12/14 16:42:57
+Load Avg: 8.42, 5.58, 4.18 
+CPU usage: 52.89% user, 15.74% sys, 31.36% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7248M used (1284M wired, 2016M compressor), 367M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489186451/370G in, 487069234/366G out.
+Disks: 75482486/1052G read, 14992425/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.0 392M  
+36325  k6               66.8 225M  
+36336  postgres         34.2 10M   
+36333  postgres         33.8 11M   
+36330  postgres         32.6 10M   
+36334  postgres         32.2 10M   
+36335  postgres         31.9 10M   
+36329  postgres         31.8 11M   
+36332  postgres         31.5 10M   
+36331  postgres         31.0 10M   
+36337  postgres         30.7 11M   
+36338  postgres         29.7 10M   
+0      kernel_task      25.7 312M+ 
+41135  redis-server     16.3 9920K 
+36314  top              3.5  4656K 
+174    runningboardd    0.6  10M   
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  440M  
+304    AdskLicensingSer 0.2  15M   
+77689  nsurlsessiond    0.2  7136K 
+161    notifyd          0.1  4096K 
+5585   claude           0.1  214M- 
+310    com.apple.Driver 0.1  30M   
+147    dasd             0.1  11M   
+47717  com.docker.backe 0.1  138M  
+170    cfprefsd         0.1  4208K 
+134    contextstored    0.1  6656K 
+1823   Claude           0.1  353M  
+95     logd             0.1  22M   
+163    corebrightnessd  0.1  4496K 
+1      launchd          0.0  22M   
+472    fileproviderd    0.0  42M+  
+1856   Claude Helper (R 0.0  1317M 
+77162  com.apple.WebKit 0.0  722M  
+47750  Docker Desktop   0.0  89M   
+509    gamepolicyd      0.0  5424K-
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+Processes: 501 total, 13 running, 488 sleeping, 2722 threads 
+2026/12/14 16:42:58
+Load Avg: 8.42, 5.58, 4.18 
+CPU usage: 53.42% user, 15.48% sys, 31.9% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7269M used (1284M wired, 2016M compressor), 346M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489275225/370G in, 487158008/366G out.
+Disks: 75482486/1052G read, 14992555/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.6 392M  
+36325  k6               69.3 248M+ 
+36338  postgres         34.7 10M   
+36336  postgres         33.4 10M   
+36331  postgres         32.5 10M   
+36337  postgres         32.3 11M   
+36329  postgres         32.1 11M   
+36334  postgres         32.0 10M   
+36335  postgres         31.8 10M   
+36332  postgres         31.2 10M   
+36333  postgres         30.6 11M   
+36330  postgres         30.4 10M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     16.2 9920K 
+36314  top              5.7  4656K 
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+82994  cloudd           0.2  13M-  
+167    WindowServer     0.2  440M- 
+302    mysqld           0.2  366M  
+304    AdskLicensingSer 0.2  15M   
+47717  com.docker.backe 0.1  138M  
+310    com.apple.Driver 0.1  30M   
+34897  python3.12       0.1  21M   
+1823   Claude           0.1  353M  
+472    fileproviderd    0.1  42M-  
+163    corebrightnessd  0.1  4496K 
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+9823   postgres         0.0  14M   
+99     fseventsd        0.0  6512K 
+136    opendirectoryd   0.0  12M   
+138    launchservicesd  0.0  7296K 
+509    gamepolicyd      0.0  5424K 
+95     logd             0.0  22M   
+1856   Claude Helper (R 0.0  1317M 
+206    airportd         0.0  18M   
+5585   claude           0.0  214M  
+161    notifyd          0.0  4096K 
+Processes: 501 total, 9 running, 492 sleeping, 2704 threads 
+2026/12/14 16:42:59
+Load Avg: 8.42, 5.58, 4.18 
+CPU usage: 52.65% user, 15.65% sys, 31.68% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7270M used (1284M wired, 2016M compressor), 345M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489365529/370G in, 487248312/366G out.
+Disks: 75482486/1052G read, 14992560/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.3 392M  
+36325  k6               67.2 242M- 
+36330  postgres         32.8 10M   
+36336  postgres         32.7 10M   
+36337  postgres         32.3 11M   
+36334  postgres         32.2 10M   
+36335  postgres         32.2 10M   
+36333  postgres         31.9 11M   
+36338  postgres         31.1 10M   
+36329  postgres         30.9 11M   
+36332  postgres         30.6 10M   
+36331  postgres         30.2 10M   
+0      kernel_task      25.9 312M+ 
+41135  redis-server     17.3 9920K 
+36314  top              3.5  4656K 
+174    runningboardd    0.3  10M   
+303    cer_service      0.3  16M   
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  440M  
+310    com.apple.Driver 0.2  30M   
+302    mysqld           0.2  366M  
+1823   Claude           0.2  352M- 
+304    AdskLicensingSer 0.2  15M   
+1856   Claude Helper (R 0.1  1317M 
+161    notifyd          0.1  4096K 
+163    corebrightnessd  0.1  4496K 
+1836   Claude Helper    0.1  242M+ 
+95     logd             0.1  22M   
+170    cfprefsd         0.1  4208K 
+509    gamepolicyd      0.0  5424K 
+47717  com.docker.backe 0.0  138M  
+1      launchd          0.0  22M   
+206    airportd         0.0  18M   
+109    powerd           0.0  5200K 
+77162  com.apple.WebKit 0.0  722M  
+5585   claude           0.0  214M  
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+9823   postgres         0.0  14M   
+Processes: 501 total, 14 running, 487 sleeping, 2704 threads 
+2026/12/14 16:43:00
+Load Avg: 8.42, 5.58, 4.18 
+CPU usage: 53.95% user, 15.80% sys, 30.24% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7277M used (1316M wired, 2015M compressor), 339M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489454319/370G in, 487337104/366G out.
+Disks: 75482486/1052G read, 14992560/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.7 392M  
+36325  k6               71.7 245M+ 
+36334  postgres         34.1 10M   
+36329  postgres         33.8 11M   
+36331  postgres         33.6 10M   
+36338  postgres         33.0 10M   
+36335  postgres         32.5 10M   
+36337  postgres         32.3 11M   
+36336  postgres         32.0 10M   
+36330  postgres         31.8 10M   
+36333  postgres         31.4 11M   
+36332  postgres         30.2 10M   
+0      kernel_task      25.7 312M- 
+41135  redis-server     16.4 9920K 
+36314  top              3.6  4656K 
+167    WindowServer     0.8  472M+ 
+310    com.apple.Driver 0.6  30M   
+1856   Claude Helper (R 0.6  1315M-
+206    airportd         0.2  18M-  
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+483    ControlCenter    0.2  49M+  
+304    AdskLicensingSer 0.2  15M   
+34897  python3.12       0.1  21M   
+47717  com.docker.backe 0.1  138M  
+95     logd             0.1  22M+  
+1823   Claude           0.1  352M  
+3116   PerfPowerService 0.1  13M+  
+163    corebrightnessd  0.1  4496K 
+82994  cloudd           0.1  13M   
+77162  com.apple.WebKit 0.0  722M  
+509    gamepolicyd      0.0  5424K 
+210    symptomsd        0.0  7792K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+5585   claude           0.0  214M  
+290    audioclocksyncd  0.0  2880K 
+136    opendirectoryd   0.0  12M   
+439    accountsd        0.0  13M-  
+Processes: 501 total, 13 running, 488 sleeping, 2710 threads 
+2026/12/14 16:43:01
+Load Avg: 8.71, 5.68, 4.23 
+CPU usage: 52.83% user, 15.14% sys, 32.1% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7276M used (1315M wired, 2015M compressor), 339M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489543889/370G in, 487426674/366G out.
+Disks: 75482486/1052G read, 14992560/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.1 392M  
+36325  k6               66.6 245M- 
+36338  postgres         33.4 10M   
+36336  postgres         33.0 10M   
+36331  postgres         31.9 10M   
+36329  postgres         31.9 11M   
+36334  postgres         31.8 10M   
+36330  postgres         31.7 10M   
+36333  postgres         31.6 11M   
+36335  postgres         31.2 10M   
+36332  postgres         31.1 10M   
+36337  postgres         29.3 11M   
+0      kernel_task      26.0 312M+ 
+41135  redis-server     16.7 9920K 
+36314  top              3.5  4656K 
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.3  163M  
+167    WindowServer     0.2  472M+ 
+302    mysqld           0.2  366M  
+1823   Claude           0.2  352M  
+304    AdskLicensingSer 0.2  15M   
+161    notifyd          0.1  4096K 
+310    com.apple.Driver 0.1  30M   
+14041  Electron         0.1  220M+ 
+47717  com.docker.backe 0.1  138M  
+170    cfprefsd         0.1  4160K 
+163    corebrightnessd  0.0  4496K 
+77162  com.apple.WebKit 0.0  722M  
+95     logd             0.0  22M   
+1      launchd          0.0  22M   
+290    audioclocksyncd  0.0  2880K 
+150    distnoted        0.0  2176K+
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+1856   Claude Helper (R 0.0  1315M+
+136    opendirectoryd   0.0  12M   
+206    airportd         0.0  18M   
+398    distnoted        0.0  3712K+
+109    powerd           0.0  5200K 
+160    bluetoothd       0.0  10M+  
+Processes: 501 total, 11 running, 490 sleeping, 2705 threads 
+2026/12/14 16:43:02
+Load Avg: 8.71, 5.68, 4.23 
+CPU usage: 52.57% user, 15.47% sys, 31.94% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7277M used (1315M wired, 2015M compressor), 339M unused.
+VM: 225T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489633803/370G in, 487516588/366G out.
+Disks: 75482486/1052G read, 14992560/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.7 392M  
+36325  k6               64.3 245M+ 
+36333  postgres         33.2 11M   
+36338  postgres         33.0 10M   
+36332  postgres         33.0 10M   
+36334  postgres         32.7 10M   
+36331  postgres         32.5 10M   
+36330  postgres         32.3 10M   
+36336  postgres         32.3 10M   
+36329  postgres         30.9 11M   
+36335  postgres         30.4 10M   
+36337  postgres         30.2 11M   
+0      kernel_task      25.9 312M+ 
+41135  redis-server     16.8 9920K 
+36314  top              3.7  4656K 
+5585   claude           0.2  214M+ 
+1435   com.apple.WebKit 0.2  163M  
+1856   Claude Helper (R 0.2  1315M 
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  472M  
+304    AdskLicensingSer 0.2  15M   
+3116   PerfPowerService 0.1  13M   
+34897  python3.12       0.1  21M   
+1823   Claude           0.1  352M  
+47717  com.docker.backe 0.1  138M  
+1836   Claude Helper    0.1  242M  
+136    opendirectoryd   0.1  12M   
+163    corebrightnessd  0.0  4496K 
+310    com.apple.Driver 0.0  30M   
+77162  com.apple.WebKit 0.0  722M  
+400    cfprefsd         0.0  4224K 
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+481    Notes            0.0  61M   
+509    gamepolicyd      0.0  5424K 
+95     logd             0.0  22M   
+147    dasd             0.0  11M-  
+14041  Electron         0.0  220M  
+161    notifyd          0.0  4096K 
+Processes: 500 total, 11 running, 489 sleeping, 2709 threads 
+2026/12/14 16:43:04
+Load Avg: 8.71, 5.68, 4.23 
+CPU usage: 53.7% user, 15.27% sys, 31.65% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7278M used (1315M wired, 2014M compressor), 338M unused.
+VM: 224T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489722694/370G in, 487605479/366G out.
+Disks: 75482496/1052G read, 14992560/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.0 392M  
+36325  k6               70.5 245M+ 
+36336  postgres         32.8 10M   
+36329  postgres         32.4 11M   
+36331  postgres         32.3 10M   
+36338  postgres         31.8 10M   
+36330  postgres         31.5 10M   
+36334  postgres         31.4 10M   
+36332  postgres         30.6 10M   
+36333  postgres         30.4 11M   
+36335  postgres         30.0 10M   
+36337  postgres         29.7 11M   
+0      kernel_task      25.8 312M+ 
+41135  redis-server     16.4 9920K 
+36314  top              3.5  4656K 
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.3  163M  
+174    runningboardd    0.2  10M   
+167    WindowServer     0.2  472M  
+302    mysqld           0.2  366M  
+161    notifyd          0.1  4096K 
+304    AdskLicensingSer 0.1  15M   
+1      launchd          0.1  22M+  
+9823   postgres         0.1  14M   
+95     logd             0.1  22M   
+47717  com.docker.backe 0.1  138M  
+310    com.apple.Driver 0.1  30M   
+170    cfprefsd         0.1  4160K 
+77162  com.apple.WebKit 0.1  722M  
+1823   Claude           0.1  352M  
+163    corebrightnessd  0.1  4496K 
+136    opendirectoryd   0.0  12M   
+400    cfprefsd         0.0  4224K 
+290    audioclocksyncd  0.0  2880K 
+509    gamepolicyd      0.0  5424K 
+138    launchservicesd  0.0  7296K 
+1856   Claude Helper (R 0.0  1315M 
+137    apsd             0.0  8945K 
+109    powerd           0.0  5200K 
+96940  claude           0.0  157M  
+Processes: 500 total, 8 running, 492 sleeping, 2707 threads 
+2026/12/14 16:43:05
+Load Avg: 8.71, 5.68, 4.23 
+CPU usage: 53.12% user, 15.82% sys, 31.4% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7279M used (1315M wired, 2014M compressor), 336M unused.
+VM: 224T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489812524/370G in, 487695309/366G out.
+Disks: 75482496/1052G read, 14992562/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.7 392M  
+36325  k6               66.9 245M  
+36329  postgres         33.5 11M   
+36332  postgres         33.2 10M   
+36336  postgres         32.8 10M   
+36331  postgres         32.8 10M   
+36338  postgres         32.0 10M   
+36334  postgres         31.9 10M   
+36335  postgres         31.6 10M   
+36330  postgres         31.4 10M   
+36337  postgres         31.3 11M   
+36333  postgres         31.3 11M   
+0      kernel_task      25.9 312M+ 
+41135  redis-server     16.8 9920K 
+36314  top              4.1  4656K 
+310    com.apple.Driver 0.6  30M   
+34897  python3.12       0.5  21M   
+160    bluetoothd       0.4  10M+  
+5585   claude           0.3  214M+ 
+174    runningboardd    0.2  10M   
+1435   com.apple.WebKit 0.2  163M  
+1823   Claude           0.2  352M+ 
+302    mysqld           0.2  366M  
+167    WindowServer     0.2  472M- 
+304    AdskLicensingSer 0.2  15M   
+1856   Claude Helper (R 0.1  1315M 
+161    notifyd          0.1  4096K 
+206    airportd         0.1  18M   
+95     logd             0.1  22M   
+47717  com.docker.backe 0.1  138M  
+170    cfprefsd         0.1  4160K 
+163    corebrightnessd  0.1  4496K 
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+1      launchd          0.0  22M   
+9823   postgres         0.0  14M   
+509    gamepolicyd      0.0  5424K 
+136    opendirectoryd   0.0  12M   
+3116   PerfPowerService 0.0  13M   
+400    cfprefsd         0.0  4224K 
+Processes: 500 total, 10 running, 490 sleeping, 2708 threads 
+2026/12/14 16:43:06
+Load Avg: 8.71, 5.68, 4.23 
+CPU usage: 53.67% user, 15.7% sys, 31.25% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7280M used (1315M wired, 2014M compressor), 336M unused.
+VM: 224T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489901347/370G in, 487784132/366G out.
+Disks: 75482496/1052G read, 14992562/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             95.1 392M  
+36325  k6               70.2 245M+ 
+36331  postgres         33.1 10M   
+36337  postgres         33.0 11M   
+36329  postgres         32.4 11M   
+36333  postgres         32.4 11M   
+36335  postgres         32.3 10M   
+36336  postgres         31.7 10M   
+36332  postgres         31.7 10M   
+36334  postgres         31.6 10M   
+36330  postgres         29.8 10M   
+36338  postgres         29.7 10M   
+0      kernel_task      25.5 312M+ 
+41135  redis-server     16.1 9920K 
+36314  top              3.6  4656K 
+5585   claude           1.1  214M  
+1435   com.apple.WebKit 0.2  163M  
+206    airportd         0.2  18M-  
+167    WindowServer     0.2  472M  
+302    mysqld           0.2  366M  
+310    com.apple.Driver 0.2  30M   
+1836   Claude Helper    0.2  242M- 
+161    notifyd          0.2  4096K 
+304    AdskLicensingSer 0.2  15M   
+1856   Claude Helper (R 0.1  1315M 
+124    mds              0.1  42M+  
+36309  mdworker_shared  0.1  2880K 
+1823   Claude           0.1  352M  
+95     logd             0.1  22M+  
+400    cfprefsd         0.1  4224K 
+34897  python3.12       0.1  21M   
+136    opendirectoryd   0.1  12M   
+174    runningboardd    0.1  10M   
+9823   postgres         0.1  14M   
+324    mds_stores       0.1  25M+  
+163    corebrightnessd  0.1  4496K 
+47717  com.docker.backe 0.1  138M  
+77162  com.apple.WebKit 0.1  722M  
+170    cfprefsd         0.1  4160K 
+14041  Electron         0.0  220M  
+Processes: 500 total, 12 running, 488 sleeping, 2707 threads 
+2026/12/14 16:43:07
+Load Avg: 8.65, 5.72, 4.25 
+CPU usage: 53.26% user, 15.65% sys, 31.7% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7280M used (1315M wired, 2014M compressor), 335M unused.
+VM: 224T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 489990403/370G in, 487873188/366G out.
+Disks: 75482496/1052G read, 14992562/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.9 392M  
+36325  k6               68.2 245M  
+36334  postgres         34.2 10M   
+36329  postgres         33.7 11M   
+36330  postgres         33.5 10M   
+36331  postgres         33.4 10M   
+36338  postgres         32.9 10M   
+36335  postgres         32.7 10M   
+36332  postgres         31.2 10M   
+36336  postgres         30.0 10M   
+36337  postgres         30.0 11M   
+36333  postgres         29.6 11M   
+0      kernel_task      25.7 312M+ 
+41135  redis-server     16.3 9920K 
+36314  top              3.5  4656K 
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+302    mysqld           0.2  366M  
+161    notifyd          0.2  4096K 
+167    WindowServer     0.2  472M- 
+304    AdskLicensingSer 0.2  15M   
+47717  com.docker.backe 0.1  138M  
+174    runningboardd    0.1  10M   
+310    com.apple.Driver 0.1  30M   
+170    cfprefsd         0.1  4160K 
+1      launchd          0.1  22M   
+163    corebrightnessd  0.0  4496K 
+95     logd             0.0  22M   
+1823   Claude           0.0  352M  
+1856   Claude Helper (R 0.0  1315M 
+9823   postgres         0.0  14M   
+290    audioclocksyncd  0.0  2880K 
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+77162  com.apple.WebKit 0.0  722M  
+206    airportd         0.0  18M   
+14041  Electron         0.0  220M  
+109    powerd           0.0  5152K 
+77689  nsurlsessiond    0.0  7088K 
+138    launchservicesd  0.0  7280K 
+Processes: 500 total, 9 running, 491 sleeping, 2708 threads 
+2026/12/14 16:43:08
+Load Avg: 8.65, 5.72, 4.25 
+CPU usage: 51.90% user, 15.25% sys, 32.84% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7281M used (1309M wired, 2014M compressor), 335M unused.
+VM: 224T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 490082589/371G in, 487965374/366G out.
+Disks: 75482496/1052G read, 14992562/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.5 392M  
+36325  k6               63.5 245M+ 
+36333  postgres         34.9 11M   
+36330  postgres         32.6 10M   
+36338  postgres         32.0 10M   
+36329  postgres         31.8 11M   
+36337  postgres         31.4 11M   
+36332  postgres         31.3 10M   
+36335  postgres         31.2 10M   
+36334  postgres         30.5 10M   
+36331  postgres         30.3 10M   
+36336  postgres         30.2 10M   
+0      kernel_task      26.0 312M+ 
+41135  redis-server     17.1 9920K 
+36314  top              3.5  4656K 
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+5585   claude           0.2  214M+ 
+167    WindowServer     0.2  466M- 
+304    AdskLicensingSer 0.2  15M   
+34897  python3.12       0.1  21M   
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+1823   Claude           0.0  352M  
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+509    gamepolicyd      0.0  5424K 
+138    launchservicesd  0.0  7280K 
+1856   Claude Helper (R 0.0  1315M 
+95     logd             0.0  22M   
+161    notifyd          0.0  4096K 
+310    com.apple.Driver 0.0  30M   
+170    cfprefsd         0.0  4160K 
+1      launchd          0.0  22M   
+3116   PerfPowerService 0.0  13M-  
+14041  Electron         0.0  220M  
+Processes: 500 total, 13 running, 487 sleeping, 2700 threads 
+2026/12/14 16:43:09
+Load Avg: 8.65, 5.72, 4.25 
+CPU usage: 52.76% user, 15.14% sys, 32.9% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7281M used (1309M wired, 2014M compressor), 335M unused.
+VM: 224T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 490171463/371G in, 488054248/366G out.
+Disks: 75482496/1052G read, 14992562/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.7 392M  
+36325  k6               69.5 245M  
+36336  postgres         33.2 10M   
+36332  postgres         32.5 10M   
+36330  postgres         32.2 10M   
+36334  postgres         32.0 10M   
+36335  postgres         32.0 10M   
+36337  postgres         31.8 11M   
+36331  postgres         31.6 10M   
+36333  postgres         31.4 11M   
+36338  postgres         28.5 10M   
+36329  postgres         26.8 11M   
+0      kernel_task      25.6 312M+ 
+41135  redis-server     16.4 9920K 
+36314  top              5.6  4656K 
+34897  python3.12       0.3  21M   
+1435   com.apple.WebKit 0.2  163M  
+174    runningboardd    0.2  10M   
+167    WindowServer     0.2  466M+ 
+302    mysqld           0.2  366M  
+1856   Claude Helper (R 0.2  1315M 
+304    AdskLicensingSer 0.2  15M   
+161    notifyd          0.1  4096K 
+1823   Claude           0.1  352M  
+310    com.apple.Driver 0.1  30M   
+1836   Claude Helper    0.1  242M  
+47717  com.docker.backe 0.1  138M  
+95     logd             0.1  22M   
+170    cfprefsd         0.1  4160K 
+163    corebrightnessd  0.0  4496K 
+1      launchd          0.0  22M-  
+77162  com.apple.WebKit 0.0  722M  
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+509    gamepolicyd      0.0  5424K 
+400    cfprefsd         0.0  4224K 
+136    opendirectoryd   0.0  12M   
+109    powerd           0.0  5152K 
+138    launchservicesd  0.0  7280K 
+47750  Docker Desktop   0.0  89M   
+Processes: 500 total, 11 running, 489 sleeping, 2681 threads 
+2026/12/14 16:43:10
+Load Avg: 8.65, 5.72, 4.25 
+CPU usage: 52.59% user, 15.55% sys, 31.85% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7276M used (1309M wired, 2014M compressor), 339M unused.
+VM: 224T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 490261792/371G in, 488144579/366G out.
+Disks: 75482496/1052G read, 14992567/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.5 392M  
+36325  k6               65.5 245M  
+36337  postgres         34.0 11M   
+36333  postgres         32.9 11M   
+36336  postgres         32.9 10M   
+36329  postgres         32.7 11M   
+36335  postgres         31.8 10M   
+36330  postgres         31.6 10M   
+36334  postgres         31.5 10M   
+36331  postgres         31.0 10M   
+36338  postgres         30.6 10M   
+36332  postgres         28.4 10M   
+0      kernel_task      25.9 312M+ 
+41135  redis-server     17.3 9920K 
+36314  top              3.5  4656K 
+310    com.apple.Driver 0.4  30M   
+1856   Claude Helper (R 0.3  1315M 
+1435   com.apple.WebKit 0.3  163M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+1823   Claude           0.2  352M+ 
+167    WindowServer     0.2  466M  
+1837   Claude Helper    0.2  54M   
+304    AdskLicensingSer 0.2  15M   
+303    cer_service      0.1  16M   
+34897  python3.12       0.1  21M   
+163    corebrightnessd  0.1  4496K 
+206    airportd         0.1  18M   
+47717  com.docker.backe 0.1  138M  
+1836   Claude Helper    0.0  242M+ 
+77162  com.apple.WebKit 0.0  722M  
+400    cfprefsd         0.0  4224K 
+290    audioclocksyncd  0.0  2880K 
+9823   postgres         0.0  14M   
+136    opendirectoryd   0.0  12M   
+509    gamepolicyd      0.0  5424K 
+210    symptomsd        0.0  7792K 
+138    launchservicesd  0.0  7280K 
+161    notifyd          0.0  4096K 
+324    mds_stores       0.0  25M   
+Processes: 500 total, 11 running, 489 sleeping, 2702 threads 
+2026/12/14 16:43:11
+Load Avg: 8.65, 5.72, 4.25 
+CPU usage: 53.13% user, 15.74% sys, 31.11% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7283M used (1309M wired, 2009M compressor), 334M unused.
+VM: 224T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 490351976/371G in, 488234763/367G out.
+Disks: 75482518/1052G read, 14992567/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             94.7 392M  
+36325  k6               69.1 245M  
+36334  postgres         33.5 10M   
+36335  postgres         33.2 10M   
+36336  postgres         32.7 10M   
+36331  postgres         32.6 10M   
+36330  postgres         32.3 10M   
+36333  postgres         31.8 11M   
+36337  postgres         31.4 11M   
+36338  postgres         31.1 10M   
+36332  postgres         30.8 10M   
+36329  postgres         29.3 11M   
+0      kernel_task      26.0 312M- 
+41135  redis-server     17.3 9920K 
+36314  top              3.6  4656K 
+77162  com.apple.WebKit 2.1  724M+ 
+1856   Claude Helper (R 0.4  1315M+
+34897  python3.12       0.3  21M   
+310    com.apple.Driver 0.3  30M   
+1435   com.apple.WebKit 0.2  163M  
+167    WindowServer     0.2  466M  
+206    airportd         0.2  18M+  
+25400  com.apple.geod   0.2  5696K+
+302    mysqld           0.2  366M  
+1823   Claude           0.2  352M+ 
+304    AdskLicensingSer 0.2  15M   
+161    notifyd          0.1  4096K 
+95     logd             0.1  22M   
+1836   Claude Helper    0.1  242M- 
+163    corebrightnessd  0.1  4496K 
+170    cfprefsd         0.1  4160K 
+47717  com.docker.backe 0.1  138M  
+1      launchd          0.0  22M   
+14041  Electron         0.0  220M  
+290    audioclocksyncd  0.0  2880K 
+1837   Claude Helper    0.0  54M   
+210    symptomsd        0.0  7792K 
+5585   claude           0.0  214M  
+9823   postgres         0.0  14M   
+150    distnoted        0.0  2176K+
+Processes: 500 total, 2 running, 498 sleeping, 2708 threads 
+2026/12/14 16:43:12
+Load Avg: 8.36, 5.71, 4.25 
+CPU usage: 41.80% user, 12.33% sys, 45.86% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7296M used (1323M wired, 2006M compressor), 322M unused.
+VM: 224T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 490419606/371G in, 488302394/367G out.
+Disks: 75482546/1052G read, 14992567/261G written.
+
+PID    COMMAND          %CPU MEM   
+34913  node             71.8 392M  
+36325  k6               66.7 246M+ 
+36329  postgres         25.3 11M   
+36336  postgres         25.0 10M   
+36332  postgres         24.8 10M   
+36334  postgres         24.4 10M   
+36333  postgres         24.3 11M   
+36335  postgres         24.1 10M   
+36330  postgres         23.9 10M   
+36331  postgres         23.2 10M   
+36337  postgres         22.9 11M   
+0      kernel_task      21.4 312M+ 
+36338  postgres         21.2 10M   
+41135  redis-server     13.0 9920K 
+36314  top              3.2  4240K-
+3116   PerfPowerService 2.4  13M+  
+1836   Claude Helper    0.4  257M+ 
+1856   Claude Helper (R 0.4  1315M+
+25400  com.apple.geod   0.3  5696K 
+1435   com.apple.WebKit 0.3  163M  
+174    runningboardd    0.2  10M   
+302    mysqld           0.2  366M  
+96940  claude           0.2  157M+ 
+167    WindowServer     0.2  466M  
+304    AdskLicensingSer 0.2  15M   
+208    mDNSResponder    0.1  6785K+
+1823   Claude           0.1  352M  
+34897  python3.12       0.1  21M   
+310    com.apple.Driver 0.1  30M   
+47717  com.docker.backe 0.1  138M  
+163    corebrightnessd  0.1  4496K 
+77162  com.apple.WebKit 0.0  724M  
+9823   postgres         0.0  14M   
+400    cfprefsd         0.0  4224K 
+290    audioclocksyncd  0.0  2880K 
+136    opendirectoryd   0.0  12M   
+99     fseventsd        0.0  6528K 
+138    launchservicesd  0.0  7280K 
+509    gamepolicyd      0.0  5424K 
+206    airportd         0.0  18M   
+Processes: 500 total, 2 running, 498 sleeping, 2708 threads 
+2026/12/14 16:43:13
+Load Avg: 8.36, 5.71, 4.25 
+CPU usage: 1.4% user, 1.97% sys, 96.98% idle 
+SharedLibs: 404M resident, 80M data, 61M linkedit.
+MemRegions: 0 total, 0B resident, 0B private, 638M shared.
+PhysMem: 7297M used (1324M wired, 2006M compressor), 319M unused.
+VM: 224T vsize, 6144M framework vsize, 695831(0) swapins, 971953(0) swapouts.
+Networks: packets: 490419619/371G in, 488302411/367G out.
+Disks: 75482552/1052G read, 14992567/261G written.
+
+PID    COMMAND          %CPU MEM   
+36314  top              6.9  4240K 
+0      kernel_task      2.8  312M+ 
+36325  k6               0.9  247M+ 
+34897  python3.12       0.8  21M   
+5585   claude           0.6  214M- 
+174    runningboardd    0.6  10M   
+1435   com.apple.WebKit 0.5  163M  
+443    trustd           0.4  8400K+
+310    com.apple.Driver 0.4  30M   
+161    notifyd          0.3  4096K 
+167    WindowServer     0.3  466M  
+302    mysqld           0.3  366M  
+34913  node             0.3  392M  
+304    AdskLicensingSer 0.2  15M   
+1823   Claude           0.2  352M+ 
+1836   Claude Helper    0.2  257M- 
+163    corebrightnessd  0.1  4496K 
+1856   Claude Helper (R 0.1  1315M-
+47717  com.docker.backe 0.1  138M  
+1      launchd          0.1  22M   
+77162  com.apple.WebKit 0.1  724M  
+170    cfprefsd         0.1  4160K 
+210    symptomsd        0.1  7792K 
+95     logd             0.1  22M   
+509    gamepolicyd      0.1  5424K 
+41135  redis-server     0.1  9920K 
+9823   postgres         0.1  14M   
+136    opendirectoryd   0.1  12M   
+138    launchservicesd  0.0  7280K 
+47750  Docker Desktop   0.0  89M   
+109    powerd           0.0  5152K 
+400    cfprefsd         0.0  4224K 
+290    audioclocksyncd  0.0  2880K 
+206    airportd         0.0  18M+  
+96940  claude           0.0  157M  
+14041  Electron         0.0  220M  
+99     fseventsd        0.0  6544K+
+3116   PerfPowerService 0.0  13M   
+472    fileproviderd    0.0  42M   
+98704  duetexpertd      0.0  16M   

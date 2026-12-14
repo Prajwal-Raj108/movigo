@@ -1,0 +1,137 @@
+{
+ "mode": "mixed",
+ "target_rate": 9500,
+ "warmup_s": 15,
+ "measure_s": 60,
+ "window_utc": [
+  "2026-12-14T11:44:19.325000+00:00",
+  "2026-12-14T11:45:19.325000+00:00"
+ ],
+ "requests_measured": 574800,
+ "read_requests_measured": 508814,
+ "error_rate": 0,
+ "failed_requests": 0,
+ "read_ms": {
+  "avg": 19.75,
+  "p50": 6.62,
+  "p90": 56.0,
+  "p95": 85.91,
+  "p99": 139.94,
+  "max": 784.7
+ },
+ "per_endpoint_ms": {
+  "movies": {
+   "avg": 6.37,
+   "p50": 2.85,
+   "p90": 16.52,
+   "p95": 22.26,
+   "p99": 34.2,
+   "max": 85.25
+  },
+  "showtimes": {
+   "avg": 8.54,
+   "p50": 4.04,
+   "p90": 22.1,
+   "p95": 29.05,
+   "p99": 43.41,
+   "max": 99.05
+  },
+  "show": {
+   "avg": 6.38,
+   "p50": 2.86,
+   "p90": 16.53,
+   "p95": 22.36,
+   "p99": 34.37,
+   "max": 85.62
+  },
+  "seatmap": {
+   "avg": 57.67,
+   "p50": 45.39,
+   "p90": 110.85,
+   "p95": 133.04,
+   "p99": 198.1,
+   "max": 784.7
+  }
+ },
+ "vus_max": 2192,
+ "requests_per_s": 9580.0,
+ "hold_ms": {
+  "avg": 177.72,
+  "p50": 164.67,
+  "p90": 269.39,
+  "p95": 306.24,
+  "p99": 384.86,
+  "max": 1101.64
+ },
+ "release_ms": {
+  "avg": 103.2,
+  "p50": 97.69,
+  "p90": 154.71,
+  "p95": 170.92,
+  "p99": 218.78,
+  "max": 841.15
+ },
+ "hold_requests": 53205,
+ "release_requests": 12781,
+ "hold_results": {
+  "won": 12781,
+  "taken": 38688,
+  "active_hold": 1736,
+  "other": 0
+ },
+ "dropped_iterations": 7983,
+ "dropped_ratio": 0.014,
+ "resources_top": {
+  "k6_cpu_avg": 115.3,
+  "postgres_cpu_avg": 175.5,
+  "redis_cpu_avg": 15.8,
+  "api_node_cpu_avg": 104.7,
+  "docker_vm_cpu_avg": 0.2,
+  "machine_busy_pct_avg": 59.4,
+  "k6_cpu_max": 140.4,
+  "postgres_cpu_max": 234.6,
+  "redis_cpu_max": 20.9,
+  "api_node_cpu_max": 111.0,
+  "docker_vm_cpu_max": 2.7,
+  "api_node_mb": 395.0,
+  "postgres_mb": 1846.1,
+  "samples": 57
+ },
+ "resources_pg": {
+  "pg_active_avg": 3.7,
+  "pg_active_max": 12,
+  "pg_conn_max": 13
+ },
+ "power": {
+  "sources": [
+   "AC"
+  ],
+  "lowpowermode": [
+   "0"
+  ],
+  "changed": false
+ },
+ "resources_api": {
+  "api": {
+   "samples": 60,
+   "cpu_pct_avg": 104.76,
+   "cpu_pct_max": 111.5,
+   "event_loop_p99_ms_avg": 12.03,
+   "event_loop_p99_ms_max": 22.24,
+   "pool_waiting_avg": 168.52,
+   "pool_waiting_max": 241,
+   "pool_total_max": 10,
+   "rss_mb_max": 379.31,
+   "heap_mb_max": 172.95,
+   "cache_hits": 515154,
+   "cache_misses": 111469,
+   "cache_hit_ratio": 0.8221
+  }
+ },
+ "judgement": {
+  "verdict": "fail",
+  "reasons": [
+   "dropped 1.40% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+  ]
+ }
+}

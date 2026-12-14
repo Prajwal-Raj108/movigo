@@ -1,0 +1,130 @@
+[16:15:12] === T01  → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T01
+[16:15:21]   {'exit_code': 0, 'tests_line': '63 passed, 63 total'}
+[16:15:21] === T01 done → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T01/test.json
+[16:15:22] === T02  → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T02
+[16:15:23]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[16:15:23] local API up (pid 31306, cache on)
+[16:15:30]   SQL proof: {'double_booked': 0, 'partial': 0, 'orphan': 0}
+[16:15:30]   {'k6_exit': 0, 'vus': 300, 'holds_won': '5', 'unexpected': '0', 'http_failed': '0.00%  0 out of 607', 'hold_p95': '130.04ms', 'race_line': 'Race on show 4: single=[361] set=[362,363,364] overlap pool=[365,366,367,368,369,370]'}
+[16:15:30] === T02 done → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T02/test.json
+[16:15:30] === T03  → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T03
+[16:15:31]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[16:15:31] local API up (pid 31349, cache on)
+[16:15:32]   SQL proof: {'double_booked': 0, 'partial': 0, 'orphan': 0}
+[16:15:32]   {'k6_exit': 0, 'copies': 50, 'answers': {'409 in_progress': 49, '201 created_or_replayed': 1}, 'distinct_booking_ids_in_201s': ['8566d5ed-6af1-448c-9f1f-6964d975bfe6'], 'replayed_201s': 0, 'db': {'bookings_for_user': 1, 'idempotency_rows_for_key': 1}, 'pass': True}
+[16:15:32] === T03 done → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T03/test.json
+[16:15:32] === T04  → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T04
+[16:15:33]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[16:15:33] local API up (pid 31393, cache on)
+[16:15:33]   step up: 1000 /s
+[16:16:51]     → pass | 1000.0 req/s | read p95 0.7 ms | err 0 | dropped 0.0 | power AC 
+[16:17:06]   step up: 2000 /s
+[16:18:24]     → pass | 2000.0 req/s | read p95 0.42 ms | err 0 | dropped 0.0 | power AC 
+[16:18:39]   step up: 4000 /s
+[16:19:57]     → pass | 4000.0 req/s | read p95 0.29 ms | err 0 | dropped 0.0 | power AC 
+[16:20:12]   step up: 6000 /s
+[16:21:30]     → pass | 5951.6 req/s | read p95 0.33 ms | err 0 | dropped 0.0081 | power AC 
+[16:21:45]   step up: 8000 /s
+[16:23:02]     POWER CHANGED during the step (power during 05-up-8000: {'sources': ['AC', 'Battery'], 'lowpowermode': ['0'], 'changed': True}); step discarded and run again
+[16:24:35]     → pass | 8000.0 req/s | read p95 0.43 ms | err 0 | dropped 0.0 | power AC 
+[16:24:50]   step up: 10000 /s
+[16:26:08]     → pass | 10000.0 req/s | read p95 1.01 ms | err 0 | dropped 0.0 | power AC 
+[16:26:23]   step up: 12000 /s
+[16:27:40]     → pass | 11998.9 req/s | read p95 7.08 ms | err 0 | dropped 0.0001 | power AC 
+[16:27:55]   step up: 14000 /s
+[16:29:13]     → fail | 12357.1 req/s | read p95 100.25 ms | err 1.348752269275693e-05 | dropped 0.1174 | power AC dropped 11.74% (k6 could not start these requests on time: its VUs were all busy waiting for answers)
+[16:29:28]   step refine: 13000 /s
+[16:30:46]     → fail | 12372.0 req/s | read p95 99.41 ms | err 0 | dropped 0.0483 | power AC dropped 4.83% (k6 could not start these requests on time: its VUs were all busy waiting for answers)
+[16:31:01]   step refine: 12500 /s
+[16:32:19]     → pass | 12442.4 req/s | read p95 27.37 ms | err 0 | dropped 0.0046 | power AC 
+[16:32:34]   step confirm: 12500 /s
+[16:33:52]     → pass | 12472.3 req/s | read p95 33.34 ms | err 0 | dropped 0.0022 | power AC 
+[16:34:07]   RESULT: breaking point 13000, safe limit 12500 (target failed)
+[16:34:07] === T04 done → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T04/test.json
+[16:34:07] === T05  → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T05
+[16:34:08]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[16:34:09] local API up (pid 34913, cache off)
+[16:34:09]   step up: 1000 /s
+[16:35:28]     → pass | 1000.0 req/s | read p95 3.13 ms | err 0 | dropped 0.0 | power AC 
+[16:35:43]   step up: 2000 /s
+[16:37:00]     → pass | 2000.0 req/s | read p95 1.61 ms | err 0 | dropped 0.0 | power AC 
+[16:37:15]   step up: 4000 /s
+[16:38:33]     → pass | 4000.0 req/s | read p95 1.13 ms | err 0 | dropped 0.0 | power AC 
+[16:38:48]   step up: 6000 /s
+[16:40:07]     → pass | 5971.6 req/s | read p95 5.75 ms | err 0 | dropped 0.0047 | power AC 
+[16:40:22]   step up: 8000 /s
+[16:41:39]     → fail | 6666.3 req/s | read p95 206.04 ms | err 0 | dropped 0.1667 | power AC read p95 206.04 ms ≥ 200.0; dropped 16.67% (k6 could not start these requests on time: its VUs were all busy waiting for answers)
+[16:41:54]   step refine: 7000 /s
+[16:43:13]     → pass | 7000.0 req/s | read p95 8.75 ms | err 0 | dropped 0.0 | power AC 
+[16:43:28]   step refine: 7500 /s
+[16:44:46]     → fail | 6637.6 req/s | read p95 210.78 ms | err 0 | dropped 0.115 | power AC read p95 210.78 ms ≥ 200.0; dropped 11.50% (k6 could not start these requests on time: its VUs were all busy waiting for answers)
+[16:45:01]   step confirm: 7000 /s
+[16:46:19]     → fail | 6701.8 req/s | read p95 204.54 ms | err 0 | dropped 0.0426 | power AC read p95 204.54 ms ≥ 200.0; dropped 4.26% (k6 could not start these requests on time: its VUs were all busy waiting for answers)
+[16:46:34]   step refine: 6500 /s
+[16:47:52]     → pass | 6499.9 req/s | read p95 4.47 ms | err 0 | dropped 0.0 | power AC 
+[16:48:07]   step confirm: 6500 /s
+[16:49:24]     → pass | 6499.3 req/s | read p95 5.17 ms | err 0 | dropped 0.0001 | power AC 
+[16:49:39]   RESULT: breaking point 7000, safe limit 6500 (target failed)
+[16:49:39] === T05 done → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T05/test.json
+[16:49:40] === T06  → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T06
+[16:49:41]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[16:49:41] local API up (pid 37692, cache on)
+[16:50:15]   step up: 500 /s
+[16:51:33]     → pass | 550.0 req/s | read p95 2.25 ms | hold p95 11.63 ms | err 0 | dropped 0.0 | power AC 
+[16:52:05]   step up: 1000 /s
+[16:53:23]     → pass | 1100.0 req/s | read p95 0.94 ms | hold p95 6.61 ms | err 0 | dropped 0.0 | power AC 
+[16:53:55]   step up: 2000 /s
+[16:55:12]     → pass | 2200.0 req/s | read p95 0.52 ms | hold p95 4.45 ms | err 0 | dropped 0.0 | power AC 
+[16:55:44]   step up: 3000 /s
+[16:57:02]     → pass | 3298.8 req/s | read p95 0.55 ms | hold p95 3.69 ms | err 0 | dropped 0.0 | power AC 
+[16:57:34]   step up: 4000 /s
+[16:58:51]     → pass | 4379.2 req/s | read p95 0.52 ms | hold p95 5.41 ms | err 0 | dropped 0.0 | power AC 
+[16:59:23]   step up: 5000 /s
+[17:00:41]     → pass | 5457.3 req/s | read p95 0.68 ms | hold p95 8.04 ms | err 0 | dropped 0.0 | power AC 
+[17:01:13]   step up: 6000 /s
+[17:02:30]     → pass | 6514.8 req/s | read p95 1.05 ms | hold p95 14.19 ms | err 0 | dropped 0.0 | power AC 
+[17:03:02]   step up: 7000 /s
+[17:04:21]     → pass | 7526.1 req/s | read p95 2.28 ms | hold p95 26.71 ms | err 0 | dropped 0.0001 | power AC 
+[17:04:53]   step up: 8000 /s
+[17:06:11]     → pass | 8473.6 req/s | read p95 6.97 ms | hold p95 46.82 ms | err 0 | dropped 0.0001 | power AC 
+[17:06:42]   step up: 9000 /s
+[17:08:01]     → pass | 9242.5 req/s | read p95 47.32 ms | hold p95 229.77 ms | err 0 | dropped 0.0025 | power AC 
+[17:08:33]   step up: 10000 /s
+[17:09:51]     → fail | 9925.9 req/s | read p95 127.99 ms | hold p95 389.95 ms | err 0 | dropped 0.0235 | power AC dropped 2.35% (k6 could not start these requests on time: its VUs were all busy waiting for answers)
+[17:10:23]   step refine: 9500 /s
+[17:11:40]     → pass | 9611.0 req/s | read p95 96.82 ms | hold p95 315.16 ms | err 0 | dropped 0.0093 | power AC 
+[17:12:12]   step refine: 9750 /s
+[17:13:30]     → fail | 9768.6 req/s | read p95 112.06 ms | hold p95 350.08 ms | err 0 | dropped 0.0163 | power AC dropped 1.63% (k6 could not start these requests on time: its VUs were all busy waiting for answers)
+[17:14:02]   step confirm: 9500 /s
+[17:15:19]     → fail | 9580.0 req/s | read p95 85.91 ms | hold p95 306.24 ms | err 0 | dropped 0.014 | power AC dropped 1.40% (k6 could not start these requests on time: its VUs were all busy waiting for answers)
+[17:15:51]   step refine: 9250 /s
+[17:17:09]     → fail | 9299.6 req/s | read p95 79.13 ms | hold p95 281.37 ms | err 0 | dropped 0.0178 | power AC dropped 1.78% (k6 could not start these requests on time: its VUs were all busy waiting for answers)
+[17:17:41]   step confirm: 9000 /s
+[17:18:59]     → pass | 9201.4 req/s | read p95 74.61 ms | hold p95 293.74 ms | err 0 | dropped 0.0054 | power AC 
+[17:19:14]   RESULT: breaking point 9250, safe limit 9000 (target failed)
+[17:19:14]   SQL proof: {'double_booked': 0, 'partial': 0, 'orphan': 0}
+[17:19:17] === T06 done → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T06/test.json
+[17:19:18] === T07  → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T07
+[17:19:19]   ticketing_load rebuilt fresh: {'users': 1, 'bookings': 0, 'idempotency_keys': 0, 'show_seats_not_available': 0, 'shows': 114, 'show_seats': 13680}
+[17:19:20] local API up (pid 42329, cache off)
+[17:19:53]   step up: 500 /s
+[17:21:11]     → pass | 550.0 req/s | read p95 3.27 ms | hold p95 10.33 ms | err 0 | dropped 0.0 | power AC 
+[17:21:42]   step up: 1000 /s
+[17:23:00]     → pass | 1100.0 req/s | read p95 1.7 ms | hold p95 5.23 ms | err 0 | dropped 0.0 | power AC 
+[17:23:32]   step up: 2000 /s
+[17:24:49]     → pass | 2199.7 req/s | read p95 1.45 ms | hold p95 4.87 ms | err 0 | dropped 0.0 | power AC 
+[17:25:21]   step up: 3000 /s
+[17:26:39]     → pass | 3287.2 req/s | read p95 1.88 ms | hold p95 8.65 ms | err 0 | dropped 0.0 | power AC 
+[17:27:10]   step up: 4000 /s
+[17:28:28]     → pass | 4311.4 req/s | read p95 22.04 ms | hold p95 61.39 ms | err 0 | dropped 0.0015 | power AC 
+[17:29:00]   step up: 5000 /s
+[17:30:18]     → fail | 4606.2 req/s | read p95 357.23 ms | hold p95 686.43 ms | err 0 | dropped 0.0955 | power AC read p95 357.23 ms ≥ 200.0; hold p95 686.43 ms ≥ 500.0; dropped 9.55% (k6 could not start these requests on time: its VUs were all busy waiting for answers)
+[17:30:50]   step refine: 4500 /s
+[17:32:07]     → pass | 4738.1 req/s | read p95 56.24 ms | hold p95 139.28 ms | err 0 | dropped 0.0025 | power AC 
+[17:32:39]   step refine: 4750 /s
+[17:33:57]     → fail | 4902.4 req/s | read p95 200.28 ms | hold p95 364.71 ms | err 0 | dropped 0.0058 | power AC read p95 200.28 ms ≥ 200.0
+[17:34:28]   step confirm: 4500 /s
+[17:35:46]     → pass | 4683.3 req/s | read p95 173.15 ms | hold p95 418.97 ms | err 0 | dropped 0.0079 | power AC 
+[17:36:01]   RESULT: breaking point 4750, safe limit 4500 (target failed)
+[17:36:02]   SQL proof: {'double_booked': 0, 'partial': 0, 'orphan': 0}
+[17:36:02] === T07 done → /Users/prajwalzagade/Desktop/ticket-booking-system/loadtest/stage5-2026-12-14/raw/T07/test.json

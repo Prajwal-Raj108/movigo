@@ -10,6 +10,8 @@ node_modules/
 logs/
 *.log
 npm-debug.log*
+# ...except the raw logs of the Stage 5 test session (the report cites them)
+!loadtest/stage5-*/raw/**/*.log
 
 # Test coverage / build output
 coverage/
@@ -22,6 +24,7 @@ build/
 .vscode/
 *.swp
 
-# Local Claude Code settings (machine-specific)
-.claude/settings.local.json
+# Local tooling (Claude Code settings, design-skill files): never committed
+.claude/
+.impeccable/
 __pycache__/

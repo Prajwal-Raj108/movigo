@@ -1,0 +1,71 @@
+{
+ "test": "T09",
+ "smoke": false,
+ "started_utc": "2026-12-14T12:11:27.526498+00:00",
+ "base_url": "http://localhost:3100",
+ "power_at_start": [
+  "AC",
+  "0"
+ ],
+ "result": {
+  "cache_on": {
+   "requests_per_s": 2475.0,
+   "read_ms": {
+    "avg": 0.37,
+    "p50": 0.35,
+    "p90": 0.47,
+    "p95": 0.52,
+    "p99": 0.9,
+    "max": 5.22
+   },
+   "hold_ms": {
+    "avg": 2.96,
+    "p50": 2.9,
+    "p90": 3.35,
+    "p95": 3.59,
+    "p99": 4.77,
+    "max": 16.74
+   },
+   "error_rate": 0,
+   "verdict": {
+    "verdict": "pass",
+    "reasons": []
+   }
+  },
+  "sql_proof_cache_on": {
+   "double_booked": 0,
+   "partial": 0,
+   "orphan": 0
+  },
+  "cache_off": {
+   "requests_per_s": 2470.5,
+   "read_ms": {
+    "avg": 1.35,
+    "p50": 0.63,
+    "p90": 1.07,
+    "p95": 1.29,
+    "p99": 21.94,
+    "max": 202.53
+   },
+   "hold_ms": {
+    "avg": 4.39,
+    "p50": 2.9,
+    "p90": 3.39,
+    "p95": 3.65,
+    "p99": 49.01,
+    "max": 300.24
+   },
+   "error_rate": 0,
+   "verdict": {
+    "verdict": "pass",
+    "reasons": []
+   }
+  },
+  "sql_proof_cache_off": {
+   "double_booked": 0,
+   "partial": 0,
+   "orphan": 0
+  }
+ },
+ "finished_utc": "2026-12-14T12:17:43.044974+00:00"
+}

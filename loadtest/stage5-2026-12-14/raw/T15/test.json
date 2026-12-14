@@ -1,0 +1,129 @@
+{
+ "test": "T15",
+ "smoke": false,
+ "started_utc": "2026-12-14T13:04:40.091519+00:00",
+ "base_url": "http://localhost:8080",
+ "power_at_start": [
+  "AC",
+  "0"
+ ],
+ "rows_before": {
+  "users": 1,
+  "bookings": 0,
+  "idempotency_keys": 0,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "result": {
+  "mode": "mixed",
+  "stop_reason": "target failed",
+  "breaking_point": 2500,
+  "safe_limit": 2250,
+  "gap_left": 250,
+  "granularity": 250,
+  "confirmations": [
+   {
+    "rate": 2500,
+    "verdict": "fail"
+   },
+   {
+    "rate": 2250,
+    "verdict": "pass"
+   }
+  ],
+  "steps": [
+   {
+    "label": "up",
+    "target_rate": 500,
+    "requests_per_s": 550.0,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 1000,
+    "requests_per_s": 1099.9,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 2000,
+    "requests_per_s": 2181.2,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "up",
+    "target_rate": 3000,
+    "requests_per_s": 2334.8,
+    "verdict": "fail",
+    "reasons": [
+     "read p95 1738.24 ms \u2265 200.0",
+     "hold p95 5851.62 ms \u2265 500.0",
+     "dropped 22.86% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "refine",
+    "target_rate": 2500,
+    "requests_per_s": 2670.1,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "refine",
+    "target_rate": 2750,
+    "requests_per_s": 2470.9,
+    "verdict": "fail",
+    "reasons": [
+     "read p95 974.69 ms \u2265 200.0",
+     "hold p95 6330.22 ms \u2265 500.0",
+     "40 unexpected hold answers",
+     "dropped 11.44% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "confirm",
+    "target_rate": 2500,
+    "requests_per_s": 2519.9,
+    "verdict": "fail",
+    "reasons": [
+     "read p95 309.19 ms \u2265 200.0",
+     "hold p95 1799.12 ms \u2265 500.0",
+     "1 unexpected hold answers",
+     "dropped 4.28% (k6 could not start these requests on time: its VUs were all busy waiting for answers)"
+    ]
+   },
+   {
+    "label": "refine",
+    "target_rate": 2250,
+    "requests_per_s": 2404.6,
+    "verdict": "pass",
+    "reasons": []
+   },
+   {
+    "label": "confirm",
+    "target_rate": 2250,
+    "requests_per_s": 2398.7,
+    "verdict": "pass",
+    "reasons": []
+   }
+  ]
+ },
+ "sql_proof": {
+  "double_booked": 0,
+  "partial": 0,
+  "orphan": 0
+ },
+ "rows_after": {
+  "users": 1001,
+  "bookings": 80259,
+  "idempotency_keys": 117093,
+  "show_seats_not_available": 0,
+  "shows": 114,
+  "show_seats": 13680
+ },
+ "finished_utc": "2026-12-14T13:20:27.487824+00:00"
+}
