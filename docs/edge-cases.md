@@ -2,7 +2,6 @@
 
 Each problem: **scenario → fix → where in code → test that proves it.**
 "File" and "Test" are filled in as the code is written (*planned* until then).
-Full explanations: [concepts.md](concepts.md).
 
 ---
 

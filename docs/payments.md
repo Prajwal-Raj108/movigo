@@ -1,6 +1,6 @@
 # Payments (Razorpay test mode)
 
-Implemented in **Stage 2**. Concept background: [concepts.md §14–16, §32–35](concepts.md).
+Implemented in **Stage 2**.
 
 ## Test mode in one paragraph
 Official Razorpay with the same APIs, popup, signatures and webhooks as live; only the keys

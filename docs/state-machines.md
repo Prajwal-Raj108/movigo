@@ -1,8 +1,7 @@
 # State Machines
 
 A state machine: something is in **exactly one state at a time** and can only move along
-**allowed transitions**. Any other move is a bug and is rejected. (Full explanation:
-[concepts.md §1](concepts.md#1-state-machines).)
+**allowed transitions**. Any other move is a bug and is rejected.
 
 Two rules for this project:
 1. Allowed transitions are listed in **one lookup table** (`backend/src/utils/stateMachine.js`).
