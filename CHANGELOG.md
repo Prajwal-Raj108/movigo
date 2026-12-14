@@ -4,6 +4,12 @@ All notable changes, newest first. One entry per stage / meaningful step.
 
 ## [Unreleased]
 
+### Stage 5 results (2026-12-14)
+- All 16 tests run (T01–T16), raw data in `loadtest/stage5-2026-12-14/raw/`; REPORT.md §1, §7–§13 filled from it,
+  plus REPORT.pdf. One server: browse 12,500 req/s (cache on) / 6,500 (off), mixed 9,000 / 4,500 actions/s; Docker 3
+  servers 4,000 req/s / 2,250 actions/s; 0 double bookings in all SQL checks; failover 0 failed of 359,931.
+- README, interview notes, doubts and CLAUDE.md status now quote Stage 5 numbers (Stage 4 kept as an old record).
+
 ### Stage 5 method decisions before the runs (2026-12-14)
 - A first attempt was rolled back completely (results deleted, the rows it wrote removed from the Docker database).
   Added (D-070): dropped ≥ 1% = fail; capacity search with no gap > 500 / 250 (`tools/ladder_selftest.py`); fresh
