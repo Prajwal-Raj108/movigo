@@ -7,9 +7,9 @@ and get a confirmed booking.
 The focus is **how it is built**, not feature count: correct behaviour when many people
 book the same seat at once, safe payments, and security against common attacks.
 
-> Status: **Stage 4 (scaling) built** — React app ("marquee.") + booking API with atomic holds,
+> Status: **Stages 0–5 done** — React app ("marquee.") + booking API with atomic holds,
 > Razorpay test-mode payments, Redis cache, live seat map, Docker Compose with Nginx in front of
-> 3 API servers, and k6 load tests. 57 passing backend tests.
+> 3 API servers, and k6 load and capacity tests (Stage 5). 63 passing backend tests.
 > **300 users racing for the same seats → 0 double bookings (proven in SQL).** Results below.
 
 ---
@@ -58,22 +58,28 @@ Reasons for each choice: [`docs/decisions.md`](docs/decisions.md).
 ```
 *Redis makes it fast; Postgres makes it correct.* Details: [docs/architecture.md](docs/architecture.md).
 
-## Load test results (k6) — full tables in [loadtest/stage4-2026-12-11/RESULTS.md](loadtest/stage4-2026-12-11/RESULTS.md)
+## Load test results (k6, Stage 5) — full report: [loadtest/stage5-2026-12-14/REPORT.md](loadtest/stage5-2026-12-14/REPORT.md) ([PDF](loadtest/stage5-2026-12-14/REPORT.pdf))
+
+16 tests, each starting from a fresh database, on one MacBook Air M2 (k6 on the same laptop). Targets: read p95
+< 200 ms, hold p95 < 500 ms, errors < 1%, k6 able to send the full rate (dropped < 1%), 0 double bookings.
+**Safe limit** = highest rate that passed every target twice; **breaking point** = lowest that failed, just above it.
 
 | Test | Result |
 |---|---|
-| **Race:** 300 users, one hold each, same seat / same 3-seat set / overlapping pairs, all at once | 5 winners (1 single seat + 1 set of 3 + 3 pairs), every other answer a 409, 0 errors, 0 deadlocks; **SQL: 0 double-booked seats, 0 partial bookings** |
-| **Browse** (one server, 200 virtual users, 0.25–0.75 s pauses) | seat map p95 **0.8 ms** with cache vs 2.4 ms without |
-| **Heavy fixed load** (one server, 100 virtual users, no pauses) | **12,551 vs 8,543 requests/s** (average) with vs without cache: +47% at the same load, 0 errors |
-| **Mixed** 270 browsing + 30 booking on one show (paced, cache on) | 52k requests in total, 0 failed; hold p95 11 ms; SQL proof 0/0/0 |
-| **Race on 3 servers behind Nginx** (Docker) | 5 winners, 0 errors; **SQL 0/0/0**: no double booking across separate servers |
-| **Failover:** stop 1 of 3 servers mid-test | 83k requests in total (not per second), **0 failed**: Nginx retried on the others and skipped the dead one |
-| Cache on 3 servers (100 virtual users, no pauses) | 5,793 vs 4,104 requests/s (average): +41% at the same load |
+| **Browse capacity, one server, cache on / off** | safe limit **12,500 / 6,500 requests/s** (breaks at 13,000 / 7,000) |
+| **Mixed capacity** (90% browse, 10% booking on one show), one server, cache on / off | safe limit **9,000 / 4,500 actions/s** (≈ 9,200 / 4,700 req/s) |
+| **Docker: Nginx + 3 servers**, cache on: browse / mixed | **4,000 req/s / 2,250 actions/s** (lower than one server: all share one laptop's CPU) |
+| **Race:** 300 users at once on the same seat / 3-seat set / overlapping pairs (1 server and 3 servers) | exactly 1 winner per seat, 0 errors; **SQL 0/0/0** |
+| **Same request 50× with one Idempotency-Key** (1 and 3 servers) | exactly **1 booking** |
+| **Soak:** 30 min mixed load at 4,500 actions/s | 8.8 million requests, **0 errors**, SQL 0/0/0, memory flat |
+| **Failover:** stop 1 of 3 servers for 30 s at 2,000 req/s | **0 failed of 359,931** requests (Nginx retried on the others) |
+| Cache effect at one fixed rate (3,250 req/s) | read p95 0.34 ms vs 1.36 ms; Postgres CPU 0% vs 100% |
+| **Correctness overall** | ~1.7 million hold requests: **0 double-booked seats, 0 partial bookings, 0 orphan seats** in all 10 SQL checks |
 
-All on one MacBook Air M2, so the numbers are relative, not production capacity. Every run used a
-**fixed** load: none was a stress or capacity test, so **no number above is a maximum**, and no real-user
-figure is claimed yet (see the Stage 4 RESULTS.md "Read this first"). (3 servers on one laptop are not faster than 1:
-they share the same CPU. See the Stage 4 RESULTS.md "Why 3 servers did NOT beat 1".)
+Bottlenecks: the API's single JavaScript core (cache on), the database (cache off), the whole laptop CPU (Docker).
+Real-user estimate (Little's Law, one request per person every 5 s, checked by a test to 0.01%): **≈ 62,000
+browsing / ≈ 46,000 mixed** on one server: an estimate, not a measurement. Older Stage 4 record:
+[loadtest/stage4-2026-12-11/RESULTS.md](loadtest/stage4-2026-12-11/RESULTS.md).
 
 ---
 
@@ -94,6 +100,7 @@ backend/
   tests/          incl. concurrency + cache tests
   Dockerfile
 frontend/         React (Vite) app — see frontend/README.md
+prototype/        clickable design prototype the frontend was built from (sample data, no API)
 docker/           Nginx config + image
 docker-compose.yml
 loadtest/         k6 scripts, SQL proof, results
@@ -103,6 +110,8 @@ docs/             design docs and study notes
 ---
 
 ## Run everything with Docker (Nginx + 3 APIs + Postgres + Redis)
+
+Needs Docker Desktop.
 
 ```bash
 cp .env.example backend/.env    # set JWT_SECRET (and Razorpay test keys for payments)
@@ -114,6 +123,7 @@ docker compose down             # stop (data kept; `down -v` wipes it)
 ## Setup without Docker (macOS)
 
 Prerequisites: Node 20+, PostgreSQL 16, git. Redis is optional (cache + shared rate limits).
+Payments need your own Razorpay **test-mode** keys in `backend/.env` (never commit that file).
 
 ```bash
 brew install postgresql@16 redis
@@ -129,6 +139,11 @@ npm run migrate          # create tables in ticketing_dev
 npm run migrate:test     # create tables in ticketing_test
 npm run seed             # sample movies, theatres, shows (7 days, kept topped up hourly) + demo user
 npm run dev              # API on http://localhost:3000 (restarts on file change)
+
+# in a second terminal: the web app
+cd frontend
+npm install
+npm run dev              # app on http://localhost:5173
 ```
 
 Demo login (test data from the seed script): `demo@example.com` / `demo12345`.
@@ -165,7 +180,7 @@ Demo login (test data from the seed script): `demo@example.com` / `demo12345`.
 
 ## Tests and results
 
-`npm test` (from `backend/`) runs 50 tests against a separate `ticketing_test` database in about 5 s.
+`npm test` (from `backend/`) runs 63 tests against a separate `ticketing_test` database in about 5 s.
 Razorpay is replaced by an in-memory fake in tests (no network, no real keys).
 
 | Guarantee | Test | Result |
@@ -185,4 +200,5 @@ with real Postgres deadlocks; without the availability condition all 50 racers "
 without the "already processed" check payments are processed twice; accepting any webhook
 signature lets a forged webhook through — each time a test failed.
 
-Load-test numbers (stage 4) will be recorded here.
+Load-test and capacity numbers: the "Load test results" section above and the
+[Stage 5 report](loadtest/stage5-2026-12-14/REPORT.md).

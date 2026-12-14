@@ -74,6 +74,8 @@ export function teardown(data) {
 
 export function handleSummary(data) {
   const out = { stdout: `summary written to ${__ENV.SUMMARY || "(nowhere)"}\n` };
+  // Never write the test user's login token into the saved summary (it is in setup_data).
+  if (data.setup_data && data.setup_data.token) data.setup_data = { ...data.setup_data, token: "REDACTED-JWT" };
   if (__ENV.SUMMARY) out[__ENV.SUMMARY] = JSON.stringify(data, null, 1);
   return out;
 }
